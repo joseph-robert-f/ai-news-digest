@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- IMPORTANT: keep the date as "D Month YYYY" — the site reads it from here. -->
+  <title>AI News Digest &mdash; 29 November 2026</title>
+  <!-- One-line executive summary. The site uses this as the archive preview. -->
+  <meta name="description" content="A quiet Sunday: Moonshot reportedly scrapped a $150M Blackwell rental after the US remote-access chip rule, Jensen Huang faces House interviews on Monday, and Samsung readies a humanoid for CES 2027.">
+  <style>
+    :root {
+      --ink: #17181c;
+      --muted: #6b7280;
+      --faint: #9aa1a9;
+      --line: #ececef;
+      --bg: #ffffff;
+      --panel: #fafafa;
+      --accent: #2563eb;
+      --maxw: 720px;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: var(--maxw); margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+
+    .masthead { margin-bottom: 2.25rem; }
+    .eyebrow {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem;
+    }
+    .masthead h1 {
+      font-size: 2rem; font-weight: 700; letter-spacing: -0.02em;
+      margin: 0 0 0.6rem; line-height: 1.15;
+    }
+    .subline {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem;
+      color: var(--muted); font-size: 0.9rem;
+    }
+    .subline .dot { color: var(--faint); }
+    .readtime {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-weight: 600; color: var(--ink);
+      background: var(--panel); border: 1px solid var(--line);
+      padding: 0.12rem 0.55rem; border-radius: 999px; font-size: 0.82rem;
+    }
+
+    .glance {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: 12px; padding: 1.25rem 1.5rem 1.4rem; margin-bottom: 2.5rem;
+    }
+    .glance h2 {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted); margin: 0 0 0.85rem;
+    }
+    .bullets { margin: 0; padding: 0; list-style: none; counter-reset: g; }
+    .bullets li {
+      position: relative; padding-left: 2rem; margin-bottom: 0.7rem;
+      font-size: 0.98rem;
+    }
+    .bullets li:last-child { margin-bottom: 0; }
+    .bullets li::before {
+      counter-increment: g; content: counter(g);
+      position: absolute; left: 0; top: 0.05rem;
+      width: 1.4rem; height: 1.4rem; border-radius: 50%;
+      background: var(--accent); color: #fff;
+      font-size: 0.75rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .bullets li strong { font-weight: 700; }
+
+    .story { padding: 1.5rem 0; border-top: 1px solid var(--line); }
+    .story:first-of-type { border-top: none; padding-top: 0; }
+    .kicker { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem; }
+    .tag {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--accent);
+    }
+    .kicker .when { font-size: 0.78rem; color: var(--faint); }
+    .story h3 {
+      font-size: 1.18rem; font-weight: 700; letter-spacing: -0.01em;
+      margin: 0 0 0.5rem; line-height: 1.3;
+    }
+    .lead { margin: 0; font-size: 1rem; color: #2c2f36; }
+    .lead .wm { font-weight: 700; color: var(--ink); }
+
+    details { margin-top: 0.75rem; }
+    summary {
+      cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 0.35rem;
+      font-size: 0.82rem; font-weight: 600; color: var(--accent);
+      user-select: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "›"; transition: transform 0.15s ease; font-size: 1rem; }
+    details[open] summary::after { transform: rotate(90deg); }
+    .detail { padding-top: 0.6rem; color: #33363d; font-size: 0.95rem; }
+    .detail p { margin: 0 0 0.75rem; }
+    ul.sources { margin: 0.5rem 0 0; padding-left: 1.1rem; font-size: 0.85rem; color: var(--muted); }
+    ul.sources li { margin-bottom: 0.2rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    footer {
+      margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line);
+      color: var(--faint); font-size: 0.82rem;
+    }
+    @media (max-width: 480px) { main { padding: 2rem 1.15rem 3rem; } .masthead h1 { font-size: 1.6rem; } }
+  </style>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <div class="eyebrow">AI Executive Brief</div>
+    <h1>29 November 2026</h1>
+    <div class="subline">
+      <span class="readtime" id="readtime">&mdash; min read</span>
+      <span class="dot">&middot;</span>
+      <span>Latest AI news and noteworthy updates</span>
+    </div>
+  </header>
+
+  <section class="glance">
+    <h2>At a glance</h2>
+    <ol class="bullets" data-summary>
+      <li><strong>Chip curbs bite.</strong> Moonshot reportedly dropped a $150M offshore Blackwell rental.</li>
+      <li><strong>Monday in Washington.</strong> Huang is due for House interviews on 1 December.</li>
+      <li><strong>Humanoids.</strong> Samsung is said to target a CES 2027 debut.</li>
+      <li><strong>Agentic shopping.</strong> Discovery in chat, checkout at the merchant.</li>
+      <li><strong>Quiet day.</strong> No confirmed Apple-OpenAI countersuit.</li>
+    </ol>
+  </section>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Policy &amp; chips</span><span class="when">29 Nov</span></div>
+    <h3>Moonshot AI reportedly scraps a $150M Blackwell Ultra rental in Indonesia</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> The US remote-access rule is changing behavior within days: Chinese labs can no longer count on offshore rented compute for 2027 models.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>The Information reported, citing unnamed sources, that Moonshot (maker of Kimi) dropped a roughly $150M contract to rent B300 capacity at an Indonesian data center, after the US interim final rule on remote access (covered on 26 Nov). Moonshot declined to comment. Search results also cite a Commerce (BIS) inquiry into how Moonshot obtained chips. This rests on one original report, relayed by several outlets; treat it as unconfirmed. <strong>New since 26 Nov:</strong> first reported company-level fallout.</p>
+        <ul class="sources"><li><a href="https://letsdatascience.com/news/moonshot-ai-reportedly-scraps-150-million-nvidia-blackwell-d-c4f4c35a">Let's Data Science: Moonshot AI reportedly scraps $150 million Nvidia Blackwell deal</a></li><li><a href="https://www.newsquawk.com/headlines/chinas-moonshot-ai-has-reportedly-scrapped-its-usd-150mln-deal-to-rent-access-to-nvidias-nvda-blackwell-ultra-b300-chips-through-an-indonesian-data-center-the-information-reports-citing-sources">Newsquawk, citing The Information</a></li><li><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/chinas-moonshot-ai-reportedly-used-nvidia-blackwell-chips-for-training-kimi-k3-company-circumvented-both-u-s-export-and-chinese-import-controls-to-acquire-compute">Tom's Hardware: Moonshot reportedly used Blackwell chips for Kimi K3 training</a></li><li><a href="https://www.willkie.com/publications/2026/11/bis-moves-to-close-the-remote-access-gap-for-advanced-chips">Willkie: BIS moves to close the remote access gap</a></li><li><a href="https://www.scmp.com/tech/article/3374639/us-tightens-ai-chip-export-curbs-close-chinas-overseas-data-centre-loophole">SCMP: US tightens AI chip export curbs</a></li></ul>
+      </div>
+    </details>
+  </article>
+  <article class="story">
+    <div class="kicker"><span class="tag">Governance</span><span class="when">Mon 1 Dec</span></div>
+    <h3>Jensen Huang is due for House committee interviews on Monday</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Nvidia's leadership and export-compliance story keeps running into December, a headline risk for every buyer of its chips.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Reports say three House committees set a transcribed interview with Huang (now a former CEO) for 1 December and with Nvidia general counsel Tim Teter for 2 December, focused on Chinese access to advanced chips. A separate Senate Banking request for a 3 December hearing is reported with conflicting formats; check committee sites. <strong>New since 26 Nov:</strong> the dates now converge on 1 December.</p>
+        <ul class="sources"><li><a href="https://axios.com/2026/11/17/nvidia-jensen-huang-congress-testify-dates">Axios: Jensen Huang agrees to face Congress</a></li><li><a href="https://www.scmp.com/news/us/economy-trade-business/article/3374798/jensen-huang-agrees-face-congress-over-nvidia-scandal">SCMP: Huang agrees to face Congress</a></li><li><a href="https://inc.com/melissa-angell/jensen-huang-testify-congress-nvidia-probe-china/91435429">Inc.: Huang, Lutnick reportedly to testify</a></li></ul>
+      </div>
+    </details>
+  </article>
+  <article class="story">
+    <div class="kicker"><span class="tag">Robotics</span><span class="when">Reported</span></div>
+    <h3>Samsung is reported to be readying its first in-house humanoid for CES 2027</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Another big hardware maker is entering humanoids; expect January demos to set price and capability expectations for factory robots.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Korean and trade outlets say Samsung may show a prototype at CES in Las Vegas in January 2027, with factory and logistics use and hand/arm control as focus. Candidate models and the final showcase are not confirmed by Samsung.</p>
+        <ul class="sources"><li><a href="https://www.sammyfans.com/2026/09/07/samsung-prepares-new-humanoid-robot-for-possible-ces-2027-debut/amp/">Sammyfans</a></li><li><a href="https://www.koreajoongangdaily.com/business/samsungs-next-hire-a-robot-that-never-clocks-out/12928887">Korea JoongAng Daily</a></li><li><a href="https://www.koreatimes.co.kr/business/tech-science/20261119/korean-tech-giants-take-different-paths-in-humanoid-robot-race">Korea Times, 19 Nov</a></li><li><a href="https://phemex.com/news/article/samsung-targets-ces-2027-debut-for-inhouse-humanoid-robot-95725">Phemex</a></li></ul>
+      </div>
+    </details>
+  </article>
+  <article class="story">
+    <div class="kicker"><span class="tag">Commerce</span><span class="when">Ongoing</span></div>
+    <h3>Agentic shopping runs through merchant storefronts, not in-chat checkout</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> As Cyber Weekend tests AI shopping traffic, the working model is discovery in ChatGPT with checkout on the merchant side, which keeps retailers in control of the customer.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Background (March 2026): Shopify said products are discoverable in ChatGPT by default via Agentic Storefronts, and secondary reports say OpenAI scaled back direct in-chat Instant Checkout in favor of app and merchant flows. I found no Cyber Weekend sales data today.</p>
+        <ul class="sources"><li><a href="https://www.shopify.com/agentic">Shopify: Agentic Storefronts</a></li><li><a href="https://shopify.com/news/agentic-commerce-momentum">Shopify: agentic commerce momentum</a></li><li><a href="https://www.digitalcommerce360.com/2026/03/17/shopify-integration-with-chatgpt-changes/">Digital Commerce 360: Shopify integration with ChatGPT changes</a></li><li><a href="https://www.aol.com/finance/shopify-bets-youll-change-shop-220300269.html">AOL: Shopify bets you'll change how you shop online</a></li></ul>
+      </div>
+    </details>
+  </article>
+  <article class="story">
+    <div class="kicker"><span class="tag">Media</span><span class="when">Background, Sept</span></div>
+    <h3>AI made over 90% of China's new micro-dramas in 2026</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Synthetic video is already the majority format in one large market, and regulators are now pushing back to protect live-action work.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Regulator data cited by CGTN show about 430,000 micro-dramas released January to August, over 90% AI-made. Caixin reported over 95% for Q1. Officials said live-action dramas should get strong support. Older background, not a new event today.</p>
+        <ul class="sources"><li><a href="https://news.cgtn.com/news/2026-09-17/AI-made-micro-dramas-exceed-90-China-steps-up-oversight-1Qw8j9D2ibe/p.html">CGTN, 17 Sep</a></li><li><a href="https://en.people.cn/n3/2026/0918/c90000-20501172.html">People's Daily Online, 18 Sep</a></li><li><a href="https://www.caixinglobal.com/2026-06-01/cover-story-how-ai-took-over-chinas-micro-drama-industry-in-90-days-102449814.html">Caixin, 1 Jun</a></li></ul>
+      </div>
+    </details>
+  </article>
+  <article class="story">
+    <div class="kicker"><span class="tag">Legal</span><span class="when">Ongoing</span></div>
+    <h3>Apple v. OpenAI: no countersuit confirmed</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Do not plan around a counterclaim yet: one aggregator said OpenAI countersued, but I found no filing or primary report.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Apple sued in July over hardware trade secrets. OpenAI has moved to dismiss and published a public rebuttal. Preliminary injunction and discovery requests are pending. Aggregator claim of a countersuit is not corroborated by any second source.</p>
+        <ul class="sources"><li><a href="https://techcrunch.com/2026/07/10/apple-sues-openai-over-alleged-trade-secret-theft/">TechCrunch: Apple sues OpenAI</a></li><li><a href="https://www.axios.com/2026/08/06/openai-apple-motion-to-dismiss">Axios: OpenAI moves to dismiss</a></li><li><a href="https://www.macrumors.com/2026/08/06/openai-asks-judge-to-dismiss-apple-lawsuit/">MacRumors: OpenAI asks judge to dismiss</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <footer>Curated for a 5-minute read. Generated 29 November 2026. Several news hosts were unreachable from the build environment, so claims rely on search-result summaries; flagged where unconfirmed.</footer>
+</main>
+
+<script>
+  // Reading time based on the skim surface (glance + headlines + leads),
+  // since the details are collapsed by default.
+  (function () {
+    var nodes = document.querySelectorAll('.bullets li, .story h3, .story .lead');
+    var text = Array.prototype.map.call(nodes, function (n) { return n.textContent; }).join(' ');
+    if (!text.trim()) text = document.body.textContent;
+    var words = (text.trim().match(/\S+/g) || []).length;
+    var mins = Math.max(1, Math.round(words / 220));
+    var el = document.getElementById('readtime');
+    if (el) el.textContent = mins + ' min read';
+  })();
+
+  // Open external (source) links in a new tab.
+  (function () {
+    Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
+      if (/^https?:$/.test(a.protocol) && a.origin !== location.origin) {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      }
+    });
+  })();
+</script>
+</body>
+</html>
