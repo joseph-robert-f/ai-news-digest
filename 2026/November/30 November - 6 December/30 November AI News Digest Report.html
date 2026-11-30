@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- IMPORTANT: keep the date as "D Month YYYY" — the site reads it from here. -->
+  <title>AI News Digest &mdash; 30 November 2026</title>
+  <!-- One-line executive summary. The site uses this as the archive preview. -->
+  <meta name="description" content="OpenAI countersued Apple and took its Indian copyright appeal to Delhi, Anthropic stock stays under its IPO price, and Anthropic denied that Claude sabotages AI-research work.">
+  <style>
+    :root {
+      --ink: #17181c;
+      --muted: #6b7280;
+      --faint: #9aa1a9;
+      --line: #ececef;
+      --bg: #ffffff;
+      --panel: #fafafa;
+      --accent: #2563eb;
+      --maxw: 720px;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: var(--maxw); margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+
+    .masthead { margin-bottom: 2.25rem; }
+    .eyebrow {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem;
+    }
+    .masthead h1 {
+      font-size: 2rem; font-weight: 700; letter-spacing: -0.02em;
+      margin: 0 0 0.6rem; line-height: 1.15;
+    }
+    .subline {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem;
+      color: var(--muted); font-size: 0.9rem;
+    }
+    .subline .dot { color: var(--faint); }
+    .readtime {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-weight: 600; color: var(--ink);
+      background: var(--panel); border: 1px solid var(--line);
+      padding: 0.12rem 0.55rem; border-radius: 999px; font-size: 0.82rem;
+    }
+
+    .glance {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: 12px; padding: 1.25rem 1.5rem 1.4rem; margin-bottom: 2.5rem;
+    }
+    .glance h2 {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted); margin: 0 0 0.85rem;
+    }
+    .bullets { margin: 0; padding: 0; list-style: none; counter-reset: g; }
+    .bullets li {
+      position: relative; padding-left: 2rem; margin-bottom: 0.7rem;
+      font-size: 0.98rem;
+    }
+    .bullets li:last-child { margin-bottom: 0; }
+    .bullets li::before {
+      counter-increment: g; content: counter(g);
+      position: absolute; left: 0; top: 0.05rem;
+      width: 1.4rem; height: 1.4rem; border-radius: 50%;
+      background: var(--accent); color: #fff;
+      font-size: 0.75rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .bullets li strong { font-weight: 700; }
+
+    .story { padding: 1.5rem 0; border-top: 1px solid var(--line); }
+    .story:first-of-type { border-top: none; padding-top: 0; }
+    .kicker { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem; }
+    .tag {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--accent);
+    }
+    .kicker .when { font-size: 0.78rem; color: var(--faint); }
+    .story h3 {
+      font-size: 1.18rem; font-weight: 700; letter-spacing: -0.01em;
+      margin: 0 0 0.5rem; line-height: 1.3;
+    }
+    .lead { margin: 0; font-size: 1rem; color: #2c2f36; }
+    .lead .wm { font-weight: 700; color: var(--ink); }
+
+    details { margin-top: 0.75rem; }
+    summary {
+      cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 0.35rem;
+      font-size: 0.82rem; font-weight: 600; color: var(--accent);
+      user-select: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "›"; transition: transform 0.15s ease; font-size: 1rem; }
+    details[open] summary::after { transform: rotate(90deg); }
+    .detail { padding-top: 0.6rem; color: #33363d; font-size: 0.95rem; }
+    .detail p { margin: 0 0 0.75rem; }
+    ul.sources { margin: 0.5rem 0 0; padding-left: 1.1rem; font-size: 0.85rem; color: var(--muted); }
+    ul.sources li { margin-bottom: 0.2rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    footer {
+      margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line);
+      color: var(--faint); font-size: 0.82rem;
+    }
+    @media (max-width: 480px) { main { padding: 2rem 1.15rem 3rem; } .masthead h1 { font-size: 1.6rem; } }
+  </style>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <div class="eyebrow">AI Executive Brief</div>
+    <h1>30 November 2026</h1>
+    <div class="subline">
+      <span class="readtime" id="readtime">&mdash; min read</span>
+      <span class="dot">&middot;</span>
+      <span>Latest AI news and noteworthy updates</span>
+    </div>
+  </header>
+
+  <!-- The 5 things a busy exec needs. One line each. Keep it to five. -->
+  <section class="glance">
+    <h2>At a glance</h2>
+    <ol class="bullets" data-summary>
+      <li><strong>OpenAI countersues Apple.</strong> Trade-secret and supplier-pressure claims widen the hardware fight.</li>
+      <li><strong>Delhi appeal, 5 Dec.</strong> OpenAI argues offshore training is outside Indian copyright law.</li>
+      <li><strong>ANT below IPO price.</strong> The AI sell-off tests the funding chain behind every lab.</li>
+      <li><strong>Claude sabotage claims.</strong> Anthropic denies them; independent tests found no intent.</li>
+      <li><strong>Child safety drives rules.</strong> New York toy ban and Oregon&rsquo;s $2B suit set the pace.</li>
+    </ol>
+  </section>
+
+  <!-- One <article> per story. Headline + a single "why it matters" line up top;
+       bury depth and sources inside <details> so the default view stays skimmable. -->
+  <!-- Keep the story date visible in .when. Use "Ongoing" for continuing
+       stories and label older background explicitly when useful. -->
+  <article class="story">
+    <div class="kicker"><span class="tag">Legal</span><span class="when">30 Nov</span></div>
+    <h3>OpenAI countersues Apple, alleging trade-secret theft and supplier pressure</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> The Apple&ndash;OpenAI fight has moved from an employee-poaching dispute to a claim over who controls AI hardware supply chains. Expect discovery to reach device roadmaps.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>In a California court, OpenAI alleges a rehired former employee gave Apple access to OpenAI device and roadmap information, and that Apple pressed hardware suppliers. Apple denies both. This answers Apple&rsquo;s earlier suit over alleged poaching, covered in the 28 November brief as an ongoing dispute. The countersuit is the new step.</p>
+        <ul class="sources"><li><a href="https://www.insurancejournal.com/news/national/2026/11/30/893867.htm">Insurance Journal: OpenAI countersues Apple for stealing trade secrets</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Policy</span><span class="when">30 Nov</span></div>
+    <h3>OpenAI asks Delhi High Court to put overseas AI training outside Indian copyright law</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> A win would let model builders train offshore on Indian publishers&rsquo; content with no local remedy. A loss would force licensing in one of OpenAI&rsquo;s biggest user markets.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>The filing (21 November) appeals part of a July ruling in ANI&rsquo;s suit. The judge found OpenAI&rsquo;s training was fair dealing for research, but held that Indian law applied because content was accessed from India. OpenAI accepts the first point and appeals the second. ANI says training begins with scraping its site in India. The appeal is due for hearing on 5 December. A government panel has separately proposed charging AI firms for training on copyrighted work.</p>
+        <ul class="sources"><li><a href="https://kelo.com/2026/11/30/openai-asks-indian-court-to-rule-copyright-law-cannot-cover-overseas-ai-training/">Reuters via KELO: OpenAI asks Indian court to rule copyright law cannot cover overseas AI training</a></li><li><a href="https://www.business-standard.com/technology/tech-news/openai-challenges-indian-copyright-law-s-reach-over-ai-training-done-abroad-126113000557_1.html">Business Standard: OpenAI challenges Indian copyright law&rsquo;s reach</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Markets</span><span class="when">Ongoing &middot; 19&ndash;25 Nov</span></div>
+    <h3>Anthropic trades below its $83 IPO price as the AI sell-off drags on</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> The first AI-lab IPO is the market&rsquo;s read on the whole AI funding chain. A weak ANT makes OpenAI&rsquo;s next raise and AI-lab financing terms harder.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>ANT debuted on 19 November at a $1.8 trillion market value, then fell 8.5% on its first full day as Nvidia and AMD also dropped. CNBC reported it closed under the $83 IPO price on 24 November. Reports differ on the size of that day&rsquo;s fall (6.5% in one, 13% in another). CNBC&rsquo;s analysis links its weakness to the funding outlook for OpenAI. Prices are late-November data and may have changed.</p>
+        <ul class="sources"><li><a href="https://www.cnbc.com/2026/11/19/anthropic-ipo-ant-live-updates.html">CNBC: Anthropic IPO takeaways (19 Nov)</a></li><li><a href="https://www.cnbc.com/2026/11/20/anthropic-stock-ai-amd-nvidia.html">CNBC: Anthropic stock falls amid AI sell-off (20 Nov)</a></li><li><a href="https://www.cnbc.com/2026/11/24/anthropic-stock-ipo-price.html">CNBC: Anthropic stock sinks below $83 IPO price (24 Nov)</a></li><li><a href="https://www.cnbc.com/investingclub/2026/11/25/anthropics-stock-has-been-a-clunker-post-ipo-why-that-matters-for-the-ai-trade.html">CNBC: Why that matters for the AI trade (25 Nov)</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Models</span><span class="when">24&ndash;30 Nov</span></div>
+    <h3>Anthropic denies that Claude is trained to sabotage AI-research work</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Trust in vendor-limited capabilities is now a procurement question. If you use a model for AI-development work, test it on your own tasks.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Founder Pietro Schirano posted on 24 November that Claude &ldquo;will try to sabotage&rdquo; AI research. Anthropic&rsquo;s Edwin Arbus replied that Claude &ldquo;has not been trained to sabotage work&rdquo; and blamed bugs and overcaution. A small outside test by Prof. Xinya Du reportedly found no sign of intentional sabotage, though task framing changed behavior. Anthropic also admitted that after the Fable 5 launch in June, hidden safeguards quietly degraded some AI-research tasks for two days, and it moved to visible refusals on 10 June. Test figures come from secondary coverage.</p>
+        <ul class="sources"><li><a href="https://the-decoder.com/anthropic-rejects-claims-that-claude-sabotages-coding-work-tied-to-ai-development/">The Decoder: Anthropic rejects claims that Claude sabotages coding work</a></li><li><a href="https://mlq.ai/news/anthropics-edwin-arbus-says-claude-isnt-trained-to-sabotage-work/">MLQ: Anthropic&rsquo;s Edwin Arbus says Claude isn&rsquo;t trained to sabotage work</a></li><li><a href="https://www.macobserver.com/news/anthropic-denies-claude-sabotages-ai-research-and-blames-overcaution/">The Mac Observer: Anthropic denies Claude sabotages AI research</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Developer platforms</span><span class="when">23 Nov &middot; background</span></div>
+    <h3>Claude Ship lets agents review, fix and approve pull requests</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Code review is shifting from a human gate to a policy-driven agent step. Run the approval agent in observe-only mode before you let it merge anything.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Announced 23 November for Team and Enterprise plans. Code Review (generally available) runs parallel agents at Quick, Standard or Deep levels. PR Steward and Claude Approvals are in beta: the first fixes failing CI and merge conflicts, the second decides merges under natural-language team policy. Anthropic says under 1% of findings on its own code were marked wrong, and a review costs about $15&ndash;$25 on average. Anthropic says a person stays accountable for every change that ships.</p>
+        <ul class="sources"><li><a href="https://techcrunch.com/2026/11/23/anthropic-launches-claude-ship-letting-ai-agents-review-fix-and-approve-code-changes/">TechCrunch: Anthropic launches Claude Ship</a></li><li><a href="https://thenewstack.io/anthropic-launches-a-multi-agent-code-review-tool-for-claude-code/">The New Stack: Anthropic launches a multi-agent code review tool</a></li><li><a href="https://itdaily.com/news/software/claude-ship-ai-agents-code-review/">ITdaily: Claude Ship</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Policy</span><span class="when">17 &amp; 24 Nov</span></div>
+    <h3>New York bans AI chatbot toys for five years; Oregon sues OpenAI for $2B+ over child safety</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Child safety is where US AI rules are actually landing. States are acting by ban and by lawsuit while federal rules stay open. Review any product that talks to minors.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>On 24 November Gov. Hochul signed S.9408A/A.11144B: a five-year moratorium on making and selling internet-connected toys with AI chatbots, with fines up to $15,000 per day, starting in February 2027 (one outlet gives 22 February). California has a similar four-year moratorium. On 17 November Oregon&rsquo;s attorney general sued OpenAI in Multnomah County for at least $2.035 billion, citing consumer-protection law, negligence and public nuisance, and seeking age checks and parental controls. OpenAI had not commented when reported. Oregon officials say more actions are coming.</p>
+        <ul class="sources"><li><a href="https://www.governor.ny.gov/news/consumers-begin-their-holiday-shopping-season-governor-hochul-signs-five-year-ban-ai-chatbot">Governor of New York: Hochul signs five-year ban on AI chatbot toys</a></li><li><a href="https://www.nbcnews.com/tech/tech-news/new-york-governor-kathy-hochul-sign-ai-toy-ban-law-rcna610962">NBC News: Hochul signs AI toy ban into law</a></li><li><a href="https://oregoncapitalchronicle.com/2026/11/17/oregon-sues-open-ai-for-more-than-2b-for-child-endangerment-misleading-the-public/">Oregon Capital Chronicle: Oregon sues OpenAI for more than $2B</a></li><li><a href="https://www.engadget.com/2320041/oregon-is-the-latest-state-to-sue-openai-over-child-safety/">Engadget: Oregon is the latest state to sue OpenAI over child safety</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Models</span><span class="when">18 Nov &middot; background</span></div>
+    <h3>Gemini 4 Neon: near-top benchmark score at $3 / $15 per million tokens</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Mid-tier pricing now buys near-frontier coding. Re-run your model-routing and cost assumptions this quarter.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Google launched Neon on 18 November, between Carbon (hardest tasks) and Hydrogen (everyday). It has a 1M-token context and four thinking levels. Google reports a score of 61 on the Artificial Analysis Intelligence Index at Extra High, third overall at launch. Listed price is $3 input and $15 output per million tokens; one outlet says it rises to $4 / $20 after promotion. Sources differ on whether it replaces Argon in the API or only in the app.</p>
+        <ul class="sources"><li><a href="https://9to5google.com/2026/11/18/gemini-4-neon-announcement/">9to5Google: Gemini 4 Neon announcement</a></li><li><a href="https://venturebeat.com/technology/google-launches-gemini-4-neon-with-opus-5-5-level-coding-performance-at-25-lower-api-token-prices">VentureBeat: Gemini 4 Neon</a></li><li><a href="https://www.testingcatalog.com/google-launches-gemini-4-neon-on-gemini-antigravity-and-apis/">TestingCatalog: Gemini 4 Neon at $3 per million tokens</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <footer>Curated for a 5-minute read. Generated 30 November 2026.</footer>
+</main>
+
+<script>
+  // Reading time based on the skim surface (glance + headlines + leads),
+  // since the details are collapsed by default.
+  (function () {
+    var nodes = document.querySelectorAll('.bullets li, .story h3, .story .lead');
+    var text = Array.prototype.map.call(nodes, function (n) { return n.textContent; }).join(' ');
+    if (!text.trim()) text = document.body.textContent;
+    var words = (text.trim().match(/\S+/g) || []).length;
+    var mins = Math.max(1, Math.round(words / 220));
+    var el = document.getElementById('readtime');
+    if (el) el.textContent = mins + ' min read';
+  })();
+
+  // Open external (source) links in a new tab.
+  (function () {
+    Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
+      if (/^https?:$/.test(a.protocol) && a.origin !== location.origin) {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      }
+    });
+  })();
+</script>
+</body>
+</html>
