@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- IMPORTANT: keep the date as "D Month YYYY" — the site reads it from here. -->
+  <title>AI News Digest &mdash; 1 December 2026</title>
+  <!-- One-line executive summary. The site uses this as the archive preview. -->
+  <meta name="description" content="A thin, verification-limited day: Gemini 4 Argon's launch pricing doubles, Nvidia's CEO faces House interviews over chip diversion, the US remote-access chip rule is in force, and OpenAI's frontier-standards push continues.">
+  <style>
+    :root {
+      --ink: #17181c;
+      --muted: #6b7280;
+      --faint: #9aa1a9;
+      --line: #ececef;
+      --bg: #ffffff;
+      --panel: #fafafa;
+      --accent: #2563eb;
+      --maxw: 720px;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: var(--maxw); margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+
+    .masthead { margin-bottom: 2.25rem; }
+    .eyebrow {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem;
+    }
+    .masthead h1 {
+      font-size: 2rem; font-weight: 700; letter-spacing: -0.02em;
+      margin: 0 0 0.6rem; line-height: 1.15;
+    }
+    .subline {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem;
+      color: var(--muted); font-size: 0.9rem;
+    }
+    .subline .dot { color: var(--faint); }
+    .readtime {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-weight: 600; color: var(--ink);
+      background: var(--panel); border: 1px solid var(--line);
+      padding: 0.12rem 0.55rem; border-radius: 999px; font-size: 0.82rem;
+    }
+
+    .glance {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: 12px; padding: 1.25rem 1.5rem 1.4rem; margin-bottom: 2.5rem;
+    }
+    .glance h2 {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted); margin: 0 0 0.85rem;
+    }
+    .bullets { margin: 0; padding: 0; list-style: none; counter-reset: g; }
+    .bullets li {
+      position: relative; padding-left: 2rem; margin-bottom: 0.7rem;
+      font-size: 0.98rem;
+    }
+    .bullets li:last-child { margin-bottom: 0; }
+    .bullets li::before {
+      counter-increment: g; content: counter(g);
+      position: absolute; left: 0; top: 0.05rem;
+      width: 1.4rem; height: 1.4rem; border-radius: 50%;
+      background: var(--accent); color: #fff;
+      font-size: 0.75rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .bullets li strong { font-weight: 700; }
+
+    .story { padding: 1.5rem 0; border-top: 1px solid var(--line); }
+    .story:first-of-type { border-top: none; padding-top: 0; }
+    .kicker { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem; }
+    .tag {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--accent);
+    }
+    .kicker .when { font-size: 0.78rem; color: var(--faint); }
+    .story h3 {
+      font-size: 1.18rem; font-weight: 700; letter-spacing: -0.01em;
+      margin: 0 0 0.5rem; line-height: 1.3;
+    }
+    .lead { margin: 0; font-size: 1rem; color: #2c2f36; }
+    .lead .wm { font-weight: 700; color: var(--ink); }
+
+    details { margin-top: 0.75rem; }
+    summary {
+      cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 0.35rem;
+      font-size: 0.82rem; font-weight: 600; color: var(--accent);
+      user-select: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "›"; transition: transform 0.15s ease; font-size: 1rem; }
+    details[open] summary::after { transform: rotate(90deg); }
+    .detail { padding-top: 0.6rem; color: #33363d; font-size: 0.95rem; }
+    .detail p { margin: 0 0 0.75rem; }
+    ul.sources { margin: 0.5rem 0 0; padding-left: 1.1rem; font-size: 0.85rem; color: var(--muted); }
+    ul.sources li { margin-bottom: 0.2rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    footer {
+      margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line);
+      color: var(--faint); font-size: 0.82rem;
+    }
+    @media (max-width: 480px) { main { padding: 2rem 1.15rem 3rem; } .masthead h1 { font-size: 1.6rem; } }
+  </style>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <div class="eyebrow">AI Executive Brief</div>
+    <h1>1 December 2026</h1>
+    <div class="subline">
+      <span class="readtime" id="readtime">&mdash; min read</span>
+      <span class="dot">&middot;</span>
+      <span>Latest AI news and noteworthy updates</span>
+    </div>
+  </header>
+
+  <!-- The 5 things a busy exec needs. One line each. Keep it to five. -->
+  <section class="glance">
+    <h2>At a glance</h2>
+    <ol class="bullets" data-summary>
+      <li><strong>Gemini 4 Argon price doubles today.</strong> Third-party trackers say the $2/$10 intro rate becomes $4/$20 per million tokens.</li>
+      <li><strong>Nvidia faces Congress.</strong> Jensen Huang is due for closed-door House interviews on chip diversion in early December.</li>
+      <li><strong>Remote-access chip rule stands.</strong> Commerce's November rule limits overseas rental of advanced AI compute.</li>
+      <li><strong>OpenAI keeps pushing shared frontier standards.</strong> Its September posts set the agenda; independent reaction is thin.</li>
+    </ol>
+  </section>
+
+  <!-- One <article> per story. Headline + a single "why it matters" line up top;
+       bury depth and sources inside <details> so the default view stays skimmable. -->
+  <!-- Keep the story date visible in .when. Use "Ongoing" for continuing
+       stories and label older background explicitly when useful. -->
+  <article class="story">
+    <div class="kicker"><span class="tag">Developer platforms</span><span class="when">1 Dec</span></div>
+    <h3>Gemini 4 Argon's introductory API price is reported to double today</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Budget for $4 input / $20 output per million tokens, not the $2/$10 launch rate, and re-check cost-per-task before scaling Argon workloads.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Several third-party pricing trackers report the promotional rate ended 30 November. One tracker could not find Argon on Google's own pricing page in October, so confirm against Google's official page before committing spend.</p>
+        <ul class="sources"><li><a href="https://fourweekmba.com/ai-gemini-4-models-explained-carbon-argon-hydrogen-prices/">FourWeekMBA: Gemini 4 models explained</a></li><li><a href="https://www.mindstudio.ai/blog/gemini-4-argon-pricing">MindStudio: Gemini 4 Argon pricing</a></li><li><a href="https://finimize.com/content/google-ships-gemini-4-argon-with-a-clear-price-clock">Finimize: Google ships Gemini 4 Argon with a clear price clock</a></li></ul>
+      </div>
+    </details>
+  </article>
+  <article class="story">
+    <div class="kicker"><span class="tag">Policy</span><span class="when">Ongoing</span></div>
+    <h3>Nvidia's CEO is due for closed-door House interviews on chip diversion</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Export-control compliance is now a CEO-level liability for chip vendors; expect tighter customer vetting and more disclosure.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Axios reports Jensen Huang and general counsel Tim Teter agreed to transcribed interviews with the House Foreign Affairs, Intelligence and China select committees in early December. Exact dates were still being set in mid-November, and no outcome is reported yet. This continues the story in the 29 November digest.</p>
+        <ul class="sources"><li><a href="https://axios.com/2026/11/17/nvidia-jensen-huang-congress-testify-dates">Axios: Jensen Huang agrees to face Congress</a></li><li><a href="https://www.bostonglobe.com/2026/11/17/business/nvidia-national-security-committee-jensen-huang/">Boston Globe: Nvidia national security committee</a></li><li><a href="https://www.scmp.com/news/china/diplomacy/article/3374412/us-congress-widens-nvidia-probe-seeking-testimony-jensen-huang-and-trump-officials">SCMP: Congress widens Nvidia probe</a></li></ul>
+      </div>
+    </details>
+  </article>
+  <article class="story">
+    <div class="kicker"><span class="tag">Policy</span><span class="when">Ongoing</span></div>
+    <h3>The US remote-access rule for AI chips is the new compliance baseline</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Renting Nvidia capacity abroad no longer sidesteps export controls; cloud and data-centre contracts with China-linked customers need review.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>BIS issued an interim final rule on 16 November restricting remote access to advanced chips and servers from certain countries, with case-by-case review. Law-firm and industry analyses describe it; check the Federal Register for the final status.</p>
+        <ul class="sources"><li><a href="https://www.squirepattonboggs.com/insights/publications/bis-issues-rule-restricting-remote-access/">Squire Patton Boggs: BIS issues rule restricting remote access</a></li><li><a href="https://www.semiconductors.org/?p=32008">SIA statement on the new export control rule</a></li><li><a href="https://www.scmp.com/tech/article/3374639/us-tightens-ai-chip-export-curbs-close-chinas-overseas-data-centre-loophole">SCMP: US tightens AI chip export curbs</a></li></ul>
+      </div>
+    </details>
+  </article>
+  <article class="story">
+    <div class="kicker"><span class="tag">Safety &amp; policy</span><span class="when">Background (Sep 2026)</span></div>
+    <h3>OpenAI's case for voluntary shared frontier standards is the template to watch</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> If labs adopt common slow-down thresholds, they become de facto procurement and insurance requirements; plan for them.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Older background, labelled as such. OpenAI's 21 September post argues international safety and security standards matter as much as alignment research and would not be licences or pre-release approvals. Its 9 September post calls for shared standards on when development should slow or stop. Some aggregators report a fresh OpenAI proposal today; I found no primary source for that.</p>
+        <ul class="sources"><li><a href="https://openai.com/index/building-standards-next-phase-ai/">OpenAI: Building standards for the next phase of AI</a></li><li><a href="https://openai.com/index/ai-policy-window/">OpenAI: AI policy window</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <footer>Curated for a 5-minute read. Generated 1 December 2026.</footer>
+</main>
+
+<script>
+  // Reading time based on the skim surface (glance + headlines + leads),
+  // since the details are collapsed by default.
+  (function () {
+    var nodes = document.querySelectorAll('.bullets li, .story h3, .story .lead');
+    var text = Array.prototype.map.call(nodes, function (n) { return n.textContent; }).join(' ');
+    if (!text.trim()) text = document.body.textContent;
+    var words = (text.trim().match(/\S+/g) || []).length;
+    var mins = Math.max(1, Math.round(words / 220));
+    var el = document.getElementById('readtime');
+    if (el) el.textContent = mins + ' min read';
+  })();
+
+  // Open external (source) links in a new tab.
+  (function () {
+    Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
+      if (/^https?:$/.test(a.protocol) && a.origin !== location.origin) {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      }
+    });
+  })();
+</script>
+</body>
+</html>
