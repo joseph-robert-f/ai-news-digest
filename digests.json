@@ -1,7 +1,16 @@
 {
-  "generated": "2026-12-01T10:37:52.212Z",
-  "count": 135,
+  "generated": "2026-12-02T10:38:04.327Z",
+  "count": 136,
   "digests": [
+    {
+      "date": "2026-12-02",
+      "title": "AI News Digest — 2 December 2026",
+      "path": "2026/December/30 November - 6 December/2 December AI News Digest Report.html",
+      "year": 2026,
+      "month": "December",
+      "week": "30 November - 6 December",
+      "summary": "Anthropic delays its next Claude pretraining run to January, Nvidia and SpaceX unveil an orbital AI server, AWS previews rule-enforcing and bug-finding agent tools, and OpenAI announces a cyber model on AWS."
+    },
     {
       "date": "2026-12-01",
       "title": "AI News Digest — 1 December 2026",

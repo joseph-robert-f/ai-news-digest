@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- IMPORTANT: keep the date as "D Month YYYY" — the site reads it from here. -->
+  <title>AI News Digest &mdash; 2 December 2026</title>
+  <!-- One-line executive summary. The site uses this as the archive preview. -->
+  <meta name="description" content="Anthropic delays its next Claude pretraining run to January, Nvidia and SpaceX unveil an orbital AI server, AWS previews rule-enforcing and bug-finding agent tools, and OpenAI announces a cyber model on AWS.">
+  <style>
+    :root {
+      --ink: #17181c;
+      --muted: #6b7280;
+      --faint: #9aa1a9;
+      --line: #ececef;
+      --bg: #ffffff;
+      --panel: #fafafa;
+      --accent: #2563eb;
+      --maxw: 720px;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: var(--maxw); margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+
+    .masthead { margin-bottom: 2.25rem; }
+    .eyebrow {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem;
+    }
+    .masthead h1 {
+      font-size: 2rem; font-weight: 700; letter-spacing: -0.02em;
+      margin: 0 0 0.6rem; line-height: 1.15;
+    }
+    .subline {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem;
+      color: var(--muted); font-size: 0.9rem;
+    }
+    .subline .dot { color: var(--faint); }
+    .readtime {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-weight: 600; color: var(--ink);
+      background: var(--panel); border: 1px solid var(--line);
+      padding: 0.12rem 0.55rem; border-radius: 999px; font-size: 0.82rem;
+    }
+
+    .glance {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: 12px; padding: 1.25rem 1.5rem 1.4rem; margin-bottom: 2.5rem;
+    }
+    .glance h2 {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted); margin: 0 0 0.85rem;
+    }
+    .bullets { margin: 0; padding: 0; list-style: none; counter-reset: g; }
+    .bullets li {
+      position: relative; padding-left: 2rem; margin-bottom: 0.7rem;
+      font-size: 0.98rem;
+    }
+    .bullets li:last-child { margin-bottom: 0; }
+    .bullets li::before {
+      counter-increment: g; content: counter(g);
+      position: absolute; left: 0; top: 0.05rem;
+      width: 1.4rem; height: 1.4rem; border-radius: 50%;
+      background: var(--accent); color: #fff;
+      font-size: 0.75rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .bullets li strong { font-weight: 700; }
+
+    .story { padding: 1.5rem 0; border-top: 1px solid var(--line); }
+    .story:first-of-type { border-top: none; padding-top: 0; }
+    .kicker { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem; }
+    .tag {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--accent);
+    }
+    .kicker .when { font-size: 0.78rem; color: var(--faint); }
+    .story h3 {
+      font-size: 1.18rem; font-weight: 700; letter-spacing: -0.01em;
+      margin: 0 0 0.5rem; line-height: 1.3;
+    }
+    .lead { margin: 0; font-size: 1rem; color: #2c2f36; }
+    .lead .wm { font-weight: 700; color: var(--ink); }
+
+    details { margin-top: 0.75rem; }
+    summary {
+      cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 0.35rem;
+      font-size: 0.82rem; font-weight: 600; color: var(--accent);
+      user-select: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "›"; transition: transform 0.15s ease; font-size: 1rem; }
+    details[open] summary::after { transform: rotate(90deg); }
+    .detail { padding-top: 0.6rem; color: #33363d; font-size: 0.95rem; }
+    .detail p { margin: 0 0 0.75rem; }
+    ul.sources { margin: 0.5rem 0 0; padding-left: 1.1rem; font-size: 0.85rem; color: var(--muted); }
+    ul.sources li { margin-bottom: 0.2rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    footer {
+      margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line);
+      color: var(--faint); font-size: 0.82rem;
+    }
+    @media (max-width: 480px) { main { padding: 2rem 1.15rem 3rem; } .masthead h1 { font-size: 1.6rem; } }
+  </style>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <div class="eyebrow">AI Executive Brief</div>
+    <h1>2 December 2026</h1>
+    <div class="subline">
+      <span class="readtime" id="readtime">&mdash; min read</span>
+      <span class="dot">&middot;</span>
+      <span>Latest AI news and noteworthy updates</span>
+    </div>
+  </header>
+
+  <section class="glance">
+    <h2>At a glance</h2>
+    <ol class="bullets" data-summary>
+      <li><strong>Anthropic delays its next model.</strong> Pretraining slips from November to January for safety and security work.</li>
+      <li><strong>Nvidia and SpaceX plan AI servers in orbit.</strong> Kyber Galaxy targets a 2027 launch; costs are unproven.</li>
+      <li><strong>AWS targets agent control and code quality.</strong> Greenlight enforces agent rules; Project C2 hunts bugs.</li>
+      <li><strong>OpenAI goes deeper on AWS.</strong> GPT-6.2 Cyber and Bedrock managed agents were announced.</li>
+      <li><strong>Apple&ndash;OpenAI suit widens.</strong> Apple now cites 481 alleged trade secrets.</li>
+    </ol>
+  </section>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Frontier models</span><span class="when">30 Nov – 1 Dec</span></div>
+    <h3>Anthropic pushes its next Claude pretraining run back at least six weeks, to January</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Plan around no new Anthropic frontier model before early 2027; current Claude models are unaffected.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Per CEO Dario Amodei's 30 November essay as reported by several outlets, pretraining moves from November 2026 to January 2027 for security and alignment work, with no incident cited. Anthropic would extend the delay if safety work misses internal targets, and will wait 14 days before using a newly trained model for AI research. Amodei also wants regulation imposing a 60&ndash;90 day wait. The delay covers training, not a launch date. Outlets differ on scope; I could not reach the essay itself, so treat details as reported.</p>
+        <ul class="sources"><li><a href="https://www.androidauthority.com/anthropic-claude-model-delay-six-weeks-3741590/">Android Authority</a></li><li><a href="https://www.macobserver.com/news/anthropic-delays-next-claude-model-urges-openai-and-google-to-follow/">Mac Observer</a></li><li><a href="https://insertfuture.com/en/article/anthropic-delays-next-model-laws-slow-ai">Insert Future</a></li><li><a href="https://uz.kursiv.media/en/2026-12-01/anthropic-delays-new-claude-models/">Kursiv</a></li></ul>
+      </div>
+    </details>
+  </article>
+  <article class="story">
+    <div class="kicker"><span class="tag">Infrastructure</span><span class="when">1 Dec</span></div>
+    <h3>Nvidia and SpaceX unveil Kyber Galaxy, an AI server for orbital data centres</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Space compute is now a vendor roadmap item, but 2027 launch, cost and launch-risk questions mean it is not a near-term capacity plan.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Announced at GTC Washington: a rack-scale system based on Vera Rubin NVL72, hardened for radiation and cooled by radiators, for SpaceX's Starmind satellites. Launch is planned for 2027; Nvidia does not present any orbital deployment as complete. Weight, power and price are unstated. Epoch AI estimates the chips alone at about $4M per system. The FT reports that lenders behind a $40B SpaceX GPU financing sought to bar the chips from launch.</p>
+        <ul class="sources"><li><a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Launches-Space-Computing-Rocketing-AI-Into-Orbit/default.aspx">Nvidia press release</a></li><li><a href="https://www.space.com/space-exploration/satellites/the-heart-of-starmind-nvidia-announces-new-computing-platform-for-spacex-ai-satellites">Space.com</a></li><li><a href="https://www.techrepublic.com/article/news-nvidia-spacex-kyber-galaxy-orbital-ai/">TechRepublic</a></li><li><a href="https://finance.yahoo.com/technology/article/nvidia-debuts-space-based-ai-server-for-orbital-data-centers-designed-with-spacex-125723910.html">Yahoo Finance</a></li></ul>
+      </div>
+    </details>
+  </article>
+  <article class="story">
+    <div class="kicker"><span class="tag">Agents</span><span class="when">1 Dec</span></div>
+    <h3>AWS previews Greenlight, which enforces agent rules outside the agent</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Agent governance is moving from prompts to external, provable enforcement; add it to your agent-risk review.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Public preview at re:Invent. Plain-English rules are converted into deterministic ones and enforced by an engine outside the agent's harness, because rules inside the reasoning loop can be worked around. It works with Kiro and as a plugin for Claude Code and Codex. Delta, Salesforce, ServiceNow and Accenture are named as evaluators. No pricing or GA date yet.</p>
+        <ul class="sources"><li><a href="https://www.geekwire.com/2026/with-greenlight-aws-is-using-math-to-keep-ai-agents-from-going-rogue/">GeekWire</a></li><li><a href="https://www.eweek.com/news/aws-reinvent-2026-keynote-ai/">eWeek</a></li><li><a href="https://techplugged.com/aws-greenlight-automated-reasoning-ai-agents/">TechPlugged</a></li><li><a href="https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates">Amazon news briefing</a></li></ul>
+      </div>
+    </details>
+  </article>
+  <article class="story">
+    <div class="kicker"><span class="tag">Developer platforms</span><span class="when">1 Dec</span></div>
+    <h3>AWS's Project C2 finds bugs frontier models miss, in gated preview</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> If the 800-bug claim holds up, pair-testing with automated reasoning could change code-review and security-scan budgets.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Described as a neuro-symbolic system: agents plus automated reasoning find candidate bugs, write tests to prove them and propose fixes. AWS reports 800+ bugs across 22 popular open-source projects and internal use on Aurora, DynamoDB and EC2. Results are AWS's own and the preview is gated. One outlet calls it &ldquo;Project Code Confidence&rdquo;.</p>
+        <ul class="sources"><li><a href="https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates">Amazon news briefing</a></li><li><a href="https://wpnews.pro/news/at-re-invent-aws-accelerates-agentic-coding-with-mathematical-bug-hunting-tools">wpnews</a></li><li><a href="https://tbreak.com/aws-reinvent-2026-amplify-kiro-crews-project-c2/">TBreak</a></li></ul>
+      </div>
+    </details>
+  </article>
+  <article class="story">
+    <div class="kicker"><span class="tag">Frontier models</span><span class="when">1 Dec</span></div>
+    <h3>OpenAI announces GPT-6.2 Cyber with AWS and puts managed agents on Bedrock</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> OpenAI models are now a procurement option inside AWS; security teams should check eligibility for the gated cyber model.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Reported: GPT-6.2 Cyber improves cybersecurity tasks and token efficiency, with no release date, benchmarks or savings figures. Amazon Bedrock Managed Agents for OpenAI is in public preview. Cyber-model access needs OpenAI's Daybreak programme; a $25M credit pool runs to 31 March 2027 (up to $50,000 per customer). I found no OpenAI primary page, so confirm terms with OpenAI or AWS.</p>
+        <ul class="sources"><li><a href="https://maxsaibrief.com/articles/2026-12-02-openai-gpt-6-2-cyber-google-cellgemma-amazon-ergo/">Max's AI Brief</a></li><li><a href="https://zerohour.day/item/1a46f37d4ffcdf713939036afee228ef0acf61f9">ZeroHour: GPT-6.2 Cyber</a></li><li><a href="https://zerohour.day/story/574d73863e278ecf03a82d84050cc1ce8b927592">ZeroHour: Bedrock credits</a></li></ul>
+      </div>
+    </details>
+  </article>
+  <article class="story">
+    <div class="kicker"><span class="tag">Legal</span><span class="when">Ongoing</span></div>
+    <h3>Apple says it has found 481 trade secrets it alleges OpenAI took</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> The Apple&ndash;OpenAI fight over hardware talent is widening; expect discovery to reach OpenAI's device plans and supplier talks.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>New since the 30 November digest: Apple's expanded claim cites at least 481 trade secrets, mostly tied to hardware chief Tang Tan, plus product strategy, cost and personnel data. OpenAI filed 12 counterclaims on 27 November alleging supplier pressure, and says it agreed not to use the alleged secrets. Apple calls the counterclaims a distraction. Allegations are unproven.</p>
+        <ul class="sources"><li><a href="https://www.cnn.com/2026/11/27/tech/openai-apple-countersuit">CNN</a></li><li><a href="https://www.cbsnews.com/news/openai-countersues-apple-trade-secrets-lawsuit/">CBS News</a></li><li><a href="https://finance.yahoo.com/technology/ai/articles/apple-alleges-openai-stole-481-005106802.html">Yahoo Finance</a></li></ul>
+      </div>
+    </details>
+  </article>
+  <article class="story">
+    <div class="kicker"><span class="tag">Markets</span><span class="when">Reported 1 Dec</span></div>
+    <h3>OpenAI reportedly trims its valuation to close a roughly $20B round</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Investor hesitancy at the top of the market is a signal for AI vendor-concentration risk and pricing leverage.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Reports say OpenAI seeks up to $20B at about $1.25T, down from an earlier target near $30B at $1.4T+, with about $11B committed at a first close. These are reported figures from secondary outlets, not confirmed terms; the round had not closed.</p>
+        <ul class="sources"><li><a href="https://finance.yahoo.com/technology/ai/articles/openai-cuts-valuation-close-20-141000609.html">Yahoo Finance</a></li><li><a href="https://www.neoteo.com/en/openais-reported-20-billion-target-and-partial-first-close">NeoTeo</a></li></ul>
+      </div>
+    </details>
+  </article>
+  <article class="story">
+    <div class="kicker"><span class="tag">Research</span><span class="when">1 Dec</span></div>
+    <h3>Google DeepMind releases CellGemma, an open model that predicts cell drug responses</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> An Apache 2.0 model that runs on one GPU lowers the cost of virtual drug screening, but it ranks candidates and does not replace lab validation.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Built on Gemma 4 E4B and trained on over 564M cell states, it predicts how cells respond to drugs, cytokines and CRISPR edits. In Google's test, drugs it prioritised raised GPNMB expression in thyroid cancer cell lines (&ldquo;several&rdquo; worked; count not given). Performance varies by dataset. Coverage is mostly launch reporting, not peer review.</p>
+        <ul class="sources"><li><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/">Google blog</a></li><li><a href="https://www.marktechpost.com/2026/12/01/google-deepmind-cellgemma-open-model-cell-response/">MarkTechPost</a></li><li><a href="https://alphasignal.ai/news/google-deepmind-s-cellgemma-predicts-drug-responses-on-a-single-gpu">AlphaSignal</a></li></ul>
+      </div>
+    </details>
+  </article>
+  <article class="story">
+    <div class="kicker"><span class="tag">Policy &amp; privacy</span><span class="when">1 Dec</span></div>
+    <h3>Google lets users keep Search history while opting out of AI training</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Consumer data-control norms are shifting; review whether your own products need a similar history-versus-training split.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>The setting stops future Search, Maps and Shopping activity from training generative AI, rolling out globally &ldquo;over the coming months&rdquo;. Earlier saved history stays eligible unless deleted, and Google may still use activity submitted as feedback or needed for safety.</p>
+        <ul class="sources"><li><a href="https://blog.google/products-and-platforms/products/search/search-services-history-controls/">Google blog</a></li><li><a href="https://www.techrepublic.com/article/news-google-ai-training-opt-out-search-history/">TechRepublic</a></li><li><a href="https://www.androidheadlines.com/2026/12/google-search-history-ai-training-opt-out.html">Android Headlines</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <footer>Curated for a 5-minute read. Generated 2 December 2026.</footer>
+</main>
+
+<script>
+  // Reading time based on the skim surface (glance + headlines + leads),
+  // since the details are collapsed by default.
+  (function () {
+    var nodes = document.querySelectorAll('.bullets li, .story h3, .story .lead');
+    var text = Array.prototype.map.call(nodes, function (n) { return n.textContent; }).join(' ');
+    if (!text.trim()) text = document.body.textContent;
+    var words = (text.trim().match(/\S+/g) || []).length;
+    var mins = Math.max(1, Math.round(words / 220));
+    var el = document.getElementById('readtime');
+    if (el) el.textContent = mins + ' min read';
+  })();
+
+  // Open external (source) links in a new tab.
+  (function () {
+    Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
+      if (/^https?:$/.test(a.protocol) && a.origin !== location.origin) {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      }
+    });
+  })();
+</script>
+</body>
+</html>
