@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- IMPORTANT: keep the date as "D Month YYYY" — the site reads it from here. -->
+  <title>AI News Digest &mdash; 3 December 2026</title>
+  <!-- One-line executive summary. The site uses this as the archive preview. -->
+  <meta name="description" content="A thin, verification-limited day: House scrutiny of Nvidia chip diversion continues, the EU nudifier-app ban reaches its deadline, and Gemini 4 Live and Discovery Loop funding stay unconfirmed.">
+  <style>
+    :root {
+      --ink: #17181c;
+      --muted: #6b7280;
+      --faint: #9aa1a9;
+      --line: #ececef;
+      --bg: #ffffff;
+      --panel: #fafafa;
+      --accent: #2563eb;
+      --maxw: 720px;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: var(--maxw); margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+
+    .masthead { margin-bottom: 2.25rem; }
+    .eyebrow {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem;
+    }
+    .masthead h1 {
+      font-size: 2rem; font-weight: 700; letter-spacing: -0.02em;
+      margin: 0 0 0.6rem; line-height: 1.15;
+    }
+    .subline {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem;
+      color: var(--muted); font-size: 0.9rem;
+    }
+    .subline .dot { color: var(--faint); }
+    .readtime {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-weight: 600; color: var(--ink);
+      background: var(--panel); border: 1px solid var(--line);
+      padding: 0.12rem 0.55rem; border-radius: 999px; font-size: 0.82rem;
+    }
+
+    .glance {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: 12px; padding: 1.25rem 1.5rem 1.4rem; margin-bottom: 2.5rem;
+    }
+    .glance h2 {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted); margin: 0 0 0.85rem;
+    }
+    .bullets { margin: 0; padding: 0; list-style: none; counter-reset: g; }
+    .bullets li {
+      position: relative; padding-left: 2rem; margin-bottom: 0.7rem;
+      font-size: 0.98rem;
+    }
+    .bullets li:last-child { margin-bottom: 0; }
+    .bullets li::before {
+      counter-increment: g; content: counter(g);
+      position: absolute; left: 0; top: 0.05rem;
+      width: 1.4rem; height: 1.4rem; border-radius: 50%;
+      background: var(--accent); color: #fff;
+      font-size: 0.75rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .bullets li strong { font-weight: 700; }
+
+    .story { padding: 1.5rem 0; border-top: 1px solid var(--line); }
+    .story:first-of-type { border-top: none; padding-top: 0; }
+    .kicker { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem; }
+    .tag {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--accent);
+    }
+    .kicker .when { font-size: 0.78rem; color: var(--faint); }
+    .story h3 {
+      font-size: 1.18rem; font-weight: 700; letter-spacing: -0.01em;
+      margin: 0 0 0.5rem; line-height: 1.3;
+    }
+    .lead { margin: 0; font-size: 1rem; color: #2c2f36; }
+    .lead .wm { font-weight: 700; color: var(--ink); }
+
+    details { margin-top: 0.75rem; }
+    summary {
+      cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 0.35rem;
+      font-size: 0.82rem; font-weight: 600; color: var(--accent);
+      user-select: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "›"; transition: transform 0.15s ease; font-size: 1rem; }
+    details[open] summary::after { transform: rotate(90deg); }
+    .detail { padding-top: 0.6rem; color: #33363d; font-size: 0.95rem; }
+    .detail p { margin: 0 0 0.75rem; }
+    ul.sources { margin: 0.5rem 0 0; padding-left: 1.1rem; font-size: 0.85rem; color: var(--muted); }
+    ul.sources li { margin-bottom: 0.2rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    footer {
+      margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line);
+      color: var(--faint); font-size: 0.82rem;
+    }
+    @media (max-width: 480px) { main { padding: 2rem 1.15rem 3rem; } .masthead h1 { font-size: 1.6rem; } }
+  </style>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <div class="eyebrow">AI Executive Brief</div>
+    <h1>3 December 2026</h1>
+    <div class="subline">
+      <span class="readtime" id="readtime">&mdash; min read</span>
+      <span class="dot">&middot;</span>
+      <span>Latest AI news and noteworthy updates</span>
+    </div>
+  </header>
+
+  <section class="glance">
+    <h2>At a glance</h2>
+    <ol class="bullets" data-summary>
+      <li><strong>Nvidia scrutiny continues.</strong> House interviews on chip diversion ended 2 Dec; no outcome is public.</li>
+      <li><strong>EU nudifier ban.</strong> The AI Act compliance date was 2 Dec; enforcement is untested.</li>
+      <li><strong>Gemini 4 Live.</strong> Reported, but Google has not confirmed it.</li>
+      <li><strong>Discovery Loop.</strong> Sourced reports show funding talks, not a closed $1.2B round.</li>
+    </ol>
+  </section>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Policy</span><span class="when">1&ndash;2 Dec</span></div>
+    <h3>Nvidia faces two days of House interviews on chip diversion; no outcome is public yet</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Chip-export rules are still being written, so buyers and vendors should plan for tighter controls on AI hardware sales to China.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Three House committees set transcribed interviews with Jensen Huang for 1 December and with Nvidia general counsel Tim Teter for 2 December. The probe covers alleged diversion of advanced US chips to China through Megaspeed, which has denied the allegations. Reports say Huang resigned on 12 November and has since returned to Nvidia. I found no published account of what was said in either interview.</p>
+        <p>Legislation is the next step. Senator Banks says his AI OVERWATCH Act, which would codify current export controls on advanced AI chips, is in the FY2027 NDAA. I could not confirm whether it survives conference.</p>
+        <ul class="sources"><li><a href="https://letsdatascience.com/news/ousted-nvidia-ceo-jensen-huang-agrees-to-testify-dec-1-a09df9c6">Lets Data Science: Huang agrees to appear before Congress 1 Dec</a></li><li><a href="https://www.ctvnews.ca/business/article/jensen-huangs-return-to-nvidia-fuels-washington-fight-over-chinas-chip-access/">CTV News: Huang&rsquo;s return fuels Washington fight over China chip access</a></li><li><a href="https://www.banks.senate.gov/?p=11620">Sen. Banks: AI OVERWATCH Act in the FY2027 NDAA (July 2026)</a></li></ul>
+      </div>
+    </details>
+  </article>
+  <article class="story">
+    <div class="kicker"><span class="tag">Regulation</span><span class="when">2 Dec</span></div>
+    <h3>EU deadline for the AI Act ban on &ldquo;nudifier&rdquo; apps arrives, with enforcement unclear</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Any product that can generate non-consensual intimate imagery now faces EU liability, so check image and video features for this risk.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>The European Parliament says companies have until 2 December 2026 to bring systems into line with the ban. Euronews reports fines of up to &euro;35 million or 7% of global turnover and says the ban covers images, video and audio. Tech Policy Press says enforcement depends on national authorities and the European AI Office working together. I did not confirm the Council&rsquo;s final adoption or Official Journal publication, so verify the legal text before relying on the date.</p>
+        <ul class="sources"><li><a href="https://www.europarl.europa.eu/news/en/press-room/20260611IPR45207/ai-act-ep-approves-simplification-measures-and-nudifier-app-ban">European Parliament: AI Act simplification and nudifier-app ban approved</a></li><li><a href="https://www.euronews.com/2026/05/20/the-eu-simplifies-the-ai-act-and-bans-nudifier-apps">Euronews: the EU simplifies the AI Act and bans nudifier apps</a></li><li><a href="https://www.techpolicy.press/eu-moves-to-regulate-ai-nudification-but-key-challenges-remain">Tech Policy Press: EU moves to regulate AI nudification</a></li></ul>
+      </div>
+    </details>
+  </article>
+  <article class="story">
+    <div class="kicker"><span class="tag">Models</span><span class="when">Reported, unconfirmed</span></div>
+    <h3>Google is reported to be releasing Gemini 4 Live; Google has not confirmed it</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Voice and live translation are a likely next product wave, but do not plan around this until Google publishes details.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Crypto Briefing reports that Gemini 4 Live appeared in Cloud billing listings before any formal Google DeepMind announcement. Aggregator roundups describe a rollout across the Gemini app, Translate, Meet and AI Studio, but they disagree on status and I found no Google post. Background: Gemini 4 Argon launched on 30 September.</p>
+        <ul class="sources"><li><a href="https://cryptobriefing.com/google-gemini-4-live-public-release/">Crypto Briefing: Google prepares Gemini 4 Live for public release</a></li><li><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/">Google: Gemini 4 Argon (30 September background)</a></li></ul>
+      </div>
+    </details>
+  </article>
+  <article class="story">
+    <div class="kicker"><span class="tag">Funding</span><span class="when">Ongoing</span></div>
+    <h3>Jeff Dean&rsquo;s Discovery Loop: a funding figure circulating today does not match the sourced reports</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Treat &ldquo;$1.2 billion seed&rdquo; claims as unverified; sourced reports show talks, not a closed round.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Discovery Loop launched on 5 August 2026 with co-founders Jeff Dean, Sanjay Ghemawat, Oriol Vinyals and Quoc Le. Reports describe talks to raise about $1 billion at roughly a $10 billion valuation, and a later target near $50 billion. The company has not confirmed these figures. I found no source for a closed $1.2 billion round.</p>
+        <ul class="sources"><li><a href="https://dealroom.co/news/144858-jeff-deans-ai-startup-is-in-talks-to-raise-1-billion-at-a-10-billion-val/">Dealroom: Jeff Dean&rsquo;s AI startup in talks to raise $1B</a></li><li><a href="https://cryptobriefing.com/jeff-dean-discovery-loop-50b-valuation/">Crypto Briefing: Discovery Loop targets a $50B valuation</a></li><li><a href="https://radical.vc/articles/radical-reads-jeff-dean-on-launching-discovery-loop/">Radical Ventures: Jeff Dean on launching Discovery Loop</a></li></ul>
+      </div>
+    </details>
+  </article>
+  <article class="story">
+    <div class="kicker"><span class="tag">Editor&rsquo;s note</span><span class="when">3 Dec</span></div>
+    <h3>Several widely shared 3 December headlines were left out</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Aggregators repeated claims that primary sources do not support, so this brief has four stories, not six.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>OpenAI&rsquo;s Dots launched on 29 September, not today. Amazon&rsquo;s open model from Velocity Labs is Strands Decider 2B from 1 October; I could not find an &ldquo;Ergo&rdquo; model. I found no Senate floor speech by Senator Sanders that calls AI a national emergency, and no 50,000-patient lung-nodule trial. OpenAI&rsquo;s training pause was announced in August. Anthropic&rsquo;s and OpenAI&rsquo;s funding and training items were covered in the 2 December brief.</p>
+        <ul class="sources">
+          <li><a href="https://openai.com/index/introducing-dots/">OpenAI: Introducing Dots</a></li>
+          <li><a href="https://techcrunch.com/2026/10/01/amazon-releases-its-own-jev-clone-as-decision-models-flood-the-web/">TechCrunch: Amazon releases its own Jev clone</a></li>
+          <li><a href="https://fortune.com/2026/08/18/openai-says-it-paused-ai-training-for-two-weeks-and-announces-new-security-protocols-following-hugging-face-hack/">Fortune: OpenAI paused AI training for two weeks</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+<footer>Curated for a 5-minute read. Generated 3 December 2026.</footer>
+</main>
+
+<script>
+  // Reading time based on the skim surface (glance + headlines + leads),
+  // since the details are collapsed by default.
+  (function () {
+    var nodes = document.querySelectorAll('.bullets li, .story h3, .story .lead');
+    var text = Array.prototype.map.call(nodes, function (n) { return n.textContent; }).join(' ');
+    if (!text.trim()) text = document.body.textContent;
+    var words = (text.trim().match(/\S+/g) || []).length;
+    var mins = Math.max(1, Math.round(words / 220));
+    var el = document.getElementById('readtime');
+    if (el) el.textContent = mins + ' min read';
+  })();
+
+  // Open external (source) links in a new tab.
+  (function () {
+    Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
+      if (/^https?:$/.test(a.protocol) && a.origin !== location.origin) {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      }
+    });
+  })();
+</script>
+</body>
+</html>
