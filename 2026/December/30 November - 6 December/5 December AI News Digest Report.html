@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- IMPORTANT: keep the date as "D Month YYYY" — the site reads it from here. -->
+  <title>AI News Digest &mdash; 5 December 2026</title>
+  <!-- One-line executive summary. The site uses this as the archive preview. -->
+  <meta name="description" content="Amazon ships a 1.1T-parameter open-weight model and a rules engine for AI agents, while Anthropic publishes lattice-cryptography research that dents confidence in post-quantum standards.">
+  <style>
+    :root {
+      --ink: #17181c;
+      --muted: #6b7280;
+      --faint: #9aa1a9;
+      --line: #ececef;
+      --bg: #ffffff;
+      --panel: #fafafa;
+      --accent: #2563eb;
+      --maxw: 720px;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: var(--maxw); margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+
+    .masthead { margin-bottom: 2.25rem; }
+    .eyebrow {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem;
+    }
+    .masthead h1 {
+      font-size: 2rem; font-weight: 700; letter-spacing: -0.02em;
+      margin: 0 0 0.6rem; line-height: 1.15;
+    }
+    .subline {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem;
+      color: var(--muted); font-size: 0.9rem;
+    }
+    .subline .dot { color: var(--faint); }
+    .readtime {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-weight: 600; color: var(--ink);
+      background: var(--panel); border: 1px solid var(--line);
+      padding: 0.12rem 0.55rem; border-radius: 999px; font-size: 0.82rem;
+    }
+
+    .glance {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: 12px; padding: 1.25rem 1.5rem 1.4rem; margin-bottom: 2.5rem;
+    }
+    .glance h2 {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted); margin: 0 0 0.85rem;
+    }
+    .bullets { margin: 0; padding: 0; list-style: none; counter-reset: g; }
+    .bullets li {
+      position: relative; padding-left: 2rem; margin-bottom: 0.7rem;
+      font-size: 0.98rem;
+    }
+    .bullets li:last-child { margin-bottom: 0; }
+    .bullets li::before {
+      counter-increment: g; content: counter(g);
+      position: absolute; left: 0; top: 0.05rem;
+      width: 1.4rem; height: 1.4rem; border-radius: 50%;
+      background: var(--accent); color: #fff;
+      font-size: 0.75rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .bullets li strong { font-weight: 700; }
+
+    .story { padding: 1.5rem 0; border-top: 1px solid var(--line); }
+    .story:first-of-type { border-top: none; padding-top: 0; }
+    .kicker { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem; }
+    .tag {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--accent);
+    }
+    .kicker .when { font-size: 0.78rem; color: var(--faint); }
+    .story h3 {
+      font-size: 1.18rem; font-weight: 700; letter-spacing: -0.01em;
+      margin: 0 0 0.5rem; line-height: 1.3;
+    }
+    .lead { margin: 0; font-size: 1rem; color: #2c2f36; }
+    .lead .wm { font-weight: 700; color: var(--ink); }
+
+    details { margin-top: 0.75rem; }
+    summary {
+      cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 0.35rem;
+      font-size: 0.82rem; font-weight: 600; color: var(--accent);
+      user-select: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "›"; transition: transform 0.15s ease; font-size: 1rem; }
+    details[open] summary::after { transform: rotate(90deg); }
+    .detail { padding-top: 0.6rem; color: #33363d; font-size: 0.95rem; }
+    .detail p { margin: 0 0 0.75rem; }
+    ul.sources { margin: 0.5rem 0 0; padding-left: 1.1rem; font-size: 0.85rem; color: var(--muted); }
+    ul.sources li { margin-bottom: 0.2rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    footer {
+      margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line);
+      color: var(--faint); font-size: 0.82rem;
+    }
+    @media (max-width: 480px) { main { padding: 2rem 1.15rem 3rem; } .masthead h1 { font-size: 1.6rem; } }
+  </style>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <div class="eyebrow">AI Executive Brief</div>
+    <h1>5 December 2026</h1>
+    <div class="subline">
+      <span class="readtime" id="readtime">&mdash; min read</span>
+      <span class="dot">&middot;</span>
+      <span>Latest AI news and noteworthy updates</span>
+    </div>
+  </header>
+
+  <!-- The 5 things a busy exec needs. One line each. Keep it to five. -->
+  <section class="glance">
+    <h2>At a glance</h2>
+    <ol class="bullets" data-summary>
+      <li><strong>Amazon Ergo.</strong> First open-weight Amazon model: 1.1T parameters, $1 / $3 per million tokens on Bedrock.</li>
+      <li><strong>AWS Greenlight.</strong> Preview service that enforces plain-language rules on AI agents outside the model.</li>
+      <li><strong>Anthropic cryptography papers.</strong> Claude-found quantum attack is far from practical, but it lowers confidence in structured lattices.</li>
+      <li><strong>F5 and Zenity.</strong> Talks reported at about $1B; no deal is announced.</li>
+      <li><strong>Thin day.</strong> Several aggregator claims failed verification and were left out.</li>
+    </ol>
+  </section>
+
+  <!-- Keep the story date visible in .when. Use "Ongoing" for continuing
+       stories and label older background explicitly when useful. -->
+  <article class="story">
+    <div class="kicker"><span class="tag">Models</span><span class="when">1 Dec</span></div>
+    <h3>Amazon releases Ergo, its first open-weight model, at 1.1 trillion parameters</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Open weights from a hyperscaler give enterprises a self-hostable coding model at a low API price. Treat the benchmark lead as Amazon&rsquo;s own claim until independent tests appear.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Ergo is a mixture-of-experts model with 55B active parameters and a 1M-token context window. It is priced at $1 input and $3 output per million tokens on Amazon Bedrock, and it can be served with SGLang and vLLM. Amazon reports a 2.9-point lead over Claude Opus 5.5 on DeepSWE; this is a vendor result, and detailed standard benchmarks are not published. Speeds of about 2,200 tokens per second are reported for the Trainium3SR Turbo mode.</p>
+        <ul class="sources"><li><a href="https://venturebeat.com/technology/amazon-debuts-open-weights-ai-model-ergo-running-at-up-to-2-200-tokens-per-second-on-its-trainium-chips">VentureBeat: Amazon debuts open-weights model Ergo</a></li><li><a href="https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/">TechCrunch: Amazon releases its first open-weight model, Ergo</a></li><li><a href="https://www.govinfosecurity.com/aws-enters-open-weight-ai-race-ergo-a-33559">GovInfoSecurity: AWS enters the open-weight AI race</a></li><li><a href="https://decrypt.co/384382/amazon-unveils-ergo-massive-open-ai-model-agentic-coding">Decrypt: Amazon unveils Ergo</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Agents</span><span class="when">1 Dec</span></div>
+    <h3>AWS Greenlight previews deterministic, outside-the-model rules for AI agents</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Agent risk teams get a way to enforce spend caps and action limits that the agent cannot talk its way around. It is a preview, so test it before you plan around it.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Users write rules in plain language; Greenlight converts them to formal representations, checks each agent action, and blocks any action that breaks a rule. Rules run in Strands Box, an open-source agent sandbox. Coverage names Delta, Salesforce, Datadog and ServiceNow as customers, and says multi-agent support is planned. Independent evaluation is limited so far.</p>
+        <ul class="sources"><li><a href="https://aws.amazon.com/greenlight/">AWS: Greenlight product page</a></li><li><a href="https://aboutamazon.com/news/aws/aws-greenlight-automated-reasoning-ai-agents">Amazon: AWS Greenlight lets organizations trust AI agents</a></li><li><a href="https://geekwire.com/2026/with-greenlight-aws-is-using-math-to-keep-ai-agents-from-going-rogue">GeekWire: AWS is using math to keep AI agents from going rogue</a></li><li><a href="https://thenextweb.com/news/aws-greenlight-automated-reasoning-ai-agents">The Next Web: AWS Greenlight uses maths to stop AI agents breaking company rules</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Security</span><span class="when">30 Nov &middot; follow-up</span></div>
+    <h3>Anthropic&rsquo;s lattice-cryptography papers: a Claude-found quantum attack, but not a practical one</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Security teams should not panic, but should confirm they can swap cryptographic algorithms quickly (crypto-agility). Anthropic itself says its confidence in structured lattices is lower.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Anthropic published four theoretical papers on 30 November. An internal Claude research model reportedly found a quantum algorithm that beats earlier methods on some math problems behind ML-KEM and ML-DSA, but only at key sizes far above real use. At real key sizes the method is &ldquo;dramatically slower&rdquo; than existing attacks. An outside review panel found no improvement in classical attacks on mainstream lattice cryptography. RSA is not affected by this work. Anthropic published the papers and Lean 4 proofs on GitHub.</p>
+        <ul class="sources"><li><a href="https://betanews.com/article/anthropic-claude-lattice-cryptography-papers/">BetaNews: Anthropic Claude lattice cryptography papers</a></li><li><a href="https://analyticsindiamag.com/ai-news/anthropic-claude-finds-mathematical-weakness-in-two-post-quantum-encryption-standards">Analytics India Magazine: Claude finds a mathematical weakness in two post-quantum standards</a></li><li><a href="https://www.csoonline.com/article/4255093/anthropics-ai-driven-cryptography-breakthrough-puts-enterprise-crypto-agility-to-the-test.html">CSO Online: Anthropic&rsquo;s AI-driven cryptography breakthrough puts crypto-agility to the test</a></li><li><a href="https://www.nextgov.com/cybersecurity/2026/12/anthropic-research-raises-questions-about-security-post-quantum-encryption/417476/">Nextgov: Anthropic research raises questions about security of post-quantum encryption</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">M&amp;A</span><span class="when">Reported 30 Nov</span></div>
+    <h3>F5 is reported to be in talks to buy AI-agent security startup Zenity for about $1B</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> If it closes, agent security keeps consolidating into network and application vendors. No deal is signed, and neither company has confirmed talks.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Calcalist reported the talks on 30 November, with a cash-and-stock structure. Zenity raised a $125M Series C in August 2026. F5 bought CalypsoAI in September 2025 and SurePath AI in June 2026. Price and structure are reported figures only.</p>
+        <ul class="sources"><li><a href="https://calcalistech.com/ctechnews/article/p8fg4zedh">Calcalist: F5 in talks to acquire Zenity</a></li><li><a href="https://www.digitaltoday.co.kr/en/view/133422/f5-in-talks-to-buy-ai-agent-security-startup-zenity-for-1-billion-dollars">Digital Today: F5 in talks to buy Zenity for $1 billion</a></li><li><a href="https://www.startupresearcher.com/news/f5-in-talks-to-acquire-zenity-for-us-1-billion">Startup Researcher: F5 in talks to acquire Zenity</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Legal</span><span class="when">Mid-Nov &middot; background</span></div>
+    <h3>An Ontario appeal court keeps Canadian publishers&rsquo; copyright suit against OpenAI in Ontario</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> OpenAI must defend the case in Canada, not only in US courts. A separate US Second Circuit appeal (Raw Story) is still pending.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Reports say the Ontario Court of Appeal dismissed OpenAI&rsquo;s jurisdiction appeal. A &ldquo;revived suit&rdquo; headline on some aggregators for 4 December refers to a US appeals decision that I could not find: the Second Circuit heard argument in March 2026 and I found no ruling. The exact Ontario ruling date is not confirmed here.</p>
+        <ul class="sources"><li><a href="https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/11/13/court-allows-news-publishers-copyright-lawsuit-against-openai-to-go-ahead/">BNN Bloomberg: Court allows news publishers&rsquo; copyright lawsuit against OpenAI to go ahead</a></li><li><a href="https://news.bloomberglaw.com/ip-law/judges-appear-open-to-undoing-openai-escape-from-copyright-suit">Bloomberg Law: Judges appear open to undoing OpenAI win in copyright suit</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Verification</span><span class="when">Left out</span></div>
+    <h3>Six widely shared items did not meet the sourcing bar</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Do not act on these yet.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Qwen4-35B-A3B: no source found; the real release is Qwen3.6-35B-A3B (April 2026, Apache 2.0). Instagram blocking unlabeled photorealistic content: the verifiable policy limits reach for unlabeled AI-persona profiles (August 2026). &ldquo;OpenAI missed revenue targets&rdquo;: the sourced report is from April 2026, not new. A White House task-force &ldquo;first safety deadlines&rdquo; item: dates conflict and contents are not public. An NSA caution to AI labs on crypto research: not found. A US appeals ruling reviving a publisher suit: not found. Aggregators were the only source for each claim; several news hosts were unreachable from this environment.</p>
+        <ul class="sources"><li><a href="https://www.marktechpost.com/2026/04/16/qwen-team-open-sources-qwen3-6-35b-a3b-a-sparse-moe-vision-language-model-with-3b-active-parameters-and-agentic-coding-capabilities/">MarkTechPost: Qwen3.6-35B-A3B open-sourced</a></li><li><a href="https://techcrunch.com/2026/08/31/instagram-puts-new-limits-on-undisclosed-ai-profiles/">TechCrunch: Instagram puts new limits on undisclosed AI profiles</a></li><li><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/market-slumps-as-openai-reportedly-misses-internal-targets-for-active-users-and-revenue-nvidia-oracle-amd-and-coreweave-shares-all-tremble-on-the-news">Tom&rsquo;s Hardware: OpenAI reportedly misses internal targets (April 2026)</a></li><li><a href="https://semafor.com/article/10/15/2026/white-houses-ai-task-force-gets-to-work">Semafor: White House&rsquo;s AI task force gets to work</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <footer>Curated for a 5-minute read. Generated 5 December 2026.</footer>
+</main>
+
+<script>
+  // Reading time based on the skim surface (glance + headlines + leads),
+  // since the details are collapsed by default.
+  (function () {
+    var nodes = document.querySelectorAll('.bullets li, .story h3, .story .lead');
+    var text = Array.prototype.map.call(nodes, function (n) { return n.textContent; }).join(' ');
+    if (!text.trim()) text = document.body.textContent;
+    var words = (text.trim().match(/\S+/g) || []).length;
+    var mins = Math.max(1, Math.round(words / 220));
+    var el = document.getElementById('readtime');
+    if (el) el.textContent = mins + ' min read';
+  })();
+
+  // Open external (source) links in a new tab.
+  (function () {
+    Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
+      if (/^https?:$/.test(a.protocol) && a.origin !== location.origin) {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      }
+    });
+  })();
+</script>
+</body>
+</html>

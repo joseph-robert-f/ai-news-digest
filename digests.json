@@ -1,7 +1,16 @@
 {
-  "generated": "2026-12-04T10:37:28.140Z",
-  "count": 138,
+  "generated": "2026-12-05T10:37:34.008Z",
+  "count": 139,
   "digests": [
+    {
+      "date": "2026-12-05",
+      "title": "AI News Digest — 5 December 2026",
+      "path": "2026/December/30 November - 6 December/5 December AI News Digest Report.html",
+      "year": 2026,
+      "month": "December",
+      "week": "30 November - 6 December",
+      "summary": "Amazon ships a 1.1T-parameter open-weight model and a rules engine for AI agents, while Anthropic publishes lattice-cryptography research that dents confidence in post-quantum standards."
+    },
     {
       "date": "2026-12-04",
       "title": "AI News Digest — 4 December 2026",
