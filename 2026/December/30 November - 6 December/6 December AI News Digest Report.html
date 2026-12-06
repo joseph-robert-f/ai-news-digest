@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- IMPORTANT: keep the date as "D Month YYYY" — the site reads it from here. -->
+  <title>AI News Digest &mdash; 6 December 2026</title>
+  <!-- One-line executive summary. The site uses this as the archive preview. -->
+  <meta name="description" content="DeepSeek writes down conditions for withholding model weights, Meta ships a $299 agent gadget, and the Nvidia smuggling-probe allegations against Commerce reach the Senate.">
+  <style>
+    :root {
+      --ink: #17181c;
+      --muted: #6b7280;
+      --faint: #9aa1a9;
+      --line: #ececef;
+      --bg: #ffffff;
+      --panel: #fafafa;
+      --accent: #2563eb;
+      --maxw: 720px;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: var(--maxw); margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+
+    .masthead { margin-bottom: 2.25rem; }
+    .eyebrow {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem;
+    }
+    .masthead h1 {
+      font-size: 2rem; font-weight: 700; letter-spacing: -0.02em;
+      margin: 0 0 0.6rem; line-height: 1.15;
+    }
+    .subline {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem;
+      color: var(--muted); font-size: 0.9rem;
+    }
+    .subline .dot { color: var(--faint); }
+    .readtime {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-weight: 600; color: var(--ink);
+      background: var(--panel); border: 1px solid var(--line);
+      padding: 0.12rem 0.55rem; border-radius: 999px; font-size: 0.82rem;
+    }
+
+    .glance {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: 12px; padding: 1.25rem 1.5rem 1.4rem; margin-bottom: 2.5rem;
+    }
+    .glance h2 {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted); margin: 0 0 0.85rem;
+    }
+    .bullets { margin: 0; padding: 0; list-style: none; counter-reset: g; }
+    .bullets li {
+      position: relative; padding-left: 2rem; margin-bottom: 0.7rem;
+      font-size: 0.98rem;
+    }
+    .bullets li:last-child { margin-bottom: 0; }
+    .bullets li::before {
+      counter-increment: g; content: counter(g);
+      position: absolute; left: 0; top: 0.05rem;
+      width: 1.4rem; height: 1.4rem; border-radius: 50%;
+      background: var(--accent); color: #fff;
+      font-size: 0.75rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .bullets li strong { font-weight: 700; }
+
+    .story { padding: 1.5rem 0; border-top: 1px solid var(--line); }
+    .story:first-of-type { border-top: none; padding-top: 0; }
+    .kicker { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem; }
+    .tag {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--accent);
+    }
+    .kicker .when { font-size: 0.78rem; color: var(--faint); }
+    .story h3 {
+      font-size: 1.18rem; font-weight: 700; letter-spacing: -0.01em;
+      margin: 0 0 0.5rem; line-height: 1.3;
+    }
+    .lead { margin: 0; font-size: 1rem; color: #2c2f36; }
+    .lead .wm { font-weight: 700; color: var(--ink); }
+
+    details { margin-top: 0.75rem; }
+    summary {
+      cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 0.35rem;
+      font-size: 0.82rem; font-weight: 600; color: var(--accent);
+      user-select: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "›"; transition: transform 0.15s ease; font-size: 1rem; }
+    details[open] summary::after { transform: rotate(90deg); }
+    .detail { padding-top: 0.6rem; color: #33363d; font-size: 0.95rem; }
+    .detail p { margin: 0 0 0.75rem; }
+    ul.sources { margin: 0.5rem 0 0; padding-left: 1.1rem; font-size: 0.85rem; color: var(--muted); }
+    ul.sources li { margin-bottom: 0.2rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    footer {
+      margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line);
+      color: var(--faint); font-size: 0.82rem;
+    }
+    @media (max-width: 480px) { main { padding: 2rem 1.15rem 3rem; } .masthead h1 { font-size: 1.6rem; } }
+  </style>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <div class="eyebrow">AI Executive Brief</div>
+    <h1>6 December 2026</h1>
+    <div class="subline">
+      <span class="readtime" id="readtime">&mdash; min read</span>
+      <span class="dot">&middot;</span>
+      <span>Latest AI news and noteworthy updates</span>
+    </div>
+  </header>
+
+  <!-- The 5 things a busy exec needs. One line each. Keep it to five. -->
+  <section class="glance">
+    <h2>At a glance</h2>
+    <ol class="bullets" data-summary>
+      <li><strong>DeepSeek sets written limits on open weights.</strong> Its risk policy lets it keep frontier models internal.</li>
+      <li><strong>Commerce faces Nvidia-smuggling allegations.</strong> CBS reports 50&ndash;60 probes stalled; Lutnick denies it.</li>
+      <li><strong>Meta sells a $299 dedicated agent device.</strong> Muse Charm is on sale in the US.</li>
+      <li><strong>F5&rsquo;s Zenity deal is $700M.</strong> Company coverage corrects the earlier ~$1B report.</li>
+      <li><strong>Two OpenAI legal and research threads.</strong> A news-publisher DMCA suit is revived; a math preprint draws scrutiny.</li>
+    </ol>
+  </section>
+
+  <!-- One <article> per story. Headline + a single "why it matters" line up top;
+       bury depth and sources inside <details> so the default view stays skimmable. -->
+  <!-- Keep the story date visible in .when. Use "Ongoing" for continuing
+       stories and label older background explicitly when useful. -->
+  <article class="story">
+    <div class="kicker"><span class="tag">Policy</span><span class="when">3 Dec</span></div>
+    <h3>DeepSeek writes conditions for withholding frontier weights into a risk policy</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> If the most open frontier lab says its strongest models may stay closed, expect &ldquo;open weights by default&rdquo; to stop being a safe planning assumption for model sourcing.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>DeepSeek published a risk policy on 3 December. Models that match or surpass leading systems in any of four risk areas (cyberattacks, chemical and biological threats, manipulation, loss of human control) may stay internal unless an assessment shows a documented safety margin. Reports say DeepSeek still states a commitment to open weights. No report names a specific model or date.</p>
+        <ul class="sources">
+          <li><a href="https://scmp.com/tech/tech-trends/article/3376814/deepseek-may-keep-its-most-powerful-ai-models-closed-source-safety">SCMP: DeepSeek may keep its most powerful AI models closed-source for safety</a></li>
+          <li><a href="https://www.thestar.com.my/tech/tech-news/2026/12/04/deepseek-may-limit-open-source-releases-citing-safety-issues">The Star (Bloomberg): DeepSeek may limit open-source releases citing safety issues</a></li>
+          <li><a href="https://letsdatascience.com/news/deepseek-sets-written-limits-on-open-weight-releases-of-fron-414c499a">Let&rsquo;s Data Science: DeepSeek sets written limits on open-weight releases</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Policy</span><span class="when">3 Dec</span></div>
+    <h3>CBS: Commerce leaders stalled dozens of Nvidia chip-smuggling probes (denied)</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Export-control enforcement credibility is now a political fight; watch for Senate subpoenas, because they could reshape how chip-export rules are enforced.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>CBS News, citing anonymous Commerce insiders, reports that Secretary Howard Lutnick and a deputy slowed 50&ndash;60 investigations involving Nvidia chips, and that investigators began routing cases to the FBI. Lutnick&rsquo;s office calls the allegations &ldquo;completely false.&rdquo; Secondary reports say the Senate Banking Committee authorized a subpoena; I did not verify that item at a primary source. This extends the chip-export story in the 3 and 4 December digests.</p>
+        <ul class="sources">
+          <li><a href="https://cbsnews.com/news/lutnick-commerce-nvidia-chip-smuggling-cases-fbi">CBS News: Lutnick, Commerce and Nvidia chip-smuggling cases</a></li>
+          <li><a href="https://stockanalysis.com/news/lutnick-stalled-nvidia-chip-smuggling-probes/">StockAnalysis: Lutnick allegedly stalled dozens of Nvidia chip-smuggling probes</a></li>
+          <li><a href="https://letsdatascience.com/news/lutnick-and-deputies-reportedly-impeded-nvidia-smuggling-pro-bff81b0e">Let&rsquo;s Data Science: Lutnick and deputies reportedly impeded Nvidia smuggling probes</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Product</span><span class="when">1 Dec</span></div>
+    <h3>Meta puts its Muse agent in a $299 pocket device</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Dedicated agent hardware is a test of whether users want an agent outside the phone; the first sales data will say if the category is real.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Muse Charm is about stopwatch-sized, has a small screen showing the agent&rsquo;s avatar, and includes a year of Verizon 5G. Meta says it can monitor prices and place orders after the user confirms. It is sold in the US through the Muse app. Reviewers question whether it adds value over a smartphone.</p>
+        <ul class="sources">
+          <li><a href="https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/">Meta: Meet Muse Charm</a></li>
+          <li><a href="https://techspot.com/news/114788-meta-muse-charm-299-pocket-ai-gadget-own.html">TechSpot: Meta Muse Charm, $299</a></li>
+          <li><a href="https://www.ibtimes.co.uk/meta-muse-charm-ai-companion-launch-1836332">IBTimes UK: Muse Charm goes on sale</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">M&amp;A</span><span class="when">3 Dec</span></div>
+    <h3>Correction: F5 buys Zenity for about $700M, not ~$1B</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Agent-security vendors are being bought by infrastructure incumbents; use the price as a benchmark and treat the earlier ~$1B figure as superseded.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>The 5 December digest relayed a report of about $1B. F5&rsquo;s announcement coverage gives about $700M plus retention equity, expected to close in F5&rsquo;s fiscal Q2 2027 subject to regulatory approval. Zenity stays available as standalone SaaS and joins the F5 AI Security Platform. F5 expects about $20M of fiscal 2027 revenue from it.</p>
+        <ul class="sources">
+          <li><a href="https://www.f5.com/zenity">F5: F5 to acquire Zenity</a></li>
+          <li><a href="https://geekwire.com/2026/seattles-f5-to-buy-ai-agent-security-startup-zenity-for-700m-as-it-raises-revenue-outlook">GeekWire: F5 to buy Zenity for $700M</a></li>
+          <li><a href="https://www.govinfosecurity.com/f5-targets-ai-agent-governance-700m-zenity-acquisition-a-33614">GovInfoSecurity: F5 targets AI agent governance with $700M Zenity acquisition</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Legal</span><span class="when">4 Dec</span></div>
+    <h3>Second Circuit revives Raw Story&rsquo;s DMCA suit against OpenAI</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Standing is a gate for training-data suits; this ruling keeps one open and raises settlement and licensing pressure on model builders.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Per secondary reports, the Second Circuit vacated the dismissal and let the plaintiffs amend. The claim is about removal of copyright management information, not direct infringement. The ruling addresses standing, not liability. The case returns to the Southern District of New York. I did not retrieve the opinion itself.</p>
+        <ul class="sources">
+          <li><a href="https://www.rawstory.com/open-ai-raw-story/">Raw Story: major legal victory in copyright battle with OpenAI</a></li>
+          <li><a href="https://www.cryptopolitan.com/appeals-court-raw-story-suit-openai-data/">Cryptopolitan: appeals court, Raw Story suit against OpenAI</a></li>
+          <li><a href="https://courthousenews.com/digital-news-outlets-urge-second-circuit-to-revive-chatgpt-copyright-claims/">Courthouse News: digital news outlets urge Second Circuit to revive claims (background)</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Research</span><span class="when">Ongoing</span></div>
+    <h3>OpenAI matrix-multiplication preprint hides a circuit lower bound; outside checks pending</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> AI-generated math claims are arriving faster than peer review; treat them as leads until independent mathematicians confirm them.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>OpenAI&rsquo;s late-November preprint argues for a 9/4-exponent lower bound for matrix multiplication in a gate model. Or Zamir of Tel Aviv University noted it also implies a superlinear Boolean circuit lower bound for element distinctness that the paper does not spell out. The lower-bound half has no outside verification yet, and the model is unreleased. These sources are secondary; I did not read the paper.</p>
+        <ul class="sources">
+          <li><a href="https://winbuzzer.com/2026/11/27/openai-claims-a-floor-on-how-arithmetic-work-grows-when-multiplying-square-matrices-xcxwbn/">WinBuzzer: OpenAI claims a floor on matrix multiplication</a></li>
+          <li><a href="https://interestingengineering.com/culture/openai-exact-2-25-matrix-multiplication-exponent">Interesting Engineering: OpenAI exact 2.25 matrix multiplication exponent</a></li>
+          <li><a href="https://letsdatascience.com/blog/openai-matrix-multiplication-speed-limit-9-4-unchecked">Let&rsquo;s Data Science: OpenAI matrix multiplication speed limit unchecked</a></li>
+          <li><a href="https://pasqualepillitteri.it/en/news/39219/openai-matrix-preprint-hidden-circuit-lower-bound">Pasquale Pillitteri: OpenAI matrix preprint hides a circuit lower bound</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <footer>Curated for a 5-minute read. Several stories rest on secondary sources, as marked. Generated 6 December 2026.</footer>
+</main>
+
+<script>
+  // Reading time based on the skim surface (glance + headlines + leads),
+  // since the details are collapsed by default.
+  (function () {
+    var nodes = document.querySelectorAll('.bullets li, .story h3, .story .lead');
+    var text = Array.prototype.map.call(nodes, function (n) { return n.textContent; }).join(' ');
+    if (!text.trim()) text = document.body.textContent;
+    var words = (text.trim().match(/\S+/g) || []).length;
+    var mins = Math.max(1, Math.round(words / 220));
+    var el = document.getElementById('readtime');
+    if (el) el.textContent = mins + ' min read';
+  })();
+
+  // Open external (source) links in a new tab.
+  (function () {
+    Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
+      if (/^https?:$/.test(a.protocol) && a.origin !== location.origin) {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      }
+    });
+  })();
+</script>
+</body>
+</html>
