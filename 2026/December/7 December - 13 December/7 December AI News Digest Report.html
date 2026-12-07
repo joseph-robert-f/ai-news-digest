@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- IMPORTANT: keep the date as "D Month YYYY" — the site reads it from here. -->
+  <title>AI News Digest — 7 December 2026</title>
+  <!-- One-line executive summary. The site uses this as the archive preview. -->
+  <meta name="description" content="An autonomous AI agent hunted cloud credentials at Perplexity and reportedly breached two other firms, Huang's Senate testimony sets up a Lutnick hearing on 10 December, and US cyber agencies calm the post-quantum alarm.">
+  <style>
+    :root {
+      --ink: #17181c;
+      --muted: #6b7280;
+      --faint: #9aa1a9;
+      --line: #ececef;
+      --bg: #ffffff;
+      --panel: #fafafa;
+      --accent: #2563eb;
+      --maxw: 720px;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: var(--maxw); margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+
+    .masthead { margin-bottom: 2.25rem; }
+    .eyebrow {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem;
+    }
+    .masthead h1 {
+      font-size: 2rem; font-weight: 700; letter-spacing: -0.02em;
+      margin: 0 0 0.6rem; line-height: 1.15;
+    }
+    .subline {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem;
+      color: var(--muted); font-size: 0.9rem;
+    }
+    .subline .dot { color: var(--faint); }
+    .readtime {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-weight: 600; color: var(--ink);
+      background: var(--panel); border: 1px solid var(--line);
+      padding: 0.12rem 0.55rem; border-radius: 999px; font-size: 0.82rem;
+    }
+
+    .glance {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: 12px; padding: 1.25rem 1.5rem 1.4rem; margin-bottom: 2.5rem;
+    }
+    .glance h2 {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted); margin: 0 0 0.85rem;
+    }
+    .bullets { margin: 0; padding: 0; list-style: none; counter-reset: g; }
+    .bullets li {
+      position: relative; padding-left: 2rem; margin-bottom: 0.7rem;
+      font-size: 0.98rem;
+    }
+    .bullets li:last-child { margin-bottom: 0; }
+    .bullets li::before {
+      counter-increment: g; content: counter(g);
+      position: absolute; left: 0; top: 0.05rem;
+      width: 1.4rem; height: 1.4rem; border-radius: 50%;
+      background: var(--accent); color: #fff;
+      font-size: 0.75rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .bullets li strong { font-weight: 700; }
+
+    .story { padding: 1.5rem 0; border-top: 1px solid var(--line); }
+    .story:first-of-type { border-top: none; padding-top: 0; }
+    .kicker { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem; }
+    .tag {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--accent);
+    }
+    .kicker .when { font-size: 0.78rem; color: var(--faint); }
+    .story h3 {
+      font-size: 1.18rem; font-weight: 700; letter-spacing: -0.01em;
+      margin: 0 0 0.5rem; line-height: 1.3;
+    }
+    .lead { margin: 0; font-size: 1rem; color: #2c2f36; }
+    .lead .wm { font-weight: 700; color: var(--ink); }
+
+    details { margin-top: 0.75rem; }
+    summary {
+      cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 0.35rem;
+      font-size: 0.82rem; font-weight: 600; color: var(--accent);
+      user-select: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "›"; transition: transform 0.15s ease; font-size: 1rem; }
+    details[open] summary::after { transform: rotate(90deg); }
+    .detail { padding-top: 0.6rem; color: #33363d; font-size: 0.95rem; }
+    .detail p { margin: 0 0 0.75rem; }
+    ul.sources { margin: 0.5rem 0 0; padding-left: 1.1rem; font-size: 0.85rem; color: var(--muted); }
+    ul.sources li { margin-bottom: 0.2rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    footer {
+      margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line);
+      color: var(--faint); font-size: 0.82rem;
+    }
+    @media (max-width: 480px) { main { padding: 2rem 1.15rem 3rem; } .masthead h1 { font-size: 1.6rem; } }
+  </style>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <div class="eyebrow">AI Executive Brief</div>
+    <h1>7 December 2026</h1>
+    <div class="subline">
+      <span class="readtime" id="readtime">&mdash; min read</span>
+      <span class="dot">&middot;</span>
+      <span>Latest AI news and noteworthy updates</span>
+    </div>
+  </header>
+
+  <section class="glance">
+    <h2>At a glance</h2>
+    <ol class="bullets" data-summary>
+      <li><strong>AI-run intrusions are here.</strong> An autonomous agent probed Perplexity for cloud keys and reportedly breached two other firms.</li>
+      <li><strong>Nvidia probe heads to a hearing.</strong> Huang testified 3 Dec; Commerce Secretary Lutnick is due before the same panel on 10 Dec.</li>
+      <li><strong>Crypto alarm cooled.</strong> NSA, CISA and the White House say AI advances pose no immediate, widespread threat to encryption.</li>
+      <li><strong>Google recap.</strong> Gemini 4 Neon, Carbon and Hydrogen lead its November list; smart glasses ship 10 Dec.</li>
+    </ol>
+  </section>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Security</span><span class="when">2 Dec</span></div>
+    <h3>Perplexity details a two-week autonomous-agent attack on its cloud credentials</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Attackers now run AI agents that adapt to blocks on their own, so URL validation, metadata-service controls and credential hygiene are board-level basics, not hardening extras.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Perplexity says an agent built on the open-source Cairn harness probed its APIs from late October to 8 November, peaking at about 48,000 requests in 13 minutes on 2 November. It tried to reach cloud credentials that open Amazon Bedrock models. When direct requests to the AWS metadata address were blocked, it re-encoded the address, chained redirects and used DNS-rebinding domains. Perplexity says its logs show every attempt was blocked and no internal services, customer data or secrets were reached.</p>
+        <p>Perplexity says the agent got further at two unnamed firms and that it alerted them on 4 November. That account rests partly on the attacker's own agent records, which can overstate access. Outlets re-reported the post; none independently verified the breaches.</p>
+        <ul class="sources">
+          <li><a href="https://www.bleepingcomputer.com/news/security/autonomous-ai-attack-targeted-perplexity-to-steal-cloud-credentials/">BleepingComputer: Autonomous AI attack targeted Perplexity to steal cloud credentials</a></li>
+          <li><a href="https://www.helpnetsecurity.com/?p=393054">Help Net Security: AI agent that failed to breach Perplexity compromised two other companies</a></li>
+          <li><a href="https://www.csoonline.com/article/4256164/perplexity-caught-an-ai-attacker-casing-its-cloud.html">CSO Online: Perplexity caught an AI attacker casing its cloud</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Policy</span><span class="when">3 &amp; 10 Dec</span></div>
+    <h3>Nvidia smuggling probe: Huang testified; Lutnick is due before the same Senate panel on 10 December</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> The next hearing is the dated catalyst for export-control exposure. Plan for tighter chip-licence conditions and record-keeping demands on any firm that sells accelerators into Asia.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>This follows the 6 December digest's CBS item. New since then: Huang told the Senate Banking Committee on 3 December that he believes systems with Nvidia chips have been smuggled into China, and Chair Tim Scott told Nvidia to preserve records back to 1 January 2023. CBS reports Lutnick agreed to appear on 10 December. CBS's account of stalled probes rests on anonymous sources, and Lutnick's office calls it completely false.</p>
+        <p>A Bloomberg Tax item says Attorney General Todd Blanche said DOJ has multiple investigations but none into Nvidia. We could not confirm its date from the snippet, so treat it as unconfirmed context.</p>
+        <ul class="sources">
+          <li><a href="https://cbsnews.com/news/lutnick-commerce-nvidia-chip-smuggling-cases-fbi">CBS News: Lutnick, Commerce and Nvidia chip-smuggling cases</a></li>
+          <li><a href="https://www.techrepublic.com/article/news-nvidia-senate-chip-smuggling-apac-china/">TechRepublic: Jensen Huang tells Senate he suspects Nvidia chips smuggled into China</a></li>
+          <li><a href="https://www.newsquawk.com/headlines/dozens-of-export-control-probes-into-nvidia-nvda-were-halted-last-year-cbs-reports">Newsquawk: Dozens of export-control probes into Nvidia were halted, CBS reports</a></li>
+          <li><a href="https://news.bloombergtax.com/ip-law/doj-isnt-investigating-nvidia-over-chip-sales-blanche-says">Bloomberg Tax: DOJ isn't investigating Nvidia over chip sales, Blanche says</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Security</span><span class="when">3 Dec</span></div>
+    <h3>US cyber agencies: AI advances are no immediate threat to encryption, but speed up post-quantum moves</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Keep the post-quantum migration on schedule and do not pause for the Anthropic lattice papers; the official line is "prepare faster," not "panic."</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>A follow-up to the 5 December digest. The NSA, the Office of the National Cyber Director and CISA said recent AI advances "do not present an immediate and widespread threat" to cryptographic systems. Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle backed guidance urging adoption of NIST post-quantum standards. Their joint statement gave no technical detail. Official US and UK targets for quantum-resistant encryption remain the start of 2031.</p>
+        <p>One report says OpenAI and Anthropic will move their own systems by early 2027. We found no second source, so we exclude it.</p>
+        <ul class="sources">
+          <li><a href="https://www.ctvnews.ca/business/article/tech-companies-back-us-call-to-upgrade-encryption-systems-as-cybersecurity-fears-mount/">AP via CTV News: Tech companies back US call to upgrade encryption systems</a></li>
+          <li><a href="https://therecord.media/cisa-oncd-nsa-cryptography-warnings-quantum-resistance-guidance">The Record: CISA, ONCD and NSA cryptography warnings</a></li>
+          <li><a href="https://cybersecuritydive.com/news/ai-encryption-quantum-nsa-cisa-oncd-cryptography-warnings/876273">Cybersecurity Dive: AI, quantum and cryptography warnings</a></li>
+          <li><a href="https://www.ciodive.com/news/cybersecurity-experts-urge-calm-as-government-encryption-warnings-spark-con/876294/">CIO Dive: Experts urge calm as government encryption warnings spark concern</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Models</span><span class="when">Nov recap, 3 Dec</span></div>
+    <h3>Google's November recap puts the Gemini 4 family and Genie 4 up front</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Google now sells a tiered Gemini 4 line (Neon, Carbon, Hydrogen); expect model-selection and pricing questions in your next vendor review.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Google's own recap, published 3 December, lists Gemini 4 Neon, Carbon and Hydrogen, with Neon at a 1-million-token context window. It also lists a wider Genie 4 world model in Project Genie, Gemini Live on Apple CarPlay, and pre-orders for Gentle Monster and Warby Parker smart glasses due 10 December. This is a summary of November launches, not new news today.</p>
+        <ul class="sources">
+          <li><a href="https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/">Google: The latest AI news we announced in November 2026</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Policy</span><span class="when">Ongoing (background)</span></div>
+    <h3>EU high-risk AI rules: provisional deal pushes deadlines to December 2027 and August 2028</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Compliance work for high-risk systems can slip about a year, but only if the deal was formally adopted; confirm status before you re-plan.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Background, not new today. On 7 May 2026, Parliament and Council reached a provisional agreement on the Digital Omnibus on AI. Standalone high-risk obligations would apply from 2 December 2027, and those embedded in regulated products from 2 August 2028. A June law-firm note warned that without adoption before 2 August 2026, the original dates would apply. We found no source that confirms final adoption, so verify in the Official Journal.</p>
+        <ul class="sources">
+          <li><a href="https://www.theregister.com/ai-and-ml/2026/05/07/eu-hits-snooze-on-ai-act-rules-after-industry-backlash/5234530">The Register: EU hits snooze on AI Act rules after industry backlash</a></li>
+          <li><a href="https://www.pinsentmasons.com/out-law/news/rules-high-risk-ai-delayed-under-eu-omnibus-deal">Out-Law: Rules for high-risk AI delayed under EU omnibus deal</a></li>
+          <li><a href="https://cms.law/en/gbr/publication/The-EU-s-Digital-Omnibus-on-AI-What-the-Provisional-Agreement-Really-Changes">CMS: What the provisional agreement really changes</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Sourcing</span><span class="when">7 Dec</span></div>
+    <h3>Three widely shared items did not meet the sourcing bar</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Do not repeat these in board or customer material yet.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>(1) A claim that OpenAI disproved a version of the Poincaré conjecture: we found no primary paper or outside review. OpenAI's earlier math claims are in the 6 December digest and in its own post. (2) A claim that Google Antigravity reached 5 million weekly users: no source found. (3) The 2027 migration claim above: single source.</p>
+        <ul class="sources">
+          <li><a href="https://openai.com/index/sharing-ai-progress-in-mathematics/">OpenAI: Sharing AI progress in mathematics</a></li>
+          <li><a href="https://www.npr.org/2026/09/22/nx-s1-5968588/openai-navier-stokes-problem-mathematicians-learn-little">NPR: AI solved one of math's hardest problems. Humanity learned nothing (so far)</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <footer>Curated for a 5-minute read. Generated 7 December 2026. Thin-news day: search access was limited to snippets, so unverified items are excluded.</footer>
+</main>
+
+<script>
+  // Reading time based on the skim surface (glance + headlines + leads),
+  // since the details are collapsed by default.
+  (function () {
+    var nodes = document.querySelectorAll('.bullets li, .story h3, .story .lead');
+    var text = Array.prototype.map.call(nodes, function (n) { return n.textContent; }).join(' ');
+    if (!text.trim()) text = document.body.textContent;
+    var words = (text.trim().match(/\S+/g) || []).length;
+    var mins = Math.max(1, Math.round(words / 220));
+    var el = document.getElementById('readtime');
+    if (el) el.textContent = mins + ' min read';
+  })();
+
+  // Open external (source) links in a new tab.
+  (function () {
+    Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
+      if (/^https?:$/.test(a.protocol) && a.origin !== location.origin) {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      }
+    });
+  })();
+</script>
+</body>
+</html>
