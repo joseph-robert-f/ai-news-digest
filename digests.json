@@ -1,7 +1,16 @@
 {
-  "generated": "2026-12-07T10:37:51.215Z",
-  "count": 141,
+  "generated": "2026-12-08T10:37:29.020Z",
+  "count": 142,
   "digests": [
+    {
+      "date": "2026-12-08",
+      "title": "AI News Digest — 8 December 2026",
+      "path": "2026/December/7 December - 13 December/8 December AI News Digest Report.html",
+      "year": 2026,
+      "month": "December",
+      "week": "7 December - 13 December",
+      "summary": "Reuters says the NSA is weighing clearances and first-look rules for AI cryptography research, Anthropic and OpenAI pull their cryptography migrations into 2027, and AWS takes Claude into customer data centers."
+    },
     {
       "date": "2026-12-07",
       "title": "AI News Digest — 7 December 2026",

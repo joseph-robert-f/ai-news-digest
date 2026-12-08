@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- IMPORTANT: keep the date as "D Month YYYY" — the site reads it from here. -->
+  <title>AI News Digest — 8 December 2026</title>
+  <!-- One-line executive summary. The site uses this as the archive preview. -->
+  <meta name="description" content="Reuters says the NSA is weighing clearances and first-look rules for AI cryptography research, Anthropic and OpenAI pull their cryptography migrations into 2027, and AWS takes Claude into customer data centers.">
+  <style>
+    :root {
+      --ink: #17181c;
+      --muted: #6b7280;
+      --faint: #9aa1a9;
+      --line: #ececef;
+      --bg: #ffffff;
+      --panel: #fafafa;
+      --accent: #2563eb;
+      --maxw: 720px;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: var(--maxw); margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+
+    .masthead { margin-bottom: 2.25rem; }
+    .eyebrow {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem;
+    }
+    .masthead h1 {
+      font-size: 2rem; font-weight: 700; letter-spacing: -0.02em;
+      margin: 0 0 0.6rem; line-height: 1.15;
+    }
+    .subline {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem;
+      color: var(--muted); font-size: 0.9rem;
+    }
+    .subline .dot { color: var(--faint); }
+    .readtime {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-weight: 600; color: var(--ink);
+      background: var(--panel); border: 1px solid var(--line);
+      padding: 0.12rem 0.55rem; border-radius: 999px; font-size: 0.82rem;
+    }
+
+    .glance {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: 12px; padding: 1.25rem 1.5rem 1.4rem; margin-bottom: 2.5rem;
+    }
+    .glance h2 {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted); margin: 0 0 0.85rem;
+    }
+    .bullets { margin: 0; padding: 0; list-style: none; counter-reset: g; }
+    .bullets li {
+      position: relative; padding-left: 2rem; margin-bottom: 0.7rem;
+      font-size: 0.98rem;
+    }
+    .bullets li:last-child { margin-bottom: 0; }
+    .bullets li::before {
+      counter-increment: g; content: counter(g);
+      position: absolute; left: 0; top: 0.05rem;
+      width: 1.4rem; height: 1.4rem; border-radius: 50%;
+      background: var(--accent); color: #fff;
+      font-size: 0.75rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .bullets li strong { font-weight: 700; }
+
+    .story { padding: 1.5rem 0; border-top: 1px solid var(--line); }
+    .story:first-of-type { border-top: none; padding-top: 0; }
+    .kicker { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem; }
+    .tag {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--accent);
+    }
+    .kicker .when { font-size: 0.78rem; color: var(--faint); }
+    .story h3 {
+      font-size: 1.18rem; font-weight: 700; letter-spacing: -0.01em;
+      margin: 0 0 0.5rem; line-height: 1.3;
+    }
+    .lead { margin: 0; font-size: 1rem; color: #2c2f36; }
+    .lead .wm { font-weight: 700; color: var(--ink); }
+
+    details { margin-top: 0.75rem; }
+    summary {
+      cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 0.35rem;
+      font-size: 0.82rem; font-weight: 600; color: var(--accent);
+      user-select: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "›"; transition: transform 0.15s ease; font-size: 1rem; }
+    details[open] summary::after { transform: rotate(90deg); }
+    .detail { padding-top: 0.6rem; color: #33363d; font-size: 0.95rem; }
+    .detail p { margin: 0 0 0.75rem; }
+    ul.sources { margin: 0.5rem 0 0; padding-left: 1.1rem; font-size: 0.85rem; color: var(--muted); }
+    ul.sources li { margin-bottom: 0.2rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    footer {
+      margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line);
+      color: var(--faint); font-size: 0.82rem;
+    }
+    @media (max-width: 480px) { main { padding: 2rem 1.15rem 3rem; } .masthead h1 { font-size: 1.6rem; } }
+  </style>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <div class="eyebrow">AI Executive Brief</div>
+    <h1>8 December 2026</h1>
+    <div class="subline">
+      <span class="readtime" id="readtime">&mdash; min read</span>
+      <span class="dot">&middot;</span>
+      <span>Latest AI news and noteworthy updates</span>
+    </div>
+  </header>
+
+  <section class="glance">
+    <h2>At a glance</h2>
+    <ol class="bullets" data-summary>
+      <li><strong>NSA eyes AI crypto rules.</strong> Reuters: clearances and a first look at findings, with Google, OpenAI and Anthropic already paused.</li>
+      <li><strong>Labs speed up migration.</strong> Anthropic and OpenAI move to post-quantum crypto by the first half of 2027.</li>
+      <li><strong>Claude goes on-prem.</strong> AWS will run Claude inside customer data centers.</li>
+      <li><strong>DeepMind opens ~28,000 Lean-checked papers.</strong> Compiles, but not proven faithful.</li>
+    </ol>
+  </section>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Policy</span><span class="when">6 Dec</span></div>
+    <h3>Reuters: NSA weighs clearances and a first look at AI cryptography findings</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> If adopted, any lab or vendor doing AI-assisted cryptanalysis could need government clearances. Ask your security vendors now how that would affect their roadmaps.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Two anonymous sources told Reuters the NSA is considering clearances for researchers on sensitive encryption work at commercial firms, a requirement that the agency see significant findings first, and limits on commercial users&rsquo; ability to find weaknesses in algorithms. The sources say Google, OpenAI and Anthropic have already paused this work at the NSA&rsquo;s request. Reuters could not establish how widely the rules would apply. I found no official NSA statement. Treat this as reported, not confirmed. It follows the 7 December item on the NSA, ONCD and CISA statement.</p>
+        <ul class="sources">
+          <li><a href="https://theblock.co/news/regulation/2026-12-06-nsa-weighs-restrictions-on-ai-powered-cryptography-research-as-google-openai-and-anthropic-pause-work-reuters-450823">The Block: NSA weighs restrictions on AI-powered cryptography research (Reuters)</a></li>
+          <li><a href="https://www.devdiscourse.com/article/international/4017391-exclusive-us-nsa-weighing-restrictions-on-ai-powered-cryptography-work">Devdiscourse: EXCLUSIVE - US NSA weighing restrictions on AI-powered cryptography work</a></li>
+          <li><a href="https://www.govtech.com/question-of-the-day/why-did-the-nsa-ask-ai-companies-to-stop-researching-cryptography">GovTech: Why did the NSA ask AI companies to stop researching cryptography?</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Security</span><span class="when">5 Dec</span></div>
+    <h3>Anthropic and OpenAI jointly confirm cryptography weaknesses and pull migrations into 2027</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Plan on post-quantum migration for your own systems in 2027, not 2031. The two labs say they will do it themselves by then.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>New since 7 December: the joint statement is now on Anthropic&rsquo;s site. Researchers at both labs, testing unreleased models, separately found weaknesses in parts of internet cryptography. The labs have not named the algorithms and say there is no immediate threat to the public and no effect on NIST&rsquo;s post-quantum standards. They are bringing multi-year migration timelines forward to the first half of 2027, with critical systems sooner. Public guesses that elliptic-curve cryptography is affected are speculation; neither lab has confirmed it. This item removes the single-source note on the 2027 claim in the 7 December digest.</p>
+        <ul class="sources">
+          <li><a href="https://anthropic.com/news/joint-statement-cryptography">Anthropic: Joint statement on cryptography</a></li>
+          <li><a href="https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/">TechCrunch: OpenAI and Anthropic say newfound cryptography vulnerabilities aren&rsquo;t an immediate threat</a></li>
+          <li><a href="https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/">BleepingComputer: Anthropic, OpenAI confirm flaws in cryptography securing the internet</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Platforms</span><span class="when">Early Dec (re:Invent)</span></div>
+    <h3>AWS brings Claude into customer data centers through AWS AI Factories</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Regulated buyers that could not use a cloud model now have a vendor-run, on-site route, but expect long lead times and quote-based pricing.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>AWS installs and operates the hardware inside the customer&rsquo;s facility, and access goes through Amazon Bedrock APIs. One report says AWS first assesses power, cooling and security, which can take about six months, then deployment takes three to six more. Pricing is by quote after a site assessment. Anthropic calls its managed-agents offering a beta, and the security guarantees do not yet cover Claude Managed Agents sessions. Some coverage also says OpenAI models will be offered the same way. Only a few outlets report that, with few details, so treat it as unconfirmed.</p>
+        <ul class="sources">
+          <li><a href="https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents">Amazon: AWS and Anthropic Claude on premises, managed agents</a></li>
+          <li><a href="https://claude.com/blog/run-claude-on-premises-via-AWS-AI-factories">Anthropic: Run Claude on premises via AWS AI Factories</a></li>
+          <li><a href="https://www.geekwire.com/2026/aws-brings-claude-on-premises-racing-microsoft-and-google-for-customers-that-cant-use-the-cloud/">GeekWire: AWS brings Claude on-premises</a></li>
+          <li><a href="https://www.techzine.eu/news/infrastructure/146246/aws-takes-claude-on-premises-for-the-first-time/">Techzine: AWS takes Claude on-premises for the first time</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Research</span><span class="when">5&ndash;7 Dec</span></div>
+    <h3>DeepMind quietly publishes about 28,000 AI-written Lean 4 formalizations of papers</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Cheap machine-checked formalization of research is arriving. Use it as a signal, not as proof that a paper is right.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Reports put the count between about 25,000 and 27,940, probably a timing gap. No Lean &ldquo;sorry&rdquo; placeholders remain, so the Lean kernel accepts every proof. That shows the proofs compile, not that each one matches its source paper. DeepMind&rsquo;s README warns of likely mistakes. About 4% of papers carry &ldquo;Refuted Key Results&rdquo; sections, which DeepMind says are not claims of errors in the source papers. The release came without a blog post or paper. I did not open the repository itself.</p>
+        <ul class="sources">
+          <li><a href="https://officechai.com/ai/google-deepmind-releases-ai-generated-lean-formalizations-of-nearly-28000-math-and-computer-science-papers/">OfficeChai: DeepMind releases AI-generated Lean formalizations of nearly 28,000 papers</a></li>
+          <li><a href="https://fourweekmba.com/ai-deepminds-ai-turned-27940-papers-into-checked-lean-code/">FourWeekMBA: DeepMind&rsquo;s AI turned 27,940 papers into checked Lean code</a></li>
+          <li><a href="https://aiweekly.co/alerts/deepmind-opens-ai-generated-lean-4-paper-formalizations-repo">AI Weekly: DeepMind opens AI-generated Lean 4 paper formalizations repo</a></li>
+          <li><a href="https://dealroom.co/news/179197-deepmind-quietly-releases-25-000-ai-formalised-maths-papers-in-lean-4/">Dealroom: DeepMind quietly releases 25,000 AI-formalised maths papers</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Sourcing</span><span class="when">8 Dec</span></div>
+    <h3>Several items in today&rsquo;s aggregator roundups are older than they look, or unverified</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Do not present these as today&rsquo;s news in board or customer material.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>(1) Anthropic IPO roadshow: Anthropic&rsquo;s own post and press coverage date the launch to 10 November, not this week. (2) OpenAI GPT-6 Cyber: coverage dates the release to 5 November, with access limited to approved Daybreak Red customers. (3) Railway breach and $740,000 in fraudulent AI charges: disclosed 10 November. (4) A claim that Claude helped prove the abc conjecture appears in one aggregator only. (5) Reports of OpenAI at $10B quarterly revenue and a Google encryption breakthrough came from one roundup that I could not open, because the host is blocked in this session. I excluded all five. Search coverage for 8 December was thin.</p>
+        <ul class="sources">
+          <li><a href="https://anthropic.com/news/roadshow-launch">Anthropic: Roadshow launch</a></li>
+          <li><a href="https://www.esecurityplanet.com/news/news-openai-gpt-6-cyber-security-benchmarks/">eSecurity Planet: OpenAI unveils GPT-6 Cyber</a></li>
+          <li><a href="https://www.bleepingcomputer.com/news/apple/railway-breach-leads-to-740-000-in-fraudulent-ai-charges">BleepingComputer: Railway breach leads to $740,000 in fraudulent AI charges</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <footer>Curated for a 5-minute read. Generated 8 December 2026. Thin-news day: some sources could not be opened, so unverified items are excluded.</footer>
+</main>
+
+<script>
+  // Reading time based on the skim surface (glance + headlines + leads),
+  // since the details are collapsed by default.
+  (function () {
+    var nodes = document.querySelectorAll('.bullets li, .story h3, .story .lead');
+    var text = Array.prototype.map.call(nodes, function (n) { return n.textContent; }).join(' ');
+    if (!text.trim()) text = document.body.textContent;
+    var words = (text.trim().match(/\S+/g) || []).length;
+    var mins = Math.max(1, Math.round(words / 220));
+    var el = document.getElementById('readtime');
+    if (el) el.textContent = mins + ' min read';
+  })();
+
+  // Open external (source) links in a new tab.
+  (function () {
+    Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
+      if (/^https?:$/.test(a.protocol) && a.origin !== location.origin) {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      }
+    });
+  })();
+</script>
+</body>
+</html>
