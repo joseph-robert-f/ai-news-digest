@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- IMPORTANT: keep the date as "D Month YYYY" — the site reads it from here. -->
+  <title>AI News Digest &mdash; 9 December 2026</title>
+  <!-- One-line executive summary. The site uses this as the archive preview. -->
+  <meta name="description" content="Microsoft asks Congress for binding frontier-AI safety law in 2027, Anthropic bans cryptanalysis work on Claude, and DOJ unseals a chip-smuggling indictment naming a Super Micro co-founder.">
+  <style>
+    :root {
+      --ink: #17181c;
+      --muted: #6b7280;
+      --faint: #9aa1a9;
+      --line: #ececef;
+      --bg: #ffffff;
+      --panel: #fafafa;
+      --accent: #2563eb;
+      --maxw: 720px;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: var(--maxw); margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+
+    .masthead { margin-bottom: 2.25rem; }
+    .eyebrow {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem;
+    }
+    .masthead h1 {
+      font-size: 2rem; font-weight: 700; letter-spacing: -0.02em;
+      margin: 0 0 0.6rem; line-height: 1.15;
+    }
+    .subline {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem;
+      color: var(--muted); font-size: 0.9rem;
+    }
+    .subline .dot { color: var(--faint); }
+    .readtime {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-weight: 600; color: var(--ink);
+      background: var(--panel); border: 1px solid var(--line);
+      padding: 0.12rem 0.55rem; border-radius: 999px; font-size: 0.82rem;
+    }
+
+    .glance {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: 12px; padding: 1.25rem 1.5rem 1.4rem; margin-bottom: 2.5rem;
+    }
+    .glance h2 {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted); margin: 0 0 0.85rem;
+    }
+    .bullets { margin: 0; padding: 0; list-style: none; counter-reset: g; }
+    .bullets li {
+      position: relative; padding-left: 2rem; margin-bottom: 0.7rem;
+      font-size: 0.98rem;
+    }
+    .bullets li:last-child { margin-bottom: 0; }
+    .bullets li::before {
+      counter-increment: g; content: counter(g);
+      position: absolute; left: 0; top: 0.05rem;
+      width: 1.4rem; height: 1.4rem; border-radius: 50%;
+      background: var(--accent); color: #fff;
+      font-size: 0.75rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .bullets li strong { font-weight: 700; }
+
+    .story { padding: 1.5rem 0; border-top: 1px solid var(--line); }
+    .story:first-of-type { border-top: none; padding-top: 0; }
+    .kicker { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem; }
+    .tag {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--accent);
+    }
+    .kicker .when { font-size: 0.78rem; color: var(--faint); }
+    .story h3 {
+      font-size: 1.18rem; font-weight: 700; letter-spacing: -0.01em;
+      margin: 0 0 0.5rem; line-height: 1.3;
+    }
+    .lead { margin: 0; font-size: 1rem; color: #2c2f36; }
+    .lead .wm { font-weight: 700; color: var(--ink); }
+
+    details { margin-top: 0.75rem; }
+    summary {
+      cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 0.35rem;
+      font-size: 0.82rem; font-weight: 600; color: var(--accent);
+      user-select: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "›"; transition: transform 0.15s ease; font-size: 1rem; }
+    details[open] summary::after { transform: rotate(90deg); }
+    .detail { padding-top: 0.6rem; color: #33363d; font-size: 0.95rem; }
+    .detail p { margin: 0 0 0.75rem; }
+    ul.sources { margin: 0.5rem 0 0; padding-left: 1.1rem; font-size: 0.85rem; color: var(--muted); }
+    ul.sources li { margin-bottom: 0.2rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    footer {
+      margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line);
+      color: var(--faint); font-size: 0.82rem;
+    }
+    @media (max-width: 480px) { main { padding: 2rem 1.15rem 3rem; } .masthead h1 { font-size: 1.6rem; } }
+  </style>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <div class="eyebrow">AI Executive Brief</div>
+    <h1>9 December 2026</h1>
+    <div class="subline">
+      <span class="readtime" id="readtime">&mdash; min read</span>
+      <span class="dot">&middot;</span>
+      <span>Latest AI news and noteworthy updates</span>
+    </div>
+  </header>
+
+  <section class="glance">
+    <h2>At a glance</h2>
+    <ol class="bullets" data-summary>
+      <li><strong>Microsoft wants a federal release veto.</strong> Brad Smith asks Congress for a frontier-AI safety law in H1 2027.</li>
+      <li><strong>Anthropic bars cryptanalysis.</strong> Claude can no longer be used to build new attacks on widely used cryptography.</li>
+      <li><strong>Chip-smuggling case widens.</strong> DOJ names a Super Micro co-founder in the Megaspeed indictment.</li>
+      <li><strong>Google ships Nano Banana 3.</strong> Layered, editable image output reaches Gemini and the API.</li>
+      <li><strong>Pause debate.</strong> Amodei backs only a verifiable global pause that includes China.</li>
+    </ol>
+  </section>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Policy</span><span class="when">8 Dec</span></div>
+    <h3>Microsoft's Brad Smith asks Congress to let the US government halt dangerous frontier releases</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Microsoft is the first hyperscaler to back a federal pre-release veto, so expect it to shape the 2027 legislative baseline and your compliance planning.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Smith said &ldquo;humanity has lost control over the AI we have created&rdquo; and asked for bipartisan legislation in the first half of 2027. Microsoft wants the government able to stop release of a frontier model it judges too dangerous, and wants AI built to break encryption off limits to private firms. Smith acknowledged regulatory-capture concerns. No bill has been confirmed.</p>
+        <ul class="sources">
+          <li><a href="https://www.cnbc.com/2026/12/08/microsoft-president-asks-congress-to-pass-ai-safety-regulation-in-2027.html">CNBC</a></li>
+          <li><a href="https://thenextweb.com/news/microsoft-ai-safety-law-halt-frontier-models-brad-smith">The Next Web</a></li>
+          <li><a href="https://www.seattletimes.com/business/microsoft/evading-human-control-microsoft-calls-on-feds-to-regulate-ai/">Seattle Times</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Safety</span><span class="when">8 Dec</span></div>
+    <h3>Anthropic bans using Claude to break widely used cryptography</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Follow-up to yesterday's cryptography story: the first lab usage rule that bars a whole research area, even for vetted security users.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>The policy bars building new or better attacks on widely used cryptography, or solving the math it depends on. It also applies to users of the Cyber Verification Program. Anthropic warns of false positives on legitimate cryptography design work. Background: Anthropic found an elliptic-curve weakness in October (per NYT, as reported by outlets below).</p>
+        <ul class="sources">
+          <li><a href="https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/">TechCrunch</a></li>
+          <li><a href="https://thehackernews.com/2026/12/anthropic-bans-use-of-claude-ai-to.html">The Hacker News</a></li>
+          <li><a href="https://thenextweb.com/news/anthropic-bans-claude-breaking-cryptography-usage-policy">The Next Web</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Policy</span><span class="when">8 Dec</span></div>
+    <h3>Amodei: no unilateral AI pause, but yes to a verifiable global one that includes China</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> He sets the condition for a pause and calls it unlikely, so treat &ldquo;managed slowdown&rdquo; and export controls as his real policy ask.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Amodei posted that neither Anthropic nor the US industry should pause alone. He called the odds of a verifiable global freeze &ldquo;very low&rdquo; and prefers a managed slowdown among democracies plus narrow deals such as incident hotlines. Reports are secondhand; his original post was not reviewed.</p>
+        <ul class="sources">
+          <li><a href="https://qz.com/anthropic-amodei-ai-pause-china-120726">Quartz</a></li>
+          <li><a href="https://thenextweb.com/news/amodei-global-ai-pause-only-if-china-joins">The Next Web</a></li>
+          <li><a href="https://www.foxbusiness.com/fox-news-tech/anthropic-ceo-backs-ai-pause-one-condition">Fox Business</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Chips</span><span class="when">9 Dec</span></div>
+    <h3>DOJ unseals indictment naming Super Micro co-founder in Nvidia server smuggling case</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Export-control enforcement now reaches a US server-maker founder; audit your hardware supply chain and reseller diligence.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>A superseding indictment charges Shuwei &ldquo;Sam&rdquo; Shao, Super Micro co-founder Yih-Shyan &ldquo;Wally&rdquo; Liaw and Ruei-Tsang &ldquo;Steven&rdquo; Chang with conspiring to divert Nvidia-equipped servers to China via Singapore firm Megaspeed. Prosecutors say fake servers were staged to fool inspections. Shao is reported to be a fugitive. Nvidia says it is cooperating and no Nvidia employee is alleged to have done wrong. The $2.5B figure comes from one outlet (Quartz) only.</p>
+        <ul class="sources">
+          <li><a href="https://www.justice.gov/usao-sdny/pr/three-defendants-charged-superseding-indictment-conspiring-divert-us-technology-china">SDNY press release</a></li>
+          <li><a href="https://thehill.com/policy/technology/6266248-doj-charges-megaspeed-chip-smuggling-conspiracy/">The Hill</a></li>
+          <li><a href="https://www.abc.net.au/news/2026-12-09/us-megaspeed-indictment-chip-smuggling/107477716">ABC News (Australia)</a></li>
+          <li><a href="https://qz.com/doj-charges-chinese-executive-nvidia-chips-megaspeed-120826">Quartz</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Models</span><span class="when">8 Dec</span></div>
+    <h3>Google ships Nano Banana 3 with layered image editing</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Editable layers and SVG output move image models from toy to design-workflow tool, and pressure Adobe and Canva-class products.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>The model splits a flat image into background, object and text layers, fills hidden areas, makes transparent backgrounds and outputs layered SVG via the Gemini API and Flow. API list price starts near $0.034 per 1K image. Benchmark claims (0.824 vs 0.794 for GPT-Image-2.5 Sunburst) are Google's own. No independent score yet.</p>
+        <ul class="sources">
+          <li><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/">Google blog</a></li>
+          <li><a href="https://www.androidauthority.com/google-gemini-nano-banana-3-3743990/">Android Authority</a></li>
+          <li><a href="https://www.digitaltrends.com/computing/geminis-nano-banana-3-is-here-with-precise-object-edits-image-layers-and-transparent-backgrounds/">Digital Trends</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Agents</span><span class="when">8 Dec</span></div>
+    <h3>Meta releases Muse Ember 1.1 as a cheap subagent model</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Meta is pitching a planner-plus-worker split that cuts agent cost per task; test it before you pay frontier prices for routine steps.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Ember 1.1 is free through 15 December, then API prices are 30% lower. Meta reports Terminal-Bench 4.1 rising from 41.9 to 54.0. One outlet notes it hallucinates more than 1.0. Figures are Meta's and not independently verified.</p>
+        <ul class="sources">
+          <li><a href="https://research.meta.ai/blog/muse-ember-1-1">Meta Research</a></li>
+          <li><a href="https://thenewstack.io/muse-ember-price-cut/">The New Stack</a></li>
+          <li><a href="https://tech.yahoo.com/ai/meta-ai/articles/metas-muse-ember-1-1-011000838.html">Yahoo Tech</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Labor</span><span class="when">8 Dec</span></div>
+    <h3>Global unions (ITUC) call for a ban on automated firings</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Expect labor to be a named stakeholder in AI rules; HR teams that use algorithmic decisions should plan for human review.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>The ITUC says it speaks for 200 million workers through 349 affiliates, including the AFL-CIO. It asks for human review of automated decisions and AI rules written into existing labor, safety and data-protection law, plus shared productivity gains. These are demands, not law.</p>
+        <ul class="sources">
+          <li><a href="https://letsdatascience.com/news/global-union-federation-urges-governments-to-regulate-workpl-339d5d7d">Let's Data Science</a></li>
+          <li><a href="https://enmnews.com/2026/12/08/global-unions-push-back-ai-enters-workplace">ENM News</a></li>
+          <li><a href="https://dailyai.report/story/0c19a291-fbda-4042-ada6-d287d0bf3d85">Daily AI Report</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <footer>Curated for a 5-minute read. Generated 9 December 2026. Several aggregator items (Canva Cora, Nothing Ear Note, a Claude dwarf-planet story) were left out: they lacked two corroborating sources.</footer>
+</main>
+
+<script>
+  // Reading time based on the skim surface (glance + headlines + leads),
+  // since the details are collapsed by default.
+  (function () {
+    var nodes = document.querySelectorAll('.bullets li, .story h3, .story .lead');
+    var text = Array.prototype.map.call(nodes, function (n) { return n.textContent; }).join(' ');
+    if (!text.trim()) text = document.body.textContent;
+    var words = (text.trim().match(/\S+/g) || []).length;
+    var mins = Math.max(1, Math.round(words / 220));
+    var el = document.getElementById('readtime');
+    if (el) el.textContent = mins + ' min read';
+  })();
+
+  // Open external (source) links in a new tab.
+  (function () {
+    Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
+      if (/^https?:$/.test(a.protocol) && a.origin !== location.origin) {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      }
+    });
+  })();
+</script>
+</body>
+</html>
