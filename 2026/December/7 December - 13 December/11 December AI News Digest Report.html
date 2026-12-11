@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- IMPORTANT: keep the date as "D Month YYYY" — the site reads it from here. -->
+  <title>AI News Digest &mdash; 11 December 2026</title>
+  <!-- One-line executive summary. The site uses this as the archive preview. -->
+  <meta name="description" content="Claude Duet left preview worldwide, Nscale paused the $45 billion Anthropic data center build, and DeepSeek reportedly weighs a $250 billion Shanghai IPO.">
+  <style>
+    :root {
+      --ink: #17181c;
+      --muted: #6b7280;
+      --faint: #9aa1a9;
+      --line: #ececef;
+      --bg: #ffffff;
+      --panel: #fafafa;
+      --accent: #2563eb;
+      --maxw: 720px;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: var(--maxw); margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+
+    .masthead { margin-bottom: 2.25rem; }
+    .eyebrow {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem;
+    }
+    .masthead h1 {
+      font-size: 2rem; font-weight: 700; letter-spacing: -0.02em;
+      margin: 0 0 0.6rem; line-height: 1.15;
+    }
+    .subline {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem;
+      color: var(--muted); font-size: 0.9rem;
+    }
+    .subline .dot { color: var(--faint); }
+    .readtime {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-weight: 600; color: var(--ink);
+      background: var(--panel); border: 1px solid var(--line);
+      padding: 0.12rem 0.55rem; border-radius: 999px; font-size: 0.82rem;
+    }
+
+    .glance {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: 12px; padding: 1.25rem 1.5rem 1.4rem; margin-bottom: 2.5rem;
+    }
+    .glance h2 {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted); margin: 0 0 0.85rem;
+    }
+    .bullets { margin: 0; padding: 0; list-style: none; counter-reset: g; }
+    .bullets li {
+      position: relative; padding-left: 2rem; margin-bottom: 0.7rem;
+      font-size: 0.98rem;
+    }
+    .bullets li:last-child { margin-bottom: 0; }
+    .bullets li::before {
+      counter-increment: g; content: counter(g);
+      position: absolute; left: 0; top: 0.05rem;
+      width: 1.4rem; height: 1.4rem; border-radius: 50%;
+      background: var(--accent); color: #fff;
+      font-size: 0.75rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .bullets li strong { font-weight: 700; }
+
+    .story { padding: 1.5rem 0; border-top: 1px solid var(--line); }
+    .story:first-of-type { border-top: none; padding-top: 0; }
+    .kicker { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem; }
+    .tag {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--accent);
+    }
+    .kicker .when { font-size: 0.78rem; color: var(--faint); }
+    .story h3 {
+      font-size: 1.18rem; font-weight: 700; letter-spacing: -0.01em;
+      margin: 0 0 0.5rem; line-height: 1.3;
+    }
+    .lead { margin: 0; font-size: 1rem; color: #2c2f36; }
+    .lead .wm { font-weight: 700; color: var(--ink); }
+
+    details { margin-top: 0.75rem; }
+    summary {
+      cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 0.35rem;
+      font-size: 0.82rem; font-weight: 600; color: var(--accent);
+      user-select: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "›"; transition: transform 0.15s ease; font-size: 1rem; }
+    details[open] summary::after { transform: rotate(90deg); }
+    .detail { padding-top: 0.6rem; color: #33363d; font-size: 0.95rem; }
+    .detail p { margin: 0 0 0.75rem; }
+    ul.sources { margin: 0.5rem 0 0; padding-left: 1.1rem; font-size: 0.85rem; color: var(--muted); }
+    ul.sources li { margin-bottom: 0.2rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    footer {
+      margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line);
+      color: var(--faint); font-size: 0.82rem;
+    }
+    @media (max-width: 480px) { main { padding: 2rem 1.15rem 3rem; } .masthead h1 { font-size: 1.6rem; } }
+  </style>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <div class="eyebrow">AI Executive Brief</div>
+    <h1>11 December 2026</h1>
+    <div class="subline">
+      <span class="readtime" id="readtime">&mdash; min read</span>
+      <span class="dot">&middot;</span>
+      <span>Latest AI news and noteworthy updates</span>
+    </div>
+  </header>
+
+  <section class="glance">
+    <h2>At a glance</h2>
+    <ol class="bullets" data-summary>
+      <li><strong>Claude Duet is generally available.</strong> Anthropic's work agent is open in 153 countries, excluding the EEA, UK and Switzerland.</li>
+      <li><strong>Compute financing is a risk.</strong> Nscale paused the $45 billion Anthropic campus until funding closes, expected Q1 2027.</li>
+      <li><strong>DeepSeek eyes a listing.</strong> Reuters: $250 billion Shanghai IPO target, filing by early February; unconfirmed.</li>
+      <li><strong>Unconfirmed AI attacks on benefits systems.</strong> An official told the AP that 17 states were hit.</li>
+      <li><strong>UK drafts voluntary frontier-AI practices</strong> ahead of the G20.</li>
+    </ol>
+  </section>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Agents</span><span class="when">10 Dec</span></div>
+    <h3>Anthropic takes Claude Duet out of preview in 153 countries</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Anthropic now sells a proactive work agent at no extra cost inside paid plans, so expect employees to start using it before IT has a policy.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Duet runs on Claude Opus 5.5 and is on iOS, Android, Mac and web. Plans: Pro, Max, Ultra and Team. The EEA, UK and Switzerland are excluded for now. It asks about one-third less often before email, calendar and document tasks. Users can pre-approve action categories; payments and deletions still need approval. Background activity counts against the weekly limit shared with Claude and Claude Code. One outlet reports a 17 December switch-on date for Team plans; other outlets do not confirm it.</p>
+        <ul class="sources"><li><a href="https://the-decoder.com/anthropic-officially-launches-claude-duet-in-more-than-150-countries-without-a-waitlist/">The Decoder: Anthropic launches Claude Duet in 150+ countries</a></li><li><a href="https://www.heise.de/en/news/Claude-Duet-launches-in-153-countries-but-Europe-must-wait-11557199.html">heise: Claude Duet launches in 153 countries, but Europe must wait</a></li><li><a href="https://www.xda-developers.com/you-no-longer-have-to-wait-for-claude-duet-as-anthropic-expands-access/">XDA Developers: no more waitlist</a></li></ul>
+      </div>
+    </details>
+  </article>
+  <article class="story">
+    <div class="kicker"><span class="tag">Infrastructure</span><span class="when">9 Dec</span></div>
+    <h3>Nscale pauses the West Virginia campus built for Anthropic's $45 billion deal</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Financing, not demand, is now the limit on AI compute supply; a stalled neocloud build is a delivery risk for any buyer that relies on one.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Nscale began a staged "ramp-down" at its Monarch Compute Campus because it has not secured full funding. It expects financing to close in Q1 2027 and then plans to resume. Bloomberg puts the Anthropic agreement at $45 billion over six years; Nscale's IPO filing lists $44.6 billion. Nscale needs at least $30 billion to finish the campus, per Bloomberg. Neocloud shares fell on 10 December. No Anthropic statement was found.</p>
+        <ul class="sources"><li><a href="https://qz.com/nscale-pausing-anthropic-data-center-west-virginia-121026">Quartz: Nscale is pausing work on its $45 billion Anthropic data center</a></li><li><a href="https://www.coindesk.com/markets/2026/12/09/uk-s-nscale-pauses-construction-on-usd45-billion-anthropic-data-center-sending-risk-markets-lower">CoinDesk: Nscale pauses construction, risk markets lower</a></li><li><a href="https://finance.yahoo.com/technology/article/nscale-begins-managed-ramp-down-at-data-center-anthropic-promised-45b-toward-160310846.html">Yahoo Finance: Nscale begins managed ramp-down</a></li></ul>
+      </div>
+    </details>
+  </article>
+  <article class="story">
+    <div class="kicker"><span class="tag">Markets</span><span class="when">10 Dec</span></div>
+    <h3>Reuters: DeepSeek weighs a $250 billion valuation for a Shanghai IPO</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> A listing at that price would nearly triple its October valuation and give investors a public benchmark for China's open-weight labs.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Two people familiar with the plan told Reuters that DeepSeek wants to file before the Lunar New Year holiday starts on 6 February. The October valuation was above 600 billion yuan (about $90 billion). Both the price and the timetable are preliminary. DeepSeek did not respond to Reuters.</p>
+        <ul class="sources"><li><a href="https://www.investing.com/news/stock-market-news/exclusivedeepseek-weighs-250-billion-ipo-valuation-filing-by-early-february-people-say-5078482">Reuters via Investing.com: DeepSeek weighs $250 billion IPO valuation</a></li><li><a href="https://www.bloomberg.com/news/articles/2026-12-10/deepseek-plans-ipo-at-250-billion-valuation-reuters-reports">Bloomberg: DeepSeek plans IPO at $250 billion valuation, Reuters reports</a></li><li><a href="https://in.investing.com/news/stock-market-news/deepseek-eyes-250-billion-valuation-for-planned-shanghai-ipo-reuters-reports-5751676">Investing.com: Shanghai IPO, Reuters reports</a></li></ul>
+      </div>
+    </details>
+  </article>
+  <article class="story">
+    <div class="kicker"><span class="tag">Security</span><span class="when">10 Dec</span></div>
+    <h3>AI-driven attacks reportedly hit unemployment systems in at least 17 states</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> If confirmed, this is a first large public-sector attack that officials call AI-driven; check claimant-data controls on any benefits or identity workflow you run.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>An official told the AP that the attacks over six days changed claimants' email and bank details and caused a spike in claims for deceased people. At least seven states took portals offline. The Labor Department is investigating; Texas and Maryland confirmed incidents. The AI link rests on one unnamed official, and the AI used is not known. Treat the cause as unconfirmed.</p>
+        <ul class="sources"><li><a href="https://www.securityweek.com/ai-attacks-hit-at-least-17-states-unemployment-systems-and-7-take-portals-offline-ap-source-says/">SecurityWeek: AI attacks hit at least 17 states' unemployment systems</a></li><li><a href="https://thenextweb.com/news/unemployment-systems-ai-attacks-17-states-portals-offline">The Next Web: AI attacks hit 17 US states</a></li><li><a href="https://www.cbsnews.com/news/outages-hit-multiple-state-unemployment-websites/">CBS News: suspected AI cyberattacks hit state unemployment websites</a></li></ul>
+      </div>
+    </details>
+  </article>
+  <article class="story">
+    <div class="kicker"><span class="tag">Policy</span><span class="when">10 Dec</span></div>
+    <h3>UK AI Security Institute publishes three draft voluntary frontier-AI practices</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> The UK is trying to set the agenda at the G20 with practices on monitoring, R&amp;D automation and risk documentation; labs may be asked to match them.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>The three drafts cover monitoring of frontier systems, transparency on AI R&amp;D automation, and risk documentation for large training runs and new internal deployments. They are voluntary and create no legal duty. AISI says that following them would not certify a developer as safe. Anthropic, Google DeepMind, Meta and OpenAI gave input; AISI says this is not endorsement. The G20 summit is in Miami.</p>
+        <ul class="sources"><li><a href="https://www.gov.uk/government/news/uk-drives-global-conversation-on-ai-safety-as-aisi-sets-out-best-practice">GOV.UK: UK drives global conversation on AI safety as AISI sets out best practice</a></li><li><a href="https://ca.news.yahoo.com/britain-publishes-draft-ai-safety-142137942.html">Yahoo News Canada (Reuters): Britain publishes draft AI safety standards</a></li><li><a href="https://theintelligent.co.uk/technology/2026/ai-security-institute-releases-draft-voluntary-standards-frontier-ai-systems">The Intelligent: AISI releases draft voluntary standards</a></li></ul>
+      </div>
+    </details>
+  </article>
+  <article class="story">
+    <div class="kicker"><span class="tag">Agents</span><span class="when">9 Dec</span></div>
+    <h3>Google adds "minis" to its Gemini business agent as it expands worldwide</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Follow-up to yesterday's Claude-support story: agents that hold their own Workspace identity create new access-control and audit questions for admins.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Team minis get their own Workspace accounts; personal minis work for one user. Both are in preview. Timing differs by source: Google Cloud says within 10 days; the Workspace team says team minis first, personal minis in waves. Workspace for Education is excluded at first. Admins can enable Claude now; OpenAI models are expected in preview the next week.</p>
+        <ul class="sources"><li><a href="https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/">Google: Bringing the Gemini agent to businesses everywhere</a></li><li><a href="https://www.cnbc.com/2026/12/09/google-gemini-minis-ai-agents.html">CNBC: Google looks to close AI agent gap with Gemini minis</a></li><li><a href="https://www.therundown.ai/news/google-gemini-work-agent-minis-workspace-expansion">The Rundown: Google expands Gemini work agent and previews minis</a></li></ul>
+      </div>
+    </details>
+  </article>
+  <article class="story">
+    <div class="kicker"><span class="tag">Research</span><span class="when">9 Dec</span></div>
+    <h3>OpenAI and Mazda: agents cut a simulated car's drag by 9.3%</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Agent-driven engineering shows real gains but only in simulation, and OpenAI itself warns agents can exploit model errors; keep physical validation in the loop.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Agents reshaped a 2017 Mazda CX-5 and cut drag 9.3% in an OpenFOAM simulation. A nose-panel change lowered local losses but raised whole-car drag. In a crash-can task, the agents made a lighter design that absorbed nearly twice the simulated energy at the same peak force. No result was built or tested in a wind tunnel, and OpenAI has not said whether any design will be built.</p>
+        <ul class="sources"><li><a href="https://thenextweb.com/news/openai-mazda-astra-ai-agents-car-drag-crash-simulation">The Next Web: OpenAI says its agents cut a Mazda SUV's drag by 9.3% in simulation</a></li><li><a href="https://www.digitaltoday.co.kr/en/view/138039/openai-astra-cuts-mazda-cx-5-drag-9-3-percent-improves-crash-safety">Digital Today: OpenAI Astra cuts Mazda CX-5 drag 9.3 percent</a></li><li><a href="https://superpowerdaily.com/posts/openai-details-mazda-ai-design-work-and-an-airflow-fix-that-increased-drag">Superpower Daily: airflow fix that increased drag</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <footer>Curated for a 5-minute read. Generated 11 December 2026.</footer>
+</main>
+
+<script>
+  // Reading time based on the skim surface (glance + headlines + leads),
+  // since the details are collapsed by default.
+  (function () {
+    var nodes = document.querySelectorAll('.bullets li, .story h3, .story .lead');
+    var text = Array.prototype.map.call(nodes, function (n) { return n.textContent; }).join(' ');
+    if (!text.trim()) text = document.body.textContent;
+    var words = (text.trim().match(/\S+/g) || []).length;
+    var mins = Math.max(1, Math.round(words / 220));
+    var el = document.getElementById('readtime');
+    if (el) el.textContent = mins + ' min read';
+  })();
+
+  // Open external (source) links in a new tab.
+  (function () {
+    Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
+      if (/^https?:$/.test(a.protocol) && a.origin !== location.origin) {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      }
+    });
+  })();
+</script>
+</body>
+</html>
