@@ -1,7 +1,16 @@
 {
-  "generated": "2026-12-11T10:37:21.182Z",
-  "count": 145,
+  "generated": "2026-12-12T10:32:23.257Z",
+  "count": 146,
   "digests": [
+    {
+      "date": "2026-12-12",
+      "title": "AI News Digest — 12 December 2026",
+      "path": "2026/December/7 December - 13 December/12 December AI News Digest Report.html",
+      "year": 2026,
+      "month": "December",
+      "week": "7 December - 13 December",
+      "summary": "OpenAI shipped GPT-6.3 Astra to win back users after a weak GPT-6.2, Anthropic raised its own misalignment and automated-AI-research risk ratings, and a House vote stalled US chip export curbs."
+    },
     {
       "date": "2026-12-11",
       "title": "AI News Digest — 11 December 2026",

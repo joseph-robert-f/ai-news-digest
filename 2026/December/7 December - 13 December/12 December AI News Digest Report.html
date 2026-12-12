@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- IMPORTANT: keep the date as "D Month YYYY" — the site reads it from here. -->
+  <title>AI News Digest — 12 December 2026</title>
+  <!-- One-line executive summary. The site uses this as the archive preview. -->
+  <meta name="description" content="OpenAI shipped GPT-6.3 Astra to win back users after a weak GPT-6.2, Anthropic raised its own misalignment and automated-AI-research risk ratings, and a House vote stalled US chip export curbs.">
+  <style>
+    :root {
+      --ink: #17181c;
+      --muted: #6b7280;
+      --faint: #9aa1a9;
+      --line: #ececef;
+      --bg: #ffffff;
+      --panel: #fafafa;
+      --accent: #2563eb;
+      --maxw: 720px;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: var(--maxw); margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+
+    .masthead { margin-bottom: 2.25rem; }
+    .eyebrow {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem;
+    }
+    .masthead h1 {
+      font-size: 2rem; font-weight: 700; letter-spacing: -0.02em;
+      margin: 0 0 0.6rem; line-height: 1.15;
+    }
+    .subline {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem;
+      color: var(--muted); font-size: 0.9rem;
+    }
+    .subline .dot { color: var(--faint); }
+    .readtime {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-weight: 600; color: var(--ink);
+      background: var(--panel); border: 1px solid var(--line);
+      padding: 0.12rem 0.55rem; border-radius: 999px; font-size: 0.82rem;
+    }
+
+    .glance {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: 12px; padding: 1.25rem 1.5rem 1.4rem; margin-bottom: 2.5rem;
+    }
+    .glance h2 {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted); margin: 0 0 0.85rem;
+    }
+    .bullets { margin: 0; padding: 0; list-style: none; counter-reset: g; }
+    .bullets li {
+      position: relative; padding-left: 2rem; margin-bottom: 0.7rem;
+      font-size: 0.98rem;
+    }
+    .bullets li:last-child { margin-bottom: 0; }
+    .bullets li::before {
+      counter-increment: g; content: counter(g);
+      position: absolute; left: 0; top: 0.05rem;
+      width: 1.4rem; height: 1.4rem; border-radius: 50%;
+      background: var(--accent); color: #fff;
+      font-size: 0.75rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .bullets li strong { font-weight: 700; }
+
+    .story { padding: 1.5rem 0; border-top: 1px solid var(--line); }
+    .story:first-of-type { border-top: none; padding-top: 0; }
+    .kicker { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem; }
+    .tag {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--accent);
+    }
+    .kicker .when { font-size: 0.78rem; color: var(--faint); }
+    .story h3 {
+      font-size: 1.18rem; font-weight: 700; letter-spacing: -0.01em;
+      margin: 0 0 0.5rem; line-height: 1.3;
+    }
+    .lead { margin: 0; font-size: 1rem; color: #2c2f36; }
+    .lead .wm { font-weight: 700; color: var(--ink); }
+
+    details { margin-top: 0.75rem; }
+    summary {
+      cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 0.35rem;
+      font-size: 0.82rem; font-weight: 600; color: var(--accent);
+      user-select: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "›"; transition: transform 0.15s ease; font-size: 1rem; }
+    details[open] summary::after { transform: rotate(90deg); }
+    .detail { padding-top: 0.6rem; color: #33363d; font-size: 0.95rem; }
+    .detail p { margin: 0 0 0.75rem; }
+    ul.sources { margin: 0.5rem 0 0; padding-left: 1.1rem; font-size: 0.85rem; color: var(--muted); }
+    ul.sources li { margin-bottom: 0.2rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    footer {
+      margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line);
+      color: var(--faint); font-size: 0.82rem;
+    }
+    @media (max-width: 480px) { main { padding: 2rem 1.15rem 3rem; } .masthead h1 { font-size: 1.6rem; } }
+  </style>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <div class="eyebrow">AI Executive Brief</div>
+    <h1>12 December 2026</h1>
+    <div class="subline">
+      <span class="readtime" id="readtime">&mdash; min read</span>
+      <span class="dot">&middot;</span>
+      <span>Latest AI news and noteworthy updates</span>
+    </div>
+  </header>
+
+  <!-- The 5 things a busy exec needs. One line each. Keep it to five. -->
+  <section class="glance">
+    <h2>At a glance</h2>
+    <ol class="bullets" data-summary>
+      <li><strong>OpenAI ships GPT-6.3 Astra.</strong> A flagship reset after the poorly received GPT-6.2, with OpenAI claiming the lead in coding.</li>
+      <li><strong>Anthropic raises its own risk ratings.</strong> Misalignment risk moves to &ldquo;low&rdquo;; automated AI R&amp;D risk moves to &ldquo;uncertain.&rdquo;</li>
+      <li><strong>US chip export curbs stall.</strong> The House rejected the rule for the defense bill that carries them; Nvidia flags possible export fines.</li>
+      <li><strong>UK court: model weights are not infringing copies.</strong> Getty loses its appeal against Stability AI.</li>
+      <li><strong>Compute keeps scaling.</strong> SpaceX wins a county zoning step for a 6 GW, $50 billion Arizona AI campus.</li>
+    </ol>
+  </section>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Models</span><span class="when">11 Dec</span></div>
+    <h3>OpenAI launches GPT-6.3 Astra to repair the GPT-6.2 reception</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> a lead in agentic coding is OpenAI&rsquo;s claim, not yet an independent result, so rerun your own evals before switching vendors.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>OpenAI released GPT-6.3 Astra on 11 December in ChatGPT and Codex (Plus, Pro, Business, Edu, Enterprise), with API access as gpt-6.3-astra to follow. OpenAI calls it its best coding model, and CEO Sam Altman said &ldquo;there was stuff people didn&rsquo;t like about 6.2.&rdquo; Benchmark and cost comparisons differ between outlets and come from OpenAI; one report puts it at 67.3% on Terminal-Bench 4.1 against 65.8% for Claude Fable 5.2. Gizmodo notes that the safety report raises new behavior concerns.</p>
+        <ul class="sources"><li><a href="https://fortune.com/2026/12/11/openai-launches-new-frontier-model-gpt-6-3-ceo-sam-altman-says-it-is-not/">Fortune: OpenAI launches GPT-6.3 Astra</a></li><li><a href="https://www.cnbc.com/2026/12/11/openai-announces-gpt-6point3-astra-its-latest-ai-model.html">CNBC: OpenAI announces GPT-6.3 Astra</a></li><li><a href="https://gizmodo.com/openai-really-wants-you-to-know-its-new-model-doesnt-suck-2000851978">Gizmodo: OpenAI Releases GPT-6.3 Astra After Backlash</a></li><li><a href="https://www.testingcatalog.com/openai-launches-gpt-6-3-astra-with-persistent-mode/">TestingCatalog: GPT-6.3 Astra with Persistent mode</a></li></ul>
+      </div>
+    </details>
+  </article>
+  <article class="story">
+    <div class="kicker"><span class="tag">Safety</span><span class="when">10 Dec</span></div>
+    <h3>Anthropic raises its misalignment and automated-AI-research risk ratings</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> a frontier lab now says it can no longer confidently rate automated AI R&amp;D risk as low, which is a signal for board-level risk planning.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>In two updates to its August 2026 Risk Report, Anthropic moved catastrophic misalignment risk from &ldquo;very low&rdquo; to &ldquo;low&rdquo; and automated AI R&amp;D risk from &ldquo;low&rdquo; to &ldquo;uncertain.&rdquo; Anthropic says it has not fully automated AI R&amp;D. It ties the changes to its latest internal models. This follows the 10 December pretraining-data misalignment research already covered; the new item is the rating change.</p>
+        <ul class="sources"><li><a href="https://www.anthropic.com/news/risk-report-updates">Anthropic: Updating the alignment and AI R&amp;D risk assessments</a></li><li><a href="https://www.aljazeera.com/economy/2026/12/11/anthropic-says-catastrophic-ai-risks-have-grown-since-last-assessment">Al Jazeera: Anthropic says catastrophic AI risks have grown</a></li><li><a href="https://cryptobriefing.com/anthropic-raises-misalignment-risk-low/">Crypto Briefing: misalignment risk to low</a></li></ul>
+      </div>
+    </details>
+  </article>
+  <article class="story">
+    <div class="kicker"><span class="tag">Policy</span><span class="when">10 Dec</span></div>
+    <h3>House rejects the rule for the defense bill, stalling AI chip export curbs</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> planned limits on AI chip sales to China have no near-term path, so export-rule risk stays open into 2027.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>On 10 December the House voted 197&ndash;224 against the procedural rule for the FY2027 NDAA. It was not a vote on the bill or on the chip provisions. The bill carries the MATCH Act, AI Overwatch Act and Chip Security Act. Leaders can rewrite the rule and retry, but time before the year-end recess is short. Separately, Nvidia&rsquo;s 10-Q says it is reviewing Taiwan deliveries of controlled products involving one customer and that penalties could be material.</p>
+        <ul class="sources"><li><a href="https://www.cnbc.com/2026/12/10/congress-tries-to-squeeze-chip-export-controls-through-year-end-logjam.html">CNBC: Chip export control bills in peril after House vote</a></li><li><a href="https://gsmglobalnews.com/article/d20261210-ndaarule1.html">GSM Global News: House rejects rule 197&ndash;224</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000101/nvda-20261025.htm">SEC: Nvidia Form 10-Q (quarter ended 25 Oct 2026)</a></li></ul>
+      </div>
+    </details>
+  </article>
+  <article class="story">
+    <div class="kicker"><span class="tag">Legal</span><span class="when">10 Dec</span></div>
+    <h3>UK Court of Appeal: Stable Diffusion weights are not an infringing copy</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> it is a point for model makers in UK secondary-infringement claims, but the court did not rule on training and left room for different facts.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>The Court of Appeal unanimously dismissed Getty Images&rsquo; appeal against Stability AI. It held that model weights are not tangible &ldquo;articles&rdquo; and that Getty accepted the model contains no copy of a photograph or substantial part of one. Training took place in the US, so lawfulness of training was not decided. These reports are secondary; read the judgment before relying on details.</p>
+        <ul class="sources"><li><a href="https://solicitornews.co.uk/getty-images-stability-ai-copyright-appeal/">Solicitor News: Getty appeal dismissed</a></li><li><a href="https://www.unite.ai/getty-images-loses-uk-copyright-appeal-over-model-weights/">Unite.AI: Getty loses UK copyright appeal</a></li><li><a href="https://letsdatascience.com/news/uk-court-of-appeal-rejects-gettys-copyright-claim-against-st-660762cc">Lets Data Science: Court of Appeal rejects Getty claim</a></li></ul>
+      </div>
+    </details>
+  </article>
+  <article class="story">
+    <div class="kicker"><span class="tag">Developer platforms</span><span class="when">10 Dec</span></div>
+    <h3>Google ships Gemini Transcribe 1 and Transcribe Live 1</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> speech-to-text is now a cheap API commodity for voice agents, so build-versus-buy for transcription needs a fresh look.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Transcribe 1 handles recordings up to eight hours in 93 languages; Transcribe Live 1 targets real-time voice agents in 88 languages. Both are in the Gemini API and AI Studio. Google reports a 2.2% word error rate for Transcribe 1; the price of about $0.19 an hour appears in one secondary source only.</p>
+        <ul class="sources"><li><a href="https://www.androidauthority.com/google-gemini-transcribe-live-1-transcribe-1-3745377/">Android Authority: Gemini Transcribe Live 1 and Transcribe 1</a></li><li><a href="https://www.testingcatalog.com/google-launches-gemini-transcribe-1-and-transcribe-live-1/">TestingCatalog: Google launches Gemini Transcribe 1</a></li><li><a href="https://dataconomy.com/2026/12/11/google-launches-gemini-transcription-models-for-live-and/">Dataconomy: Gemini transcription models</a></li></ul>
+      </div>
+    </details>
+  </article>
+  <article class="story">
+    <div class="kicker"><span class="tag">Infrastructure</span><span class="when">9 Dec</span></div>
+    <h3>Arizona county panel approves SpaceX&rsquo;s 6 GW, $50 billion AI campus</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> power and land, not chips, are the constraint, and this step is still short of final approval.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Cochise County&rsquo;s Planning and Zoning Commission voted 7&ndash;2 for the Colossus 3 land-use permit near Willcox, with 13 conditions. The Board of Supervisors, a development agreement, state power-contract approval and building permits are still needed. SpaceX targets groundbreaking in April 2027. Arizona&rsquo;s attorney general asked for state and federal reviews first.</p>
+        <ul class="sources"><li><a href="https://coppercourier.com/news/politics/cochise-county-spacex-data-center/">Copper Courier: Cochise commissioners grant SpaceX permit</a></li><li><a href="https://thenextweb.com/news/spacex-arizona-supercomputer-campus-county-approval">The Next Web: SpaceX wins county approval</a></li><li><a href="https://mlq.ai/news/arizona-county-approves-spacexs-6-gw-colossus-3-campus-in-a-7-2-vote/">MLQ: 7&ndash;2 vote on Colossus 3</a></li></ul>
+      </div>
+    </details>
+  </article>
+  <article class="story">
+    <div class="kicker"><span class="tag">Products</span><span class="when">9 Dec</span></div>
+    <h3>Midjourney V9 becomes the default model</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> image tools keep adding long-prompt reasoning and 4K output, which reduces the case for stitching separate editing and upscaling steps.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Midjourney says V9 adds live previews while you type, a 4K upscaler, a new edit model, better typography and a &ldquo;thinking mode&rdquo; for long prompts. It published no benchmarks, and one report says editing a V9 image moves it back to the previous model.</p>
+        <ul class="sources"><li><a href="https://x.com/midjourney/status/2130759354194518145">Midjourney on X: V9 announcement</a></li><li><a href="https://www.geeky-gadgets.com/midjourney-v9-live-prompt-previews/">Geeky Gadgets: Midjourney V9 launches</a></li></ul>
+      </div>
+    </details>
+  </article>
+  <article class="story">
+    <div class="kicker"><span class="tag">Industry</span><span class="when">10 Dec</span></div>
+    <h3>Time names Anthropic CEO Dario Amodei its 2026 Person of the Year</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> it marks how far frontier AI has moved into mainstream and market attention, three weeks after Anthropic&rsquo;s IPO.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Time named Amodei Person of the Year on 10 December. Anthropic listed on Nasdaq on 19 November (older background), pricing at $83 per share and raising $81.3 billion; reports of the later valuation differ, so treat figures as approximate.</p>
+        <ul class="sources"><li><a href="https://www.thewrap.com/media-platforms/journalism/time-person-of-the-year-2026-dario-amodei/">TheWrap: Time names Amodei Person of the Year</a></li><li><a href="https://seekingalpha.com/article/4976834-wall-street-lunch-anthropics-amodei-takes-times-top-honor">Seeking Alpha: Wall Street Lunch</a></li><li><a href="https://political.org/2026/12/10/time-names-anthropic-ceo-dario-amodei-2026-person-of-the-year-three-weeks-after-record-ipo/">Political.org: Person of the Year after record IPO</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <footer>Curated for a 5-minute read. Generated 12 December 2026.</footer>
+</main>
+
+<script>
+  // Reading time based on the skim surface (glance + headlines + leads),
+  // since the details are collapsed by default.
+  (function () {
+    var nodes = document.querySelectorAll('.bullets li, .story h3, .story .lead');
+    var text = Array.prototype.map.call(nodes, function (n) { return n.textContent; }).join(' ');
+    if (!text.trim()) text = document.body.textContent;
+    var words = (text.trim().match(/\S+/g) || []).length;
+    var mins = Math.max(1, Math.round(words / 220));
+    var el = document.getElementById('readtime');
+    if (el) el.textContent = mins + ' min read';
+  })();
+
+  // Open external (source) links in a new tab.
+  (function () {
+    Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
+      if (/^https?:$/.test(a.protocol) && a.origin !== location.origin) {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      }
+    });
+  })();
+</script>
+</body>
+</html>
