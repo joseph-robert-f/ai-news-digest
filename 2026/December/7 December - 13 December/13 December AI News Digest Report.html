@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- IMPORTANT: keep the date as "D Month YYYY" — the site reads it from here. -->
+  <title>AI News Digest &mdash; 13 December 2026</title>
+  <!-- One-line executive summary. The site uses this as the archive preview. -->
+  <meta name="description" content="OpenAI reportedly missed its November business-revenue target by 42% just as GPT-6.3 Astra launched, while a neocloud financing scare and new US cyber and chip-export moves reshaped the infrastructure and policy picture.">
+  <style>
+    :root {
+      --ink: #17181c;
+      --muted: #6b7280;
+      --faint: #9aa1a9;
+      --line: #ececef;
+      --bg: #ffffff;
+      --panel: #fafafa;
+      --accent: #2563eb;
+      --maxw: 720px;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: var(--maxw); margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+
+    .masthead { margin-bottom: 2.25rem; }
+    .eyebrow {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem;
+    }
+    .masthead h1 {
+      font-size: 2rem; font-weight: 700; letter-spacing: -0.02em;
+      margin: 0 0 0.6rem; line-height: 1.15;
+    }
+    .subline {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem;
+      color: var(--muted); font-size: 0.9rem;
+    }
+    .subline .dot { color: var(--faint); }
+    .readtime {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-weight: 600; color: var(--ink);
+      background: var(--panel); border: 1px solid var(--line);
+      padding: 0.12rem 0.55rem; border-radius: 999px; font-size: 0.82rem;
+    }
+
+    .glance {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: 12px; padding: 1.25rem 1.5rem 1.4rem; margin-bottom: 2.5rem;
+    }
+    .glance h2 {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted); margin: 0 0 0.85rem;
+    }
+    .bullets { margin: 0; padding: 0; list-style: none; counter-reset: g; }
+    .bullets li {
+      position: relative; padding-left: 2rem; margin-bottom: 0.7rem;
+      font-size: 0.98rem;
+    }
+    .bullets li:last-child { margin-bottom: 0; }
+    .bullets li::before {
+      counter-increment: g; content: counter(g);
+      position: absolute; left: 0; top: 0.05rem;
+      width: 1.4rem; height: 1.4rem; border-radius: 50%;
+      background: var(--accent); color: #fff;
+      font-size: 0.75rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .bullets li strong { font-weight: 700; }
+
+    .story { padding: 1.5rem 0; border-top: 1px solid var(--line); }
+    .story:first-of-type { border-top: none; padding-top: 0; }
+    .kicker { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem; }
+    .tag {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--accent);
+    }
+    .kicker .when { font-size: 0.78rem; color: var(--faint); }
+    .story h3 {
+      font-size: 1.18rem; font-weight: 700; letter-spacing: -0.01em;
+      margin: 0 0 0.5rem; line-height: 1.3;
+    }
+    .lead { margin: 0; font-size: 1rem; color: #2c2f36; }
+    .lead .wm { font-weight: 700; color: var(--ink); }
+
+    details { margin-top: 0.75rem; }
+    summary {
+      cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 0.35rem;
+      font-size: 0.82rem; font-weight: 600; color: var(--accent);
+      user-select: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "›"; transition: transform 0.15s ease; font-size: 1rem; }
+    details[open] summary::after { transform: rotate(90deg); }
+    .detail { padding-top: 0.6rem; color: #33363d; font-size: 0.95rem; }
+    .detail p { margin: 0 0 0.75rem; }
+    ul.sources { margin: 0.5rem 0 0; padding-left: 1.1rem; font-size: 0.85rem; color: var(--muted); }
+    ul.sources li { margin-bottom: 0.2rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    footer {
+      margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line);
+      color: var(--faint); font-size: 0.82rem;
+    }
+    @media (max-width: 480px) { main { padding: 2rem 1.15rem 3rem; } .masthead h1 { font-size: 1.6rem; } }
+  </style>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <div class="eyebrow">AI Executive Brief</div>
+    <h1>13 December 2026</h1>
+    <div class="subline">
+      <span class="readtime" id="readtime">&mdash; min read</span>
+      <span class="dot">&middot;</span>
+      <span>Latest AI news and noteworthy updates</span>
+    </div>
+  </header>
+
+  <!-- The 5 things a busy exec needs. One line each. Keep it to five. -->
+  <section class="glance">
+    <h2>At a glance</h2>
+    <ol class="bullets" data-summary>
+      <li><strong>OpenAI’s revenue is slowing.</strong> The WSJ says its business product ran 42% behind its Q4 target in November, the backdrop to the GPT-6.3 Astra launch.</li>
+      <li><strong>Infrastructure stress spreads.</strong> Nscale’s pause hit Dell (-7%) and neocloud stocks; Nvidia now proposes to keep ownership of its systems.</li>
+      <li><strong>Anthropic joins the Nasdaq 100 on 21 Dec.</strong> JPMorgan estimates index funds must buy about $12.7 billion of shares.</li>
+      <li><strong>Washington leans on AI for cyber defense.</strong> A 11 Dec memo orders agencies to use frontier models to find vulnerabilities.</li>
+      <li><strong>Regulation hardens.</strong> Warren floats jail time for AI executives; Encode backs a California bill to cap frontier compute.</li>
+    </ol>
+  </section>
+
+  <!-- One <article> per story. Headline + a single "why it matters" line up top;
+       bury depth and sources inside <details> so the default view stays skimmable. -->
+  <!-- Keep the story date visible in .when. Use "Ongoing" for continuing
+       stories and label older background explicitly when useful. -->
+  <article class="story">
+    <div class="kicker"><span class="tag">Markets</span><span class="when">11 Dec</span></div>
+    <h3>OpenAI’s business revenue ran 42% below its November target, WSJ reports</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Astra’s launch is a commercial reset, not only a technical one. Buyers should expect aggressive pricing and bundling from OpenAI.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Per the WSJ as relayed by secondary outlets, OpenAI’s business product was 42% behind its internal Q4 target in November, advertising was about 20% short, and total revenue grew only 3% month on month after the weak reception of GPT-6.2. OpenAI’s response was not in the coverage I found. This is a single-source report, relayed by several outlets.</p>
+        <ul class="sources">
+          <li><a href="https://www.investing.com/news/company-news/openai-misses-revenue-targets-as-new-ai-model-disappoints--wsj-5082961">Investing.com (relaying WSJ): OpenAI misses revenue targets as new AI model disappoints</a></li>
+          <li><a href="https://gizmodo.com/openai-has-reportedly-had-a-bad-couple-months-business-wise-2000852109">Gizmodo: OpenAI reportedly misses revenue target by 42%</a></li>
+          <li><a href="https://mlq.ai/news/openai-reportedly-ran-42-behind-its-business-revenue-target-in-november/">MLQ: OpenAI ran 42% behind its business revenue target</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Models</span><span class="when">Ongoing</span></div>
+    <h3>GPT-6.3 Astra: persistent mode lets the model work on one task for a day or more</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> The 12 Dec brief covered the launch; the new angle is that long-running autonomous work is now OpenAI’s main pitch against Claude and Gemini.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Press reports say OpenAI claims Astra beats Gemini 4 Neon and Claude Fable 5.2 on complex coding, keeps API pricing at $8 / $40 per million input / output tokens, and carries a “Critical” cybersecurity rating. Reports differ on rollout details; these are vendor claims, not independent tests.</p>
+        <ul class="sources">
+          <li><a href="https://dawn.com/news/2050747/openai-unveils-gpt-63-astra-as-it-seeks-to-keep-pace-with-anthropic">Dawn: OpenAI unveils GPT-6.3 Astra as it seeks to keep pace with Anthropic</a></li>
+          <li><a href="https://ibtimes.co.uk/openai-launches-gpt-6-3-astra-after-mixed-reaction-1838338">IBTimes: Altman says ‘Please forgive us for the last model’</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Infrastructure</span><span class="when">11 Dec</span></div>
+    <h3>Nscale’s pause hits Dell and neocloud stocks</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Financing risk in AI data-center builds is now visible in public markets. Check vendor and lessor exposure before signing multi-year capacity deals.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Dell fell about 7% on 11 Dec after Nscale paused its West Virginia campus while it secures full financing. Dell Financial Services has lease agreements with Nscale worth about $2.54 billion in initial-term rent. Nscale expects to resume by the end of March 2027. The pause was already covered on 11 Dec; the new part is the market and Dell impact. Moves in CoreWeave, Nebius and Iren vary by source, so treat those figures as approximate.</p>
+        <ul class="sources">
+          <li><a href="https://www.thestar.com.my/tech/tech-news/2026/12/12/dell-shares-slide-as-nscale-financing-woes-put-ai-data-center-project-on-hold">The Star: Dell shares slide as Nscale financing woes put AI data center project on hold</a></li>
+          <li><a href="https://finimize.com/content/dells-nscale-exposure-comes-into-focus-after-construction-pause">Finimize: Dell’s Nscale exposure comes into focus</a></li>
+          <li><a href="https://en.bloomingbit.io/feed/news/126447">Bloomingbit: Huang’s ‘no sales, only access’ plan sends neocloud stocks tumbling</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Chips</span><span class="when">Ongoing</span></div>
+    <h3>Nvidia says it will keep ownership of full AI systems to stop chip diversion</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> If this holds, compute becomes leased access rather than owned hardware, and regional clouds lose resale flexibility.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Jensen Huang told Congress that Nvidia would retain ownership of complete systems for their useful life, an “end-to-end compliance” model. Senators Warren and Banks are asking Commerce to pause Nvidia export licenses to China and parts of Southeast Asia after DOJ charges in a smuggling case. Commerce Secretary Lutnick testifies on 17 Dec.</p>
+        <ul class="sources">
+          <li><a href="https://www.thestreet.com/investing/nvidia-ai-chip-ownership-plan-china-proposal-congress">TheStreet: Jensen Huang takes drastic steps to repair Nvidia’s reputation</a></li>
+          <li><a href="https://www.barchart.com/story/news/966002/senators-push-to-freeze-nvidia-export-licenses-after-doj-charges-in-ai-chip-smuggling-case">Barchart: Senators push to freeze Nvidia export licenses</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Markets</span><span class="when">11 Dec</span></div>
+    <h3>Anthropic will join the Nasdaq 100 on 21 December</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Index inclusion forces passive buying and puts Anthropic in the same benchmarks as its largest customers and suppliers.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Nasdaq confirmed the addition through its fast-entry rule; CoreWeave is removed. JPMorgan estimates index funds must buy about $12.7 billion of shares. One source gives a different effective date (18 Dec); Nasdaq and most outlets say 21 Dec. One report says up to 303 million shares unlock on 15 Dec.</p>
+        <ul class="sources">
+          <li><a href="https://www.cnbc.com/2026/12/03/anthropic-will-join-the-nasdaq-100-on-dec-21.html">CNBC: Anthropic to join Nasdaq-100</a></li>
+          <li><a href="https://www.investing.com/news/stock-market-news/anthropic-to-join-tech-heavyweights-in-nasdaq-100-on-december-21-5083213">Reuters via Investing.com: Anthropic to join tech heavyweights in Nasdaq 100</a></li>
+          <li><a href="https://admiralmarkets.com/analytics/traders-blog/anthropic-stock-nasdaq-100-inclusion-lock-up-key-dates">Admiral Markets: lock-up key dates</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Policy</span><span class="when">11 Dec</span></div>
+    <h3>White House memo orders agencies to use frontier AI for cyber defense</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Federal demand for AI security tooling is now policy: expect inventories, risk assessments and procurement pull within 30–90 days.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Signed 11 Dec. Civilian agencies must inventory internet-facing systems within 30 days and finish risk assessments within 90 (per one account). It encourages private incident sharing. Critics note it lacks funding and does not mandate new encryption standards. Outlets differ on the document’s formal title.</p>
+        <ul class="sources">
+          <li><a href="https://www.axios.com/2026/12/11/trump-orders-agencies-ai-cyber-defense">Axios: Trump orders agencies to use AI to fight cyberattacks</a></li>
+          <li><a href="https://www.bloomberg.com/news/articles/2026-12-11/trump-signs-memo-to-boost-use-of-ai-to-protect-federal-networks">Bloomberg: Trump signs memo to boost use of AI to protect federal networks</a></li>
+          <li><a href="https://www.spokesman.com/stories/2026/dec/11/trump-signs-memo-to-boost-use-of-ai-to-protect-fed/">Spokesman-Review (wire): Trump signs memo</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Policy</span><span class="when">Ongoing</span></div>
+    <h3>Warren says AI executives could face jail time; California bill targets frontier compute</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Liability and compute limits are moving from think-tank ideas to legislative text; plan for compliance and disclosure duties.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>After the Nvidia hearing, Sen. Warren said executives whose models hurt people could face jail. Separately, ex-Anthropic and ex-OpenAI safety staff joined Encode, which co-sponsors California SB 27, a bill that would let the state cap compute for frontier AI research. Reports differ on whether it includes waiting periods; I did not check the bill text.</p>
+        <ul class="sources">
+          <li><a href="https://finance.yahoo.com/technology/article/after-nvidia-hearing-sen-warren-says-ai-executives-could-face-jail-time-if-their-models-hurt-people-180000638.html">Yahoo Finance: After Nvidia hearing, Sen. Warren says AI executives could face jail time</a></li>
+          <li><a href="https://mlq.ai/news/ex-openai-and-anthropic-safety-insiders-join-encode-to-back-california-ai-slowdown-bills/">MLQ: Ex-OpenAI and Anthropic safety staff join push for California bills</a></li>
+          <li><a href="https://wisevoter.com/world/us/2026/12/12/encode-ai-compute-limit-bills">Wisevoter: Encode AI compute-limit bills</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Developer platforms</span><span class="when">11–12 Dec</span></div>
+    <h3>Cloudflare releases Clef 2, an open-weight decision model on Workers AI</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> A cheap, fast, Apache 2.0 model for agent routing decisions gives teams a self-hostable option instead of a frontier API call.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Cloudflare says Clef 2 answers in about 100 ms, is up to 2.7x faster than Clef on long inputs, and takes text, JSON or up to 32 images. It is built on a Qwen4 mixture-of-experts backbone. One write-up lists $0.24 per million input tokens with free output. Outlets differ on whether launch was 11 or 12 Dec.</p>
+        <ul class="sources">
+          <li><a href="https://www.marktechpost.com/2026/12/12/cloudflare-clef-2-decision-model-workers-ai/">MarkTechPost: Cloudflare releases Clef 2</a></li>
+          <li><a href="https://dev.to/paullovelace/cloudflare-clef-2-lands-on-workers-ai-100ms-decisions-32-images-same-price-4cl">DEV Community: Clef 2 lands on Workers AI</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <footer>Curated for a 5-minute read. Generated 13 December 2026.</footer>
+</main>
+
+<script>
+  // Reading time based on the skim surface (glance + headlines + leads),
+  // since the details are collapsed by default.
+  (function () {
+    var nodes = document.querySelectorAll('.bullets li, .story h3, .story .lead');
+    var text = Array.prototype.map.call(nodes, function (n) { return n.textContent; }).join(' ');
+    if (!text.trim()) text = document.body.textContent;
+    var words = (text.trim().match(/\S+/g) || []).length;
+    var mins = Math.max(1, Math.round(words / 220));
+    var el = document.getElementById('readtime');
+    if (el) el.textContent = mins + ' min read';
+  })();
+
+  // Open external (source) links in a new tab.
+  (function () {
+    Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
+      if (/^https?:$/.test(a.protocol) && a.origin !== location.origin) {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      }
+    });
+  })();
+</script>
+</body>
+</html>
