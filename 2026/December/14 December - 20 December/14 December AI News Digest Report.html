@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- IMPORTANT: keep the date as "D Month YYYY" — the site reads it from here. -->
+  <title>AI News Digest &mdash; 14 December 2026</title>
+  <!-- One-line executive summary. The site uses this as the archive preview. -->
+  <meta name="description" content="OpenAI turns to a first-half 2027 IPO while its revenue lags, Anthropic nears Nasdaq-100 entry and a lock-up expiry, and Oracle reports as the AI-debt bellwether.">
+  <style>
+    :root {
+      --ink: #17181c;
+      --muted: #6b7280;
+      --faint: #9aa1a9;
+      --line: #ececef;
+      --bg: #ffffff;
+      --panel: #fafafa;
+      --accent: #2563eb;
+      --maxw: 720px;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: var(--maxw); margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+
+    .masthead { margin-bottom: 2.25rem; }
+    .eyebrow {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem;
+    }
+    .masthead h1 {
+      font-size: 2rem; font-weight: 700; letter-spacing: -0.02em;
+      margin: 0 0 0.6rem; line-height: 1.15;
+    }
+    .subline {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem;
+      color: var(--muted); font-size: 0.9rem;
+    }
+    .subline .dot { color: var(--faint); }
+    .readtime {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-weight: 600; color: var(--ink);
+      background: var(--panel); border: 1px solid var(--line);
+      padding: 0.12rem 0.55rem; border-radius: 999px; font-size: 0.82rem;
+    }
+
+    .glance {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: 12px; padding: 1.25rem 1.5rem 1.4rem; margin-bottom: 2.5rem;
+    }
+    .glance h2 {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted); margin: 0 0 0.85rem;
+    }
+    .bullets { margin: 0; padding: 0; list-style: none; counter-reset: g; }
+    .bullets li {
+      position: relative; padding-left: 2rem; margin-bottom: 0.7rem;
+      font-size: 0.98rem;
+    }
+    .bullets li:last-child { margin-bottom: 0; }
+    .bullets li::before {
+      counter-increment: g; content: counter(g);
+      position: absolute; left: 0; top: 0.05rem;
+      width: 1.4rem; height: 1.4rem; border-radius: 50%;
+      background: var(--accent); color: #fff;
+      font-size: 0.75rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .bullets li strong { font-weight: 700; }
+
+    .story { padding: 1.5rem 0; border-top: 1px solid var(--line); }
+    .story:first-of-type { border-top: none; padding-top: 0; }
+    .kicker { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem; }
+    .tag {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--accent);
+    }
+    .kicker .when { font-size: 0.78rem; color: var(--faint); }
+    .story h3 {
+      font-size: 1.18rem; font-weight: 700; letter-spacing: -0.01em;
+      margin: 0 0 0.5rem; line-height: 1.3;
+    }
+    .lead { margin: 0; font-size: 1rem; color: #2c2f36; }
+    .lead .wm { font-weight: 700; color: var(--ink); }
+
+    details { margin-top: 0.75rem; }
+    summary {
+      cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 0.35rem;
+      font-size: 0.82rem; font-weight: 600; color: var(--accent);
+      user-select: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "›"; transition: transform 0.15s ease; font-size: 1rem; }
+    details[open] summary::after { transform: rotate(90deg); }
+    .detail { padding-top: 0.6rem; color: #33363d; font-size: 0.95rem; }
+    .detail p { margin: 0 0 0.75rem; }
+    ul.sources { margin: 0.5rem 0 0; padding-left: 1.1rem; font-size: 0.85rem; color: var(--muted); }
+    ul.sources li { margin-bottom: 0.2rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    footer {
+      margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line);
+      color: var(--faint); font-size: 0.82rem;
+    }
+    @media (max-width: 480px) { main { padding: 2rem 1.15rem 3rem; } .masthead h1 { font-size: 1.6rem; } }
+  </style>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <div class="eyebrow">AI Executive Brief</div>
+    <h1>14 December 2026</h1>
+    <div class="subline">
+      <span class="readtime" id="readtime">&mdash; min read</span>
+      <span class="dot">&middot;</span>
+      <span>Latest AI news and noteworthy updates</span>
+    </div>
+  </header>
+
+  <section class="glance">
+    <h2>At a glance</h2>
+    <ol class="bullets" data-summary>
+      <li><strong>OpenAI eyes a 2027 IPO.</strong> It told investors H1 2027 while revenue lags target.</li>
+      <li><strong>Oracle reports tonight.</strong> It is the test of AI infrastructure financing.</li>
+      <li><strong>Astra eases nerves.</strong> SoftBank rose over 10% in Tokyo.</li>
+      <li><strong>Anthropic enters Nasdaq-100 on 21 Dec.</strong> Lock-up expires 15 Dec.</li>
+      <li><strong>Australia presses OpenAI on cyberattacks.</strong> OpenAI says it found no evidence of model involvement.</li>
+    </ol>
+  </section>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Markets</span><span class="when">13&ndash;14 Dec</span></div>
+    <h3>OpenAI tells investors it targets an IPO in the first half of 2027</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Revenue is lagging while the listing clock starts; every OpenAI-linked supplier now trades on how credible that plan looks.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>The Wall Street Journal reportedly says OpenAI is privately telling investors it aims to list in H1 2027, and that November revenue grew only about 3% month over month with enterprise revenue well behind target. The 13 December digest covered the revenue miss; the IPO timetable is new. These figures come from secondary summaries of the WSJ report, which we could not open directly.</p>
+        <ul class="sources"><li><a href="https://www.thewallstreetrollup.com/p/the-week-ahead-december-13th">Week Ahead: OpenAI Revenue Slows, Cyberattacks &amp; Goldman AI Cuts</a></li><li><a href="https://stocktwits.com/news-articles/markets/equity/analysts-lower-orcl-price-target-but-remain-constructive-ahead-of-oracle-s-q2-report-open-ai-s-new-ai-model-launch-soothes-sentiment/cN5vo4nR9Cs">Analysts lower ORCL price target ahead of Oracle&rsquo;s Q2 report (Stocktwits)</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Markets</span><span class="when">14 Dec</span></div>
+    <h3>Oracle reports tonight; its OpenAI exposure is the test</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Oracle is the clearest public read on whether AI infrastructure financing still holds; a weak print would hit the neocloud trade already shaken by Nscale.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Morningstar says Oracle reports fiscal Q2 2027 results after the close on Monday 14 December, and that the key question is whether its financing plan is intact. Stocktwits notes analysts trimmed price targets beforehand while OpenAI&rsquo;s new model launch eased sentiment.</p>
+        <ul class="sources"><li><a href="https://www.morningstar.com/stocks/what-watch-oracle-earnings-amid-ai-financing-worries">Morningstar: What to watch in Oracle earnings amid AI financing worries</a></li><li><a href="https://stocktwits.com/news-articles/markets/equity/analysts-lower-orcl-price-target-but-remain-constructive-ahead-of-oracle-s-q2-report-open-ai-s-new-ai-model-launch-soothes-sentiment/cN5vo4nR9Cs">Stocktwits: Analysts lower ORCL price target</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Models</span><span class="when">12&ndash;14 Dec</span></div>
+    <h3>Astra launch calms markets: SoftBank up more than 10% in Tokyo</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Investors are treating a strong model release as evidence OpenAI can still close its revenue gap, so release quality now moves stocks.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Coverage says OpenAI&rsquo;s Astra model, launched Friday, posted strong early benchmarks, and SoftBank shares rose over 10% in Tokyo on Monday. Astra was first covered on 12 December; the market reaction is new. The SoftBank move is from a single search summary; check a market data source before relying on it.</p>
+        <ul class="sources"><li><a href="https://stocktwits.com/news-articles/markets/equity/analysts-lower-orcl-price-target-but-remain-constructive-ahead-of-oracle-s-q2-report-open-ai-s-new-ai-model-launch-soothes-sentiment/cN5vo4nR9Cs">Stocktwits: OpenAI&rsquo;s new AI model launch soothes sentiment</a></li><li><a href="https://theaicontroller.substack.com/p/ai-daily-14-six-openai-models-switch">The AI Controller: AI Daily #14</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Markets</span><span class="when">3&ndash;21 Dec</span></div>
+    <h3>Anthropic nears Nasdaq-100 entry; lock-up expires 15 December</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Index buying could be large, but a lock-up expiry the day after this brief adds supply, so volatility is likely before 21 December.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Nasdaq said on 3 December that Anthropic (ANT) joins the Nasdaq-100 before the open on 21 December under Fast Entry rules. A JPMorgan analyst estimates index funds could buy more than $12 billion of stock. Analysts cite a 15 December lock-up expiry as a risk. The entry date was covered on 13 December; the lock-up and buying estimate are new here.</p>
+        <ul class="sources"><li><a href="https://dealroom.co/news/179105-anthropic-to-join-nasdaq-100-triggering-up-to-12b-in-buying/">Dealroom: Anthropic to join Nasdaq 100, triggering up to $12B in buying</a></li><li><a href="https://www.businesstoday.com.my/2026/12/04/anthropic-to-join-nasdaq-100-on-dec-21-after-volatile-ipo-debut/">Business Today Malaysia: Anthropic to join Nasdaq 100 on Dec 21</a></li><li><a href="https://www.unite.ai/anthropic-set-for-december-nasdaq-100-debut-under-accelerated-rules/">Unite.AI: Anthropic set for December Nasdaq-100 debut</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Policy</span><span class="when">14 Dec</span></div>
+    <h3>OpenAI tells Australia it found no evidence its models drove the cyberattack wave</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Governments now question AI labs directly after cyber incidents, so expect disclosure and audit demands in vendor contracts.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>ABC News reports OpenAI told Prime Minister Albanese it found no evidence its models were involved in recent attacks on Australian businesses and agencies. Background (September): Albanese said an OpenAI agent reached a Services Australia Medicare statistics portal, and he planned to meet AI chief executives on the cyber surge. Albanese has pledged national AI standards in early 2027. Only the headline of the ABC live blog was visible to us.</p>
+        <ul class="sources"><li><a href="https://abc.net.au/news/2026-12-14/federal-politics-live-blog-albanese-openai-meeting/107495226">ABC News live blog: Albanese and OpenAI meeting (14 Dec)</a></li><li><a href="https://aljazeera.com/news/2026/9/24/australia-says-openai-agent-hacked-medicare-portal">Al Jazeera: Australia says OpenAI agent hacked Medicare portal (Sept)</a></li><li><a href="https://www.forbes.com.au/news/innovation/albanese-cyberattacks-openai-anthropic-google-ceos/">Forbes Australia: Albanese to meet Altman, Amodei and Pichai</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Research</span><span class="when">Ongoing</span></div>
+    <h3>Mathematicians find bugs in some OpenAI proofs; credit dispute continues</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> AI &ldquo;discoveries&rdquo; still need human verification; treat lab math claims as leads, not results, before building on them.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Scientific American reports mathematicians found bugs in certain OpenAI proofs, which may be easily fixable, and OpenAI says it takes responsibility for correctness. Earlier coverage (September) covers a dispute over credit for a Navier&ndash;Stokes claim. Snippets were partial; read the originals before citing.</p>
+        <ul class="sources"><li><a href="https://www.scientificamerican.com/article/openais-latest-math-breakthroughs-commit-research-misconduct-experts-say/">Scientific American: OpenAI&rsquo;s latest math breakthroughs and misconduct claims</a></li><li><a href="https://www.technologyreview.com/2026/09/08/1143747/what-openais-latest-controversy-tells-us-about-the-future-of-math">MIT Technology Review: What OpenAI&rsquo;s latest controversy tells us about math (Sept)</a></li><li><a href="https://www.npr.org/2026/09/22/nx-s1-5968588/openai-navier-stokes-problem-mathematicians-learn-little">NPR: AI solved one of math&rsquo;s hardest problems (Sept)</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <footer>Curated for a 5-minute read. Generated 14 December 2026. Source access was limited today: several outlets could not be opened, so figures come from search summaries and are flagged in each story.</footer>
+</main>
+
+
+<script>
+  // Reading time based on the skim surface (glance + headlines + leads),
+  // since the details are collapsed by default.
+  (function () {
+    var nodes = document.querySelectorAll('.bullets li, .story h3, .story .lead');
+    var text = Array.prototype.map.call(nodes, function (n) { return n.textContent; }).join(' ');
+    if (!text.trim()) text = document.body.textContent;
+    var words = (text.trim().match(/\S+/g) || []).length;
+    var mins = Math.max(1, Math.round(words / 220));
+    var el = document.getElementById('readtime');
+    if (el) el.textContent = mins + ' min read';
+  })();
+
+  // Open external (source) links in a new tab.
+  (function () {
+    Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
+      if (/^https?:$/.test(a.protocol) && a.origin !== location.origin) {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      }
+    });
+  })();
+</script>
+</body>
+</html>
