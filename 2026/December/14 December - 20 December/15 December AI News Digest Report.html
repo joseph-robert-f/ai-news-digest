@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- IMPORTANT: keep the date as "D Month YYYY" — the site reads it from here. -->
+  <title>AI News Digest &mdash; 15 December 2026</title>
+  <!-- One-line executive summary. The site uses this as the archive preview. -->
+  <meta name="description" content="Oracle's blowout quarter eased AI-financing fears, Anthropic gets fast-tracked into the Nasdaq-100, and an AI-assisted hacking wave hit NASA and dozens of US agencies.">
+  <style>
+    :root {
+      --ink: #17181c;
+      --muted: #6b7280;
+      --faint: #9aa1a9;
+      --line: #ececef;
+      --bg: #ffffff;
+      --panel: #fafafa;
+      --accent: #2563eb;
+      --maxw: 720px;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: var(--maxw); margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+
+    .masthead { margin-bottom: 2.25rem; }
+    .eyebrow {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem;
+    }
+    .masthead h1 {
+      font-size: 2rem; font-weight: 700; letter-spacing: -0.02em;
+      margin: 0 0 0.6rem; line-height: 1.15;
+    }
+    .subline {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem;
+      color: var(--muted); font-size: 0.9rem;
+    }
+    .subline .dot { color: var(--faint); }
+    .readtime {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-weight: 600; color: var(--ink);
+      background: var(--panel); border: 1px solid var(--line);
+      padding: 0.12rem 0.55rem; border-radius: 999px; font-size: 0.82rem;
+    }
+
+    .glance {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: 12px; padding: 1.25rem 1.5rem 1.4rem; margin-bottom: 2.5rem;
+    }
+    .glance h2 {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted); margin: 0 0 0.85rem;
+    }
+    .bullets { margin: 0; padding: 0; list-style: none; counter-reset: g; }
+    .bullets li {
+      position: relative; padding-left: 2rem; margin-bottom: 0.7rem;
+      font-size: 0.98rem;
+    }
+    .bullets li:last-child { margin-bottom: 0; }
+    .bullets li::before {
+      counter-increment: g; content: counter(g);
+      position: absolute; left: 0; top: 0.05rem;
+      width: 1.4rem; height: 1.4rem; border-radius: 50%;
+      background: var(--accent); color: #fff;
+      font-size: 0.75rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .bullets li strong { font-weight: 700; }
+
+    .story { padding: 1.5rem 0; border-top: 1px solid var(--line); }
+    .story:first-of-type { border-top: none; padding-top: 0; }
+    .kicker { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem; }
+    .tag {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--accent);
+    }
+    .kicker .when { font-size: 0.78rem; color: var(--faint); }
+    .story h3 {
+      font-size: 1.18rem; font-weight: 700; letter-spacing: -0.01em;
+      margin: 0 0 0.5rem; line-height: 1.3;
+    }
+    .lead { margin: 0; font-size: 1rem; color: #2c2f36; }
+    .lead .wm { font-weight: 700; color: var(--ink); }
+
+    details { margin-top: 0.75rem; }
+    summary {
+      cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 0.35rem;
+      font-size: 0.82rem; font-weight: 600; color: var(--accent);
+      user-select: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "›"; transition: transform 0.15s ease; font-size: 1rem; }
+    details[open] summary::after { transform: rotate(90deg); }
+    .detail { padding-top: 0.6rem; color: #33363d; font-size: 0.95rem; }
+    .detail p { margin: 0 0 0.75rem; }
+    ul.sources { margin: 0.5rem 0 0; padding-left: 1.1rem; font-size: 0.85rem; color: var(--muted); }
+    ul.sources li { margin-bottom: 0.2rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    footer {
+      margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line);
+      color: var(--faint); font-size: 0.82rem;
+    }
+    @media (max-width: 480px) { main { padding: 2rem 1.15rem 3rem; } .masthead h1 { font-size: 1.6rem; } }
+  </style>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <div class="eyebrow">AI Executive Brief</div>
+    <h1>15 December 2026</h1>
+    <div class="subline">
+      <span class="readtime" id="readtime">&mdash; min read</span>
+      <span class="dot">&middot;</span>
+      <span>Latest AI news and noteworthy updates</span>
+    </div>
+  </header>
+
+  <section class="glance">
+    <h2>At a glance</h2>
+    <ol class="bullets" data-summary>
+      <li><strong>Oracle beat.</strong> Cloud revenue rose 80%, easing AI-financing worries.</li>
+      <li><strong>Anthropic joins the Nasdaq-100 on 21 Dec.</strong> CoreWeave is removed in the same rebalance.</li>
+      <li><strong>AI-assisted hacks hit about 80 agencies.</strong> NASA is among them; patch IIS.</li>
+      <li><strong>Agents go mainstream.</strong> OpenAI Skydive and a free Gemini Agent launched together.</li>
+      <li><strong>DeepSeek V4.1 Flash 1214 is out.</strong> Independent benchmarks are pending.</li>
+    </ol>
+  </section>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Markets</span><span class="when">14 Dec</span></div>
+    <h3>Oracle beats on earnings and guidance as cloud revenue jumps 80%</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> The first big test of AI infrastructure financing passed; the OpenAI-linked backlog still concentrates risk.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Oracle posted adjusted EPS of $2.04 (vs $1.89 expected) and revenue of $22.1 billion (vs $21.32 billion), and guided to 36–40% annual growth. Backlog is reported at $644–664 billion depending on source. Bloomberg, relayed by Kalshi, says the $300 billion OpenAI deal is nearly half of it. Debt load remains the watch item.</p>
+        <ul class="sources"><li><a href="https://cnbc.com/2026/12/14/oracle-orcl-q2-earnings-report-2027.html">CNBC: Oracle beats on earnings and guidance</a></li><li><a href="https://finance.yahoo.com/markets/stocks/article/oracle-beats-on-earnings-and-revenue-210729373.html">Yahoo Finance: Oracle beats on earnings and revenue</a></li><li><a href="https://news.kalshi.com/p/perps-roundup-ahead-of-oracle-earnings-report">Kalshi News: Perps roundup ahead of Oracle earnings</a></li></ul>
+      </div>
+    </details>
+  </article>
+  <article class="story">
+    <div class="kicker"><span class="tag">Markets</span><span class="when">Update</span></div>
+    <h3>Anthropic is fast-tracked into the Nasdaq-100 as CoreWeave drops out</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Index funds must buy Anthropic on 21 Dec, while a neocloud bellwether is removed in the same rebalance.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Follow-up to the 14 Dec brief. Funds are estimated to need about $12.7 billion of Anthropic stock under the fast-entry rule. CoreWeave leaves the index on the same date. Separately, a report says OpenAI&rsquo;s annualized revenue stalled near $50 billion in November (single outlet; treat as unconfirmed).</p>
+        <ul class="sources"><li><a href="https://kalkine.com/news/artificial-intelligence/anthropic-joins-the-nasdaq-100-as-openais-revenue-stalls-what-it-means-for-the-ai-trade">Kalkine: Anthropic joins the Nasdaq-100 as OpenAI&rsquo;s revenue stalls</a></li><li><a href="https://456xresearch.substack.com/p/anthropic-fast-tracked-into-the-nasdaq">456x Research: Anthropic fast-tracked into the Nasdaq-100</a></li><li><a href="https://news.kalshi.com/p/perps-roundup-ahead-of-oracle-earnings-report">Kalshi News: Anthropic rises ahead of Oracle earnings</a></li><li><a href="https://theinference.org/article/openai-s-annualized-revenue-stuck-at-50-billion-as-its-funding-round-is-cut-to-a-1-25-trillion-valuation">The Inference: OpenAI revenue reportedly stalled</a></li></ul>
+      </div>
+    </details>
+  </article>
+  <article class="story">
+    <div class="kicker"><span class="tag">Security</span><span class="when">14 Dec</span></div>
+    <h3>AI-assisted hacks hit NASA and about 80 government bodies</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Two attackers with AI tools reportedly breached public-sector networks through a Microsoft IIS flaw. Patch and audit exposed IIS servers now.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Reuters reviewed data the attackers exposed. Victims include NASA, the Energy Department and the Patent Office; most of the roughly 80 victims are state and local. Trump ordered a cybersecurity review of civilian agencies, and Maryland declared a state of emergency. Continues the cyberattack thread from 14 Dec.</p>
+        <ul class="sources"><li><a href="https://thenextweb.com/news/ai-hacks-nasa-us-agencies-microsoft-iis">The Next Web: AI-powered hackers hit NASA and dozens of US agencies, Reuters reports</a></li><li><a href="https://www.business-standard.com/world-news/nasa-us-energy-and-patent-agencies-hit-by-new-ai-powered-hacking-wave-126121401581_1.html">Business Standard: NASA, energy and patent agencies hit</a></li><li><a href="https://www.wbaltv.com/article/nasa-agencies-hit-by-ai-assisted-cyberattacks/74696802">WBAL: NASA among roughly 80 agencies hit</a></li></ul>
+      </div>
+    </details>
+  </article>
+  <article class="story">
+    <div class="kicker"><span class="tag">Agents</span><span class="when">14 Dec</span></div>
+    <h3>OpenAI ships Skydive for Mac; Google makes Gemini Agent free</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Computer-use agents are moving from demos to default consumer features on the same day.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Skydive streams the full screen to the model and takes voice steering. It is for Pro users outside the EEA, UK and Switzerland, and for Business Premium users worldwide. Speed claims (10x to 26x) are vendor figures that vary by source. Gemini Agent is free in the Gemini app in the US, Canada, Australia and South Korea. It runs in cloud VMs and asks approval before purchases and outgoing messages.</p>
+        <ul class="sources"><li><a href="https://forklog.com/en/openai-introduces-skydive-for-computer-control-via-chatgpt/">Forklog: OpenAI introduces Skydive</a></li><li><a href="https://www.technology.org/2026/12/15/openai-skydive-chatgpt-mac-computer-use-live-video/">Technology.org: Skydive lets ChatGPT operate a Mac</a></li><li><a href="https://www.heygotrade.com/en/news/ai-agents-openai-skydive-google-gemini-agent/">HeyGoTrade: OpenAI Skydive and Google Gemini Agent launch</a></li><li><a href="https://latent.space/p/ainews-template-substack-style-6ccd999f58f86e89/">Latent Space: Skydive and realtime computer use</a></li></ul>
+      </div>
+    </details>
+  </article>
+  <article class="story">
+    <div class="kicker"><span class="tag">Models</span><span class="when">14 Dec</span></div>
+    <h3>DeepSeek ships open-weight V4.1 Flash 1214</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Cheap open-weight coding models keep pressing frontier pricing; wait for independent benchmarks.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Trackers date the release to 13–14 Dec, citing the DeepSeek API changelog. One aggregator claims 13.1% on SWE-sweep; that figure is not independently verified. Earlier December DeepSeek entries on one tracker are unconfirmed and left out.</p>
+        <ul class="sources"><li><a href="https://llmgateway.io/timeline">LLM Gateway: model release timeline</a></li><li><a href="https://ashutoshai.com/ai-compass/2026/12/14/">AI Compass, 14 Dec 2026</a></li><li><a href="https://benchlm.ai/model-updates">BenchLM: model update tracker</a></li></ul>
+      </div>
+    </details>
+  </article>
+  <article class="story">
+    <div class="kicker"><span class="tag">Infrastructure</span><span class="when">10–15 Dec</span></div>
+    <h3>Cloudflare signs an $8.6B AI compute deal; CoreWeave closes a $4.3B loan</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Edge and neocloud providers are locking in multi-year AI demand with debt-funded capacity.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Cloudflare agreed a seven-year compute contract with an unnamed US AI lab on 10 Dec. The headline is $8.6 billion; one report says $7.9 billion. CoreWeave secured a $4.3 billion facility at an implied 7.4% yield.</p>
+        <ul class="sources"><li><a href="https://theinference.org/article/cloudflare-signs-8-6-billion-compute-deal-with-an-unnamed-ai-company">The Inference: Cloudflare compute deal</a></li><li><a href="https://news.kalshi.com/p/perps-roundup-ahead-of-oracle-earnings-report">Kalshi News: market roundup</a></li></ul>
+      </div>
+    </details>
+  </article>
+  <article class="story">
+    <div class="kicker"><span class="tag">Policy</span><span class="when">8 Dec (background)</span></div>
+    <h3>Microsoft asks Congress for an AI safety law with power to halt releases</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> A major vendor now backs pre-release government evaluation, which shifts the compliance debate.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Brad Smith wants legislation in H1 2027: pre-release evaluations, bans on encryption-breaking AI and autonomous self-improvement, and know-your-customer duties for compute clouds. No agency, threshold or penalties are named. The Trump administration is reported to oppose such rules.</p>
+        <ul class="sources"><li><a href="https://www.geekwire.com/2026/microsoft-calls-for-ai-safety-law-that-would-let-the-government-halt-dangerous-model-releases/">GeekWire: Microsoft calls for AI safety law</a></li><li><a href="https://thenextweb.com/news/microsoft-ai-safety-law-halt-frontier-models-brad-smith">The Next Web: Microsoft asks Congress for power to halt model releases</a></li><li><a href="https://dealroom.co/news/180346-microsoft-asks-congress-ai-safety-law-by-mid-2027/">Dealroom: Microsoft asks for AI safety law by mid-2027</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <footer>Curated for a 5-minute read. Generated 15 December 2026.</footer>
+</main>
+
+<script>
+  // Reading time based on the skim surface (glance + headlines + leads),
+  // since the details are collapsed by default.
+  (function () {
+    var nodes = document.querySelectorAll('.bullets li, .story h3, .story .lead');
+    var text = Array.prototype.map.call(nodes, function (n) { return n.textContent; }).join(' ');
+    if (!text.trim()) text = document.body.textContent;
+    var words = (text.trim().match(/\S+/g) || []).length;
+    var mins = Math.max(1, Math.round(words / 220));
+    var el = document.getElementById('readtime');
+    if (el) el.textContent = mins + ' min read';
+  })();
+
+  // Open external (source) links in a new tab.
+  (function () {
+    Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
+      if (/^https?:$/.test(a.protocol) && a.origin !== location.origin) {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      }
+    });
+  })();
+</script>
+</body>
+</html>
