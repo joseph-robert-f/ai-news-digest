@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- IMPORTANT: keep the date as "D Month YYYY" — the site reads it from here. -->
+  <title>AI News Digest &mdash; 16 December 2026</title>
+  <!-- One-line executive summary. The site uses this as the archive preview. -->
+  <meta name="description" content="Anthropic reports 43,000 concurrent internal agents, OpenAI pitches a federal AI agency, and Nvidia halts China shipments of export-compliant chips.">
+  <style>
+    :root {
+      --ink: #17181c;
+      --muted: #6b7280;
+      --faint: #9aa1a9;
+      --line: #ececef;
+      --bg: #ffffff;
+      --panel: #fafafa;
+      --accent: #2563eb;
+      --maxw: 720px;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: var(--maxw); margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+
+    .masthead { margin-bottom: 2.25rem; }
+    .eyebrow {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem;
+    }
+    .masthead h1 {
+      font-size: 2rem; font-weight: 700; letter-spacing: -0.02em;
+      margin: 0 0 0.6rem; line-height: 1.15;
+    }
+    .subline {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem;
+      color: var(--muted); font-size: 0.9rem;
+    }
+    .subline .dot { color: var(--faint); }
+    .readtime {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-weight: 600; color: var(--ink);
+      background: var(--panel); border: 1px solid var(--line);
+      padding: 0.12rem 0.55rem; border-radius: 999px; font-size: 0.82rem;
+    }
+
+    .glance {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: 12px; padding: 1.25rem 1.5rem 1.4rem; margin-bottom: 2.5rem;
+    }
+    .glance h2 {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted); margin: 0 0 0.85rem;
+    }
+    .bullets { margin: 0; padding: 0; list-style: none; counter-reset: g; }
+    .bullets li {
+      position: relative; padding-left: 2rem; margin-bottom: 0.7rem;
+      font-size: 0.98rem;
+    }
+    .bullets li:last-child { margin-bottom: 0; }
+    .bullets li::before {
+      counter-increment: g; content: counter(g);
+      position: absolute; left: 0; top: 0.05rem;
+      width: 1.4rem; height: 1.4rem; border-radius: 50%;
+      background: var(--accent); color: #fff;
+      font-size: 0.75rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .bullets li strong { font-weight: 700; }
+
+    .story { padding: 1.5rem 0; border-top: 1px solid var(--line); }
+    .story:first-of-type { border-top: none; padding-top: 0; }
+    .kicker { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem; }
+    .tag {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--accent);
+    }
+    .kicker .when { font-size: 0.78rem; color: var(--faint); }
+    .story h3 {
+      font-size: 1.18rem; font-weight: 700; letter-spacing: -0.01em;
+      margin: 0 0 0.5rem; line-height: 1.3;
+    }
+    .lead { margin: 0; font-size: 1rem; color: #2c2f36; }
+    .lead .wm { font-weight: 700; color: var(--ink); }
+
+    details { margin-top: 0.75rem; }
+    summary {
+      cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 0.35rem;
+      font-size: 0.82rem; font-weight: 600; color: var(--accent);
+      user-select: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "›"; transition: transform 0.15s ease; font-size: 1rem; }
+    details[open] summary::after { transform: rotate(90deg); }
+    .detail { padding-top: 0.6rem; color: #33363d; font-size: 0.95rem; }
+    .detail p { margin: 0 0 0.75rem; }
+    ul.sources { margin: 0.5rem 0 0; padding-left: 1.1rem; font-size: 0.85rem; color: var(--muted); }
+    ul.sources li { margin-bottom: 0.2rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    footer {
+      margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line);
+      color: var(--faint); font-size: 0.82rem;
+    }
+    @media (max-width: 480px) { main { padding: 2rem 1.15rem 3rem; } .masthead h1 { font-size: 1.6rem; } }
+  </style>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <div class="eyebrow">AI Executive Brief</div>
+    <h1>16 December 2026</h1>
+    <div class="subline">
+      <span class="readtime" id="readtime">&mdash; min read</span>
+      <span class="dot">&middot;</span>
+      <span>Latest AI news and noteworthy updates</span>
+    </div>
+  </header>
+
+  <!-- The 5 things a busy exec needs. One line each. Keep it to five. -->
+  <section class="glance">
+    <h2>At a glance</h2>
+    <ol class="bullets" data-summary>
+      <li><strong>Agents at scale.</strong> Anthropic says about 43,000 agents run at once internally, versus roughly 5,300 staff.</li>
+      <li><strong>Regulation push.</strong> OpenAI took a new federal AI agency proposal to Congress and the White House.</li>
+      <li><strong>Chips.</strong> Nvidia reportedly halted China shipments of chips that comply with US export rules.</li>
+      <li><strong>Math claim.</strong> OpenAI says an internal model proved Beal's conjecture; no outside check yet.</li>
+      <li><strong>Money.</strong> Goodfire raised $200M for interpretability; the Pentagon wants about $50B for AI compute.</li>
+    </ol>
+  </section>
+
+  <!-- One <article> per story. Headline + a single "why it matters" line up top;
+       bury depth and sources inside <details> so the default view stays skimmable. -->
+  <!-- Keep the story date visible in .when. Use "Ongoing" for continuing
+       stories and label older background explicitly when useful. -->
+    <article class="story">
+    <div class="kicker"><span class="tag">Agents</span><span class="when">15 Dec</span></div>
+    <h3>Anthropic: 43,000 agents run at once, against about 5,300 staff</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Agent-to-human ratios are now a planning input; expect your own org design and tooling spend to follow.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Anthropic Institute report "Evidence from scaling agents at Anthropic" uses eight months of internal data. Agents on its most-used internal platform grew from about 30,000 in August to 43,000 in October. The top 10% of employees peaked at 50 or more agents a day, up from seven in March. All figures come from Anthropic and are not independently checked.</p>
+        <ul class="sources"><li><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/ai-agents-at-anthropic-now-outnumber-employees-8-to-1-companys-43-000-agent-workforce-finishes-multi-year-projects-in-months-and-generates-99-percent-of-internal-messages">Tom's Hardware: AI agents at Anthropic now outnumber employees 8 to 1</a></li><li><a href="https://letsdatascience.com/news/anthropic-reports-43000-internal-agents-working-alongside-53-05fcd03e">Let's Data Science: 43,000 internal agents alongside 5,300 employees</a></li><li><a href="https://mlq.ai/news/anthropic-says-43000-claude-agents-now-run-at-once-versus-5300-staff/">MLQ: 43,000 Claude agents run at once</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Policy</span><span class="when">15 Dec</span></div>
+    <h3>OpenAI pitches a new federal AI agency and a global body</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> The lab leader now asks for oversight of frontier systems; watch whether rivals and the White House agree.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Sam Altman and Greg Brockman took the proposal to Congress and the White House. Reports say it covers capability limits, safety checkpoints and inspection powers. CNBC notes the administration has so far favored self-policing, and Trump reportedly said "some people love the idea, some people don't." It is a company proposal, not policy. This follows the 15 December digest item on Microsoft asking Congress for an AI safety law.</p>
+        <ul class="sources"><li><a href="https://www.cnbc.com/2026/12/15/open-ai-altman-brockman-ai-regulation.html">CNBC: OpenAI's Altman, Brockman try to shape DC's AI regulation push</a></li><li><a href="https://www.axios.com/2026/12/15/exclusive-openai-pitches-new-federal-global-ai-agencies">Axios: OpenAI pitches new federal, global AI agencies</a></li><li><a href="https://www.nextgov.com/artificial-intelligence/2026/12/openai-proposes-new-federal-agency-ai-oversight/417797/">Nextgov/FCW: OpenAI proposes a new federal agency for AI oversight</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Chips</span><span class="when">15 Dec</span></div>
+    <h3>Nvidia halts China shipments of chips that meet US export rules</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Even legal China sales are now at risk; plan for supply and revenue effects at Nvidia and its Chinese customers.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Reuters, citing two sources, says Nvidia told Chinese customers it is pausing several lower-performance chips (reports name the L20, RTX Pro 5000 and RTX Pro 6000D). Nvidia has not commented. The move follows bipartisan Senate scrutiny of its China business. Order-value figures are from earlier reports and are unconfirmed.</p>
+        <ul class="sources"><li><a href="https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html">CNBC (Reuters): Nvidia halts China shipments of AI chips</a></li><li><a href="https://www.tomshardware.com/tech-industry/policy/nvidia-suspends-china-shipments-of-ai-chips-permitted-under-us-export-rules-cancels-planned-rtx-pro-5500-servers-move-comes-amid-heightened-scrutiny-on-firms-china-business">Tom's Hardware: Nvidia suspends China shipments, cancels RTX Pro 5500 servers</a></li><li><a href="https://finance.yahoo.com/technology/ai/articles/nvidia-reportedly-halts-china-shipments-185149730.html">Yahoo Finance: Nvidia reportedly halts China shipments</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Research</span><span class="when">15 Dec</span></div>
+    <h3>OpenAI says an internal model proved Beal's conjecture</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> If it holds, it is a major AI math result; until outside experts check it, treat it as a claim. Note the earlier bug reports on OpenAI proofs (14 December).</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>OpenAI posted a 45-page preprint and a Lean proof. It is not peer reviewed, so the $1M prize is not awarded. Reports say the Lean proof uses a different argument and does not cover the main results of the companion papers.</p>
+        <ul class="sources"><li><a href="https://newslantern.com/news/28317/2026-12-16/openai-says-its-ai-model-proved-beal-s-conjecture-a-1-million-math">NewsLantern: OpenAI says its model proved Beal's Conjecture</a></li><li><a href="https://en.wikipedia.org/wiki/Beal_conjecture">Wikipedia: Beal conjecture (background)</a></li><li><a href="https://superpowerdaily.com/posts/openai-publishes-an-ai-generated-proof-claim-for-beal-s-conjecture">Superpower Daily: OpenAI publishes an AI-generated proof claim</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Defense</span><span class="when">15 Dec</span></div>
+    <h3>Pentagon asks Congress for about $50B for AI compute</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Government demand for commercial models and secure data centers could become a large, classified revenue pool.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>The Washington Post reported the request, mostly for classified military and intelligence work. It is not approved, and reports disagree on whether it overlaps a separate $46B Sovereign AI Infrastructure line in the fiscal 2027 request.</p>
+        <ul class="sources"><li><a href="https://gizmodo.com/the-pentagon-reportedly-wants-50-billion-for-ai-compute-2000853190">Gizmodo: The Pentagon reportedly wants $50 billion for AI compute</a></li><li><a href="https://chipdispatch.com/articles/congress-must-decide-on-50-billion-pentagon-ai-computing-request">Chip Dispatch: Congress to decide on $50B request</a></li><li><a href="https://dailyaibrief.com/news/pentagon-50-billion-ai-computing-power-congress-pqkoYhv5">AI Brief: Pentagon asks Congress for $50B</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Funding</span><span class="when">15 Dec</span></div>
+    <h3>Goodfire raises $200M Series C for AI interpretability</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Safety tooling is attracting growth-stage money; labs may buy interpretability as a pre-release test.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>NEA led the round, with Juniper Ventures. Outlets report a $2.1B valuation, but that figure comes from Semafor and the company has not confirmed it. Goodfire works with frontier labs including OpenAI.</p>
+        <ul class="sources"><li><a href="https://www.goodfire.com/blog/our-series-c">Goodfire: We raised $200M to solve interpretability</a></li><li><a href="https://fortune.com/press-releases/goodfire-raises-200m-series-c-ai-interpretability-2026-12-15/">Fortune (press release): Goodfire raises $200M Series C</a></li><li><a href="https://en.wowtale.net/2026/12/16/236476/">Wowtale: Series C led by NEA</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Models</span><span class="when">15 Dec</span></div>
+    <h3>Google ships Lyria 4 music model across Gemini API and app</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Editable, outline-first generation moves AI music from demo to workflow; check rights and watermark policy before use.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Lyria 4 makes tracks up to five minutes at 48kHz with SynthID watermarking, and lets users rewrite single sections or stems. It is in Google Flow Music, the Gemini API, AI Studio and the Gemini app (early preview for Ultra members). One report gives $0.10 per request in the API.</p>
+        <ul class="sources"><li><a href="https://www.neowin.net/news/google-announces-lyria-4-with-longer-music-generation-and-more-granular-editing-controls/">Neowin: Google announces Lyria 4</a></li><li><a href="https://www.musicbusinessworldwide.com/google-launches-lyria-4-an-ai-music-model-built-to-work-like-a-collaborator-in-the-studio/">Music Business Worldwide: Google launches Lyria 4</a></li><li><a href="https://x.com/GoogleDeepMind/status/2132898781733761348">Google DeepMind on X</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <footer>Curated for a 5-minute read. Generated 16 December 2026.</footer>
+</main>
+
+<script>
+  // Reading time based on the skim surface (glance + headlines + leads),
+  // since the details are collapsed by default.
+  (function () {
+    var nodes = document.querySelectorAll('.bullets li, .story h3, .story .lead');
+    var text = Array.prototype.map.call(nodes, function (n) { return n.textContent; }).join(' ');
+    if (!text.trim()) text = document.body.textContent;
+    var words = (text.trim().match(/\S+/g) || []).length;
+    var mins = Math.max(1, Math.round(words / 220));
+    var el = document.getElementById('readtime');
+    if (el) el.textContent = mins + ' min read';
+  })();
+
+  // Open external (source) links in a new tab.
+  (function () {
+    Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
+      if (/^https?:$/.test(a.protocol) && a.origin !== location.origin) {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      }
+    });
+  })();
+</script>
+</body>
+</html>
