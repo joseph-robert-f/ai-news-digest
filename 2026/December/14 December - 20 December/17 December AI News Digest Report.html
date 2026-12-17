@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- IMPORTANT: keep the date as "D Month YYYY" — the site reads it from here. -->
+  <title>AI News Digest &mdash; 17 December 2026</title>
+  <!-- One-line executive summary. The site uses this as the archive preview. -->
+  <meta name="description" content="Google ships a gated cyber model that found 100+ zero-days, settles with the FTC for $1B, four states sue AI labs, and Anthropic eyes $17B of chip debt.">
+  <style>
+    :root {
+      --ink: #17181c;
+      --muted: #6b7280;
+      --faint: #9aa1a9;
+      --line: #ececef;
+      --bg: #ffffff;
+      --panel: #fafafa;
+      --accent: #2563eb;
+      --maxw: 720px;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: var(--maxw); margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+
+    .masthead { margin-bottom: 2.25rem; }
+    .eyebrow {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem;
+    }
+    .masthead h1 {
+      font-size: 2rem; font-weight: 700; letter-spacing: -0.02em;
+      margin: 0 0 0.6rem; line-height: 1.15;
+    }
+    .subline {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem;
+      color: var(--muted); font-size: 0.9rem;
+    }
+    .subline .dot { color: var(--faint); }
+    .readtime {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-weight: 600; color: var(--ink);
+      background: var(--panel); border: 1px solid var(--line);
+      padding: 0.12rem 0.55rem; border-radius: 999px; font-size: 0.82rem;
+    }
+
+    .glance {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: 12px; padding: 1.25rem 1.5rem 1.4rem; margin-bottom: 2.5rem;
+    }
+    .glance h2 {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted); margin: 0 0 0.85rem;
+    }
+    .bullets { margin: 0; padding: 0; list-style: none; counter-reset: g; }
+    .bullets li {
+      position: relative; padding-left: 2rem; margin-bottom: 0.7rem;
+      font-size: 0.98rem;
+    }
+    .bullets li:last-child { margin-bottom: 0; }
+    .bullets li::before {
+      counter-increment: g; content: counter(g);
+      position: absolute; left: 0; top: 0.05rem;
+      width: 1.4rem; height: 1.4rem; border-radius: 50%;
+      background: var(--accent); color: #fff;
+      font-size: 0.75rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .bullets li strong { font-weight: 700; }
+
+    .story { padding: 1.5rem 0; border-top: 1px solid var(--line); }
+    .story:first-of-type { border-top: none; padding-top: 0; }
+    .kicker { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem; }
+    .tag {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--accent);
+    }
+    .kicker .when { font-size: 0.78rem; color: var(--faint); }
+    .story h3 {
+      font-size: 1.18rem; font-weight: 700; letter-spacing: -0.01em;
+      margin: 0 0 0.5rem; line-height: 1.3;
+    }
+    .lead { margin: 0; font-size: 1rem; color: #2c2f36; }
+    .lead .wm { font-weight: 700; color: var(--ink); }
+
+    details { margin-top: 0.75rem; }
+    summary {
+      cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 0.35rem;
+      font-size: 0.82rem; font-weight: 600; color: var(--accent);
+      user-select: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "›"; transition: transform 0.15s ease; font-size: 1rem; }
+    details[open] summary::after { transform: rotate(90deg); }
+    .detail { padding-top: 0.6rem; color: #33363d; font-size: 0.95rem; }
+    .detail p { margin: 0 0 0.75rem; }
+    ul.sources { margin: 0.5rem 0 0; padding-left: 1.1rem; font-size: 0.85rem; color: var(--muted); }
+    ul.sources li { margin-bottom: 0.2rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    footer {
+      margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line);
+      color: var(--faint); font-size: 0.82rem;
+    }
+    @media (max-width: 480px) { main { padding: 2rem 1.15rem 3rem; } .masthead h1 { font-size: 1.6rem; } }
+  </style>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <div class="eyebrow">AI Executive Brief</div>
+    <h1>17 December 2026</h1>
+    <div class="subline">
+      <span class="readtime" id="readtime">&mdash; min read</span>
+      <span class="dot">&middot;</span>
+      <span>Latest AI news and noteworthy updates</span>
+    </div>
+  </header>
+
+  <section class="glance">
+    <h2>At a glance</h2>
+    <ol class="bullets" data-summary>
+      <li><strong>Cyber.</strong> Google's gated Gemini Titanium found 100+ zero-days in 48 hours, by Google's account.</li>
+      <li><strong>Courts.</strong> Four states sued top AI labs to pause high-risk models; Google paid $1B to settle FTC claims over Gemini for kids.</li>
+      <li><strong>Money.</strong> Anthropic is in talks for about $17B of debt to buy Nvidia chips.</li>
+      <li><strong>Consolidation.</strong> Replit bought open-source coding agent Cline; Samsung lifted its Texas chip plan to up to $133B.</li>
+      <li><strong>Washington.</strong> House Democrats set out an AI Bill of Rights with pre-release model review.</li>
+    </ol>
+  </section>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Cyber</span><span class="when">16 Dec</span></div>
+    <h3>Google DeepMind launches Gemini Titanium, a gated cyber-defense model</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Frontier cyber capability is now a controlled-access product; security teams should ask vendors for access and plan for faster vulnerability disclosure.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Google says five security researchers and groups found more than 100 previously unknown zero-day flaws in 48 hours of early access, now in responsible disclosure. Reports say Chrome's team used it with the CodeMender agent to find 140 new flaws. Access is limited to vetted partners and government agencies, with no plan for a consumer release. Benchmark scores and the 140 figure come from Google's announcement and partner evaluations and are not independently verified; patch counts are not yet disclosed.</p>
+        <ul class="sources"><li><a href="https://thenewstack.io/gemini-titanium-cybersecurity-model/">The New Stack: Google gave researchers 48 hours with Gemini Titanium</a></li><li><a href="https://www.androidheadlines.com/2026/12/google-gemini-titanium-cybersecurity-model-zero-day-bugs.html">Android Headlines: Gemini Titanium found over 100 zero-day bugs</a></li><li><a href="https://mlq.ai/news/googles-gemini-titanium-cyber-model-found-140-new-chrome-flaws-in-tests/">MLQ: Gemini Titanium found 140 new Chrome flaws in tests</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Policy</span><span class="when">16 Dec</span></div>
+    <h3>Four states sue the big AI labs to halt high-risk model development</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> A bipartisan state challenge to frontier releases raises legal and release-timing risk for labs, even if the case is a long shot.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Attorneys general from Rhode Island, Kentucky, New Mexico and New Hampshire filed in federal court in Rhode Island. They seek an order pausing training and release of high-risk models until independent monitors verify them, and no money damages. Reports name OpenAI, Anthropic, Google, Meta and SpaceX, plus some Chinese developers; the defendant count differs by outlet. Legal experts cited in coverage expect hurdles in proving harm before it occurs. The suit runs against the White House push to limit state AI rules.</p>
+        <ul class="sources"><li><a href="https://www.axios.com/2026/12/16/state-lawsuit-openai-anthropic-ai">Axios: States sue OpenAI, Anthropic, other labs</a></li><li><a href="https://www.cbsnews.com/news/states-sue-ai-companies-high-risk-ai-openai-anthropic-google/">CBS News: 4 states sue Anthropic, OpenAI and others</a></li><li><a href="https://interestingengineering.com/ai-robotics/us-ai-safety-oversight-lawsuit">Interesting Engineering: US states sue OpenAI, Google and Anthropic</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Regulation</span><span class="when">16 Dec</span></div>
+    <h3>Google pays $1B to settle FTC claims over Gemini for children under 13</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> This is the largest COPPA settlement to date; any firm that enables AI features by default for minors should review its consent flows now.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>The FTC says Google turned on Gemini by default for under-13 accounts without clear notice to parents or consent. The proposed order requires a version of Search without AI chat modes for these users, a parent on/off control for Gemini, and deletion of personal data collected through Gemini, with exceptions. A federal judge must still approve the deal.</p>
+        <ul class="sources"><li><a href="https://thehill.com/policy/technology/6285584-google-settled-ftc-ai-fine/">The Hill: Google reaches $1 billion settlement with FTC</a></li><li><a href="https://fortune.com/2026/12/16/what-is-the-google-ftc-1-billion-settlement-coppa-gemini-ai-mode-schools/">Fortune: Largest-ever children's privacy settlement</a></li><li><a href="https://deadline.com/2026/12/google-record-ftc-settlement-childrens-privacy-gemini-1237252514/">Deadline: Google will pay $1 billion to settle</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Funding</span><span class="when">16 Dec</span></div>
+    <h3>Anthropic is in talks for about $17B of debt to buy Nvidia chips</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> If it closes, it is the first use of Nvidia's $500B financing partnership, and a sign that frontier labs now fund compute with debt.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Bloomberg reports that Goldman Sachs, Apollo and Blackstone are weighing the deal. Reuters, citing a source, says it is likely to close in the new year. Talks are early and size or structure may change. Claims that Nvidia would guarantee part of the loan come from secondary commentary and are unconfirmed.</p>
+        <ul class="sources"><li><a href="https://www.bloomberg.com/news/articles/2026-12-16/goldman-apollo-weigh-17-billion-chip-debt-deal-for-anthropic">Bloomberg: Goldman, Apollo weigh $17 billion chip debt deal for Anthropic</a></li><li><a href="https://www.marketscreener.com/news/anthropic-in-talks-for-17-billion-financing-to-buy-nvidia-chips-source-says-ce7850dcda8df126">MarketScreener (Reuters): Anthropic in talks for $17 billion financing</a></li><li><a href="https://finance.biggo.com/news/f2ff5ea2-4347-46a5-80c9-b6febff89687">BigGo Finance: Goldman, Apollo, Blackstone weigh arranging</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Developer tools</span><span class="when">16 Dec</span></div>
+    <h3>Replit buys open-source coding agent Cline in its largest deal</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Coding-agent vendors are consolidating; Cline users must plan a migration before 15 January 2027.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Replit calls it its fourth and largest acquisition. The whole Cline team joins and Cline stays open source under Apache 2.0. Replit cites over 15 million downloads and 100,000 daily users. No price was disclosed; The Information reported a stock deal near Cline's $110M valuation. Cline closed new sign-ups on 16 December; credits and ClinePass work until 15 January 2027. Sources differ on other shutdown dates, so check Cline's transition page.</p>
+        <ul class="sources"><li><a href="https://minutesofai.com/story/replit-acquires-open-source-coding-startup-cline-the-information-reports-65cb0c">Minutes of AI: Replit acquires Cline</a></li><li><a href="https://runtimewire.com/article/replit-buys-cline-in-a-stock-deal-reported-to-be-near-110-million">Runtime Wire: Stock deal reported near $110 million</a></li><li><a href="https://www.beri.net/article/replit-acquires-cline-credits-clinepass-teams-end-january-15-2027-apache-2-0-extension-byo-provider-migration-checklist">Beri: Credits and teams end January 15, 2027</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Chips</span><span class="when">16 Dec</span></div>
+    <h3>Samsung lifts its Texas chip plan to as much as $133B</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> More US 2nm and HBM capacity could ease AI chip supply later in the decade, but the figure is a ceiling and the timeline is unclear.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Samsung says it will add three fabs in Taylor for 2nm-class logic and HBM base dies, up from a $37B plan; the Commerce Department backed it. "Up to $133B" is a ceiling, not spending to date. Reports disagree on fab dates, and Samsung paused Taylor once before for lack of customers.</p>
+        <ul class="sources"><li><a href="https://www.cnbc.com/2026/12/16/samsung-texas-chip-fab-expansion.html">CNBC: Samsung ups Texas investment to $133 billion</a></li><li><a href="https://letsdatascience.com/news/samsung-raises-texas-chip-investment-to-133-billion-for-thre-f944e1dc">Let's Data Science: Three fabs in Taylor</a></li><li><a href="https://i10x.ai/news/samsung-texas-investment-133-billion-taylor-2nm-fabs-hbm-base-dies">i10X: $133B, three 2nm fabs, HBM base dies</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Policy</span><span class="when">16 Dec</span></div>
+    <h3>House Democrats release a 10-pillar "AI Bill of Rights"</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> It signals what a Democratic House would push: government review of top models before release, and local say over data centers. It is a framework, not a bill.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Hakeem Jeffries released it on 16 December. The commission's non-binding priorities include pre-release government review, developer "off switches" for unacceptable-risk models, worker and child protections, and local power to reject some data centers. It rejects the self-regulation that President Trump favors. Committee jurisdiction is still disputed. Compare with the 15 December Microsoft and OpenAI regulation asks.</p>
+        <ul class="sources"><li><a href="https://www.cnbc.com/2026/12/16/ai-bill-of-rights-hakeem-jeffries.html">CNBC: Jeffries releases AI 'bill of rights'</a></li><li><a href="https://www.rollcall.com/2026/12/16/jeffries-unveils-democrats-ai-bill-of-rights-framework">Roll Call: Jeffries unveils AI bill of rights framework</a></li><li><a href="https://jeffries.house.gov/2026/12/16/speaker-designate-jeffries-house-democratic-commission-on-ai-and-the-innovation-economy-release-ai-bill-of-rights/">Jeffries House office: AI Bill of Rights release</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <footer>Curated for a 5-minute read. Generated 17 December 2026.</footer>
+</main>
+
+<script>
+  // Reading time based on the skim surface (glance + headlines + leads),
+  // since the details are collapsed by default.
+  (function () {
+    var nodes = document.querySelectorAll('.bullets li, .story h3, .story .lead');
+    var text = Array.prototype.map.call(nodes, function (n) { return n.textContent; }).join(' ');
+    if (!text.trim()) text = document.body.textContent;
+    var words = (text.trim().match(/\S+/g) || []).length;
+    var mins = Math.max(1, Math.round(words / 220));
+    var el = document.getElementById('readtime');
+    if (el) el.textContent = mins + ' min read';
+  })();
+
+  // Open external (source) links in a new tab.
+  (function () {
+    Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
+      if (/^https?:$/.test(a.protocol) && a.origin !== location.origin) {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      }
+    });
+  })();
+</script>
+</body>
+</html>
