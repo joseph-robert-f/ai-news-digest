@@ -1,7 +1,16 @@
 {
-  "generated": "2026-12-17T10:32:20.766Z",
-  "count": 151,
+  "generated": "2026-12-18T10:32:30.660Z",
+  "count": 152,
   "digests": [
+    {
+      "date": "2026-12-18",
+      "title": "AI News Digest — 18 December 2026",
+      "path": "2026/December/14 December - 20 December/18 December AI News Digest Report.html",
+      "year": 2026,
+      "month": "December",
+      "week": "14 December - 20 December",
+      "summary": "Anthropic put up to $100M behind Claude-generated biology hypotheses, Mistral and Thinking Machines opened new model previews, and a US draft AI safety bill and viral GPT-6.3 Astra demos kept safety and privacy in focus."
+    },
     {
       "date": "2026-12-17",
       "title": "AI News Digest — 17 December 2026",

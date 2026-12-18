@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- IMPORTANT: keep the date as "D Month YYYY" — the site reads it from here. -->
+  <title>AI News Digest &mdash; 18 December 2026</title>
+  <!-- One-line executive summary. The site uses this as the archive preview. -->
+  <meta name="description" content="Anthropic put up to $100M behind Claude-generated biology hypotheses, Mistral and Thinking Machines opened new model previews, and a US draft AI safety bill and viral GPT-6.3 Astra demos kept safety and privacy in focus.">
+  <style>
+    :root {
+      --ink: #17181c;
+      --muted: #6b7280;
+      --faint: #9aa1a9;
+      --line: #ececef;
+      --bg: #ffffff;
+      --panel: #fafafa;
+      --accent: #2563eb;
+      --maxw: 720px;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: var(--maxw); margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+
+    .masthead { margin-bottom: 2.25rem; }
+    .eyebrow {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem;
+    }
+    .masthead h1 {
+      font-size: 2rem; font-weight: 700; letter-spacing: -0.02em;
+      margin: 0 0 0.6rem; line-height: 1.15;
+    }
+    .subline {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem;
+      color: var(--muted); font-size: 0.9rem;
+    }
+    .subline .dot { color: var(--faint); }
+    .readtime {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-weight: 600; color: var(--ink);
+      background: var(--panel); border: 1px solid var(--line);
+      padding: 0.12rem 0.55rem; border-radius: 999px; font-size: 0.82rem;
+    }
+
+    .glance {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: 12px; padding: 1.25rem 1.5rem 1.4rem; margin-bottom: 2.5rem;
+    }
+    .glance h2 {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted); margin: 0 0 0.85rem;
+    }
+    .bullets { margin: 0; padding: 0; list-style: none; counter-reset: g; }
+    .bullets li {
+      position: relative; padding-left: 2rem; margin-bottom: 0.7rem;
+      font-size: 0.98rem;
+    }
+    .bullets li:last-child { margin-bottom: 0; }
+    .bullets li::before {
+      counter-increment: g; content: counter(g);
+      position: absolute; left: 0; top: 0.05rem;
+      width: 1.4rem; height: 1.4rem; border-radius: 50%;
+      background: var(--accent); color: #fff;
+      font-size: 0.75rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .bullets li strong { font-weight: 700; }
+
+    .story { padding: 1.5rem 0; border-top: 1px solid var(--line); }
+    .story:first-of-type { border-top: none; padding-top: 0; }
+    .kicker { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem; }
+    .tag {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--accent);
+    }
+    .kicker .when { font-size: 0.78rem; color: var(--faint); }
+    .story h3 {
+      font-size: 1.18rem; font-weight: 700; letter-spacing: -0.01em;
+      margin: 0 0 0.5rem; line-height: 1.3;
+    }
+    .lead { margin: 0; font-size: 1rem; color: #2c2f36; }
+    .lead .wm { font-weight: 700; color: var(--ink); }
+
+    details { margin-top: 0.75rem; }
+    summary {
+      cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 0.35rem;
+      font-size: 0.82rem; font-weight: 600; color: var(--accent);
+      user-select: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "›"; transition: transform 0.15s ease; font-size: 1rem; }
+    details[open] summary::after { transform: rotate(90deg); }
+    .detail { padding-top: 0.6rem; color: #33363d; font-size: 0.95rem; }
+    .detail p { margin: 0 0 0.75rem; }
+    ul.sources { margin: 0.5rem 0 0; padding-left: 1.1rem; font-size: 0.85rem; color: var(--muted); }
+    ul.sources li { margin-bottom: 0.2rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    footer {
+      margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line);
+      color: var(--faint); font-size: 0.82rem;
+    }
+    @media (max-width: 480px) { main { padding: 2rem 1.15rem 3rem; } .masthead h1 { font-size: 1.6rem; } }
+  </style>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <div class="eyebrow">AI Executive Brief</div>
+    <h1>18 December 2026</h1>
+    <div class="subline">
+      <span class="readtime" id="readtime">&mdash; min read</span>
+      <span class="dot">&middot;</span>
+      <span>Latest AI news and noteworthy updates</span>
+    </div>
+  </header>
+
+  <section class="glance">
+    <h2>At a glance</h2>
+    <ol class="bullets" data-summary>
+      <li><strong>Anthropic funds biology.</strong> Up to $100M in grants to test hypotheses its Claude agents generated.</li>
+      <li><strong>Open-weight race.</strong> Mistral 5 Nano and Flash previews arrive; Nano fits on one GPU.</li>
+      <li><strong>Real-time voice.</strong> Thinking Machines opens an Inkling preview; Google makes Gemini Live 1 GA.</li>
+      <li><strong>Policy watch.</strong> SAFE AI Act draft has no open-weight carve-out; passage looks unlikely.</li>
+      <li><strong>Unverified.</strong> Viral GPT-6.3 Astra PIN and shredder demos need independent testing.</li>
+    </ol>
+  </section>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Research</span><span class="when">17 Dec</span></div>
+    <h3>Anthropic offers up to $100M to test biology hypotheses Claude generated</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> AI labs are moving from answering questions to proposing science; the test is whether outside labs confirm any of it.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>The "Claude Conjectures" catalog came from thousands of Claude agents working across public genome and protein data for about two months, then reviewed by Anthropic scientists. Grants are for universities, hospitals and non-profit institutes. Reports differ on the exact cash/credit split per grant (about $120,000 in total). The hypotheses are unproven; they are not discoveries.</p>
+        <ul class="sources"><li><a href="https://www.anthropic.com/conjectures">Anthropic: Introducing Claude Conjectures</a></li><li><a href="https://fortune.com/2026/12/17/anthropic-claude-ai-agents-biology-discoveries-conjectures-100-million-grants/">Fortune: Anthropic's AI agents make tens of thousands of possible breakthroughs in biology</a></li><li><a href="https://techxplore.com/news/2026-12-anthropic-million-grants-hundreds-biology.html">TechXplore: Up to $100 million in grants to test biology conjectures</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Models</span><span class="when">17 Dec</span></div>
+    <h3>Mistral previews open-weight Mistral 5 Nano and Flash</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Nano runs on one Hopper-class GPU, so it is a cheap self-hosting option; check the license first, because firms above $1B revenue need a commercial deal.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Nano has 95B total and 7B active parameters; Flash has 422B total and 24B active. Mistral claims Flash scores 40.4 on the Artificial Analysis Intelligence Index. Preview API prices are about $0.21 (input) and $0.60 (output) per million tokens for Flash, and half that for Nano. Benchmark numbers are Mistral's own; outlets differ slightly. One outlet noted the launch post link returned an error.</p>
+        <ul class="sources"><li><a href="https://aiunderstanding.org/news/mistral-unveils-5-nano-and-5-flash-models-in-preview-with-pricing-and-open-weight">AI Understanding: Mistral unveils 5 Nano and 5 Flash</a></li><li><a href="https://www.vibeleaderboard.ai/articles/mistral-5-nano-flash-open-weight-preview">VibeLeaderboard: Mistral releases open-weight Mistral 5 Nano and Flash</a></li><li><a href="https://i10x.ai/news/mistral-5-flash-nano-price-license-benchmarks-open-weights">i10X: Mistral 5 Flash and Nano price, license, benchmarks</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Models</span><span class="when">17 Dec</span></div>
+    <h3>Thinking Machines opens a limited preview of its real-time Inkling Interaction model</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Full-duplex voice and video models that listen while they talk are the next battleground for assistants and phone agents.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>A free US web demo (6 minutes per session, 15 uses a day) is live; developer access is waitlisted. The model decides when to speak and can hand harder tasks to background agents. Company-reported: 86.9 on a speech-to-speech index vs 86.6 for Google Gemini 4 Live, with slower first response (0.55s vs 0.41s). Reported size is about 410B total, 11.6B active.</p>
+        <ul class="sources"><li><a href="https://dataconomy.com/2026/12/18/thinking-machines-opens-limited-preview-of-real-time-ai/">Dataconomy: Thinking Machines opens limited preview</a></li><li><a href="https://mlq.ai/news/thinking-machines-opens-free-us-preview-of-its-real-time-inkling-model/">MLQ: Free US preview of its real-time Inkling model</a></li><li><a href="https://mezha.net/eng/news/mezha-7746de6878ba81a6a938a06e_thinking_machines_opens">Mezha: Limited preview, about seven months after unveiling</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Policy</span><span class="when">Ongoing (draft 11 Dec)</span></div>
+    <h3>SAFE AI Act discussion draft has no open-weight exemption</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> If it advances, labs spending $100M+ a year on frontier models could face release holds and liability; odds look low this Congress, but it shows the direction of travel.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Reps. Sara Jacobs, Celeste Maloy and Don Beyer published a discussion draft, not an introduced bill. Reports say a federal reviewer could hold an open-weight release up to 60 days (45 for closed deployments) and could bar weight publication after a flagged safety failure. Whether this is a "de facto ban" is disputed. One analysis puts passage under 10%, and the bill would lapse with the 119th Congress on 3 January 2027. Sources are secondary; the draft text is the best primary check.</p>
+        <ul class="sources"><li><a href="https://groundtruth.day/news/safe-ai-act-discussion-draft-frontier-oversight-2026-12-11.html">Ground Truth: SAFE AI Act discussion draft</a></li><li><a href="https://fourweekmba.com/ai-safe-ai-act-draft-open-weight-releases-could-wait-60-days/">FourWeekMBA: Open-weight releases could wait 60 days</a></li><li><a href="https://explainx.ai/blog/safe-ai-act-discussion-draft-federal-approval-publish-frontier-models-claimed-vs-verified-december-2026">Explainx: Claimed vs verified fact check</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Safety</span><span class="when">16–18 Dec</span></div>
+    <h3>Viral demos claim GPT-6.3 Astra can infer phone PINs and rebuild shredded documents</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Treat as an unverified signal: if multimodal models can do this, discarded paper and visible keypad entry become real exposure.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Reports say the model guessed 4 of 5 phone PINs from video with hidden screens, and a former OpenAI intern reconstructed four cross-cut shredded documents. These are single experiments shared on social media with no published methodology; at least one clip was described as an animation. OpenAI has not commented on these demos. Device lockouts limit brute-force risk.</p>
+        <ul class="sources"><li><a href="https://decrypt.co/385260/reading-lips-guessing-pins-gpt-6-3-astra-getting-creepy">Decrypt: Reading lips to guessing PINs</a></li><li><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/openais-gpt-6-3-astra-model-can-guess-a-smartphone-password-by-watching-secret-video-input-successful-guess-achieved-in-four-out-of-five-tests-filmed-from-a-macbook-webcam">Tom's Hardware: GPT-6.3 Astra guesses a smartphone passcode from video</a></li><li><a href="https://particle.news/story/viral-demos-claim-gpt63-astra-can-infer-phone-pins-and-reconstruct-shredded-documents">Particle: Viral demos claim GPT-6.3 Astra can infer PINs</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Markets</span><span class="when">16 Dec</span></div>
+    <h3>Apple and Micron sign an $8.5B US memory deal</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Memory is the AI-era bottleneck; long-term deals lock supply, but this one will not ease the shortage soon.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>The partnership covers custom LPDDR5X memory for Apple's in-house 5G modems, built at Micron's Manassas, Virginia plant, with production from 2028. Micron will invest over $1B there. The covered period is not stated. Analysts say the broader shortage may last through at least 2028.</p>
+        <ul class="sources"><li><a href="https://www.bloomberg.com/news/articles/2026-12-16/apple-and-micron-enter-8-5-billion-partnership-for-memory">Bloomberg: Apple and Micron enter $8.5B partnership</a></li><li><a href="https://www.tomshardware.com/pc-components/dram/apple-to-procure-american-made-memory-from-micron-starting-in-2028-and-beyond-2030-companies-announce-usd8-5-billion-deal">Tom's Hardware: Apple to procure American-made memory from Micron</a></li><li><a href="https://www.spokesman.com/stories/2026/dec/16/micron-apple-expand-partnership-with-85-billion-de/">Spokesman-Review: Micron, Apple expand partnership</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Products</span><span class="when">16 Dec</span></div>
+    <h3>Adobe adds a one-click off switch for generative AI in Photoshop and Lightroom</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Customer control over AI features is becoming a product requirement, especially for creative and regulated teams.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Available in Photoshop 28.1, Lightroom Classic 16.1 and Lightroom 10.1 via an "Enable generative AI features" preference. Non-generative tools such as Select Subject stay. It does not disable third-party plugins, and AI-edit metadata is kept. Mobile follows in coming months; Adobe is working on per-feature controls.</p>
+        <ul class="sources"><li><a href="https://blog.adobe.com/en/publish/2026/12/16/expanding-choice-control-transparency-over-generative-ai-across-creative-cloud">Adobe blog: Expanding choice, control and transparency over generative AI</a></li><li><a href="https://techcrunch.com/2026/12/16/adobe-will-let-photoshop-and-lightroom-users-turn-off-generative-ai/">TechCrunch: Adobe will let users turn off generative AI</a></li><li><a href="https://www.dpreview.com/news/adobe-photoshop-lightroom-generative-ai-toggle/">DPReview: Single-click off switch</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Developer platforms</span><span class="when">16 Dec</span></div>
+    <h3>Google makes Gemini Live 1 generally available in the Gemini API</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Developers building voice agents now have a production-grade Live model to standardise on, with a duplex variant in beta.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Gemini Live 1 (gemini-live-1) is GA on free and paid tiers and is the recommended production Live model; gemini-live-duplex-1 is in v1beta. One secondary source dates GA to 16 December; confirm in Google's release notes. Background (2 Dec): Gemini 4 Live launched with a claimed 0.39s first-audio time.</p>
+        <ul class="sources"><li><a href="https://aistudio.google.com/docs/changelog">Google: Gemini API release notes</a></li><li><a href="https://aistudio.google.com/docs/models/gemini-4-live">Google: Gemini 4 Live model page</a></li><li><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/">Google blog: Gemini 4 Live and Gemini 4 Live Translate</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <footer>Curated for a 5-minute read. Generated 18 December 2026. Some items rely on secondary sources; see notes in each story.</footer>
+</main>
+
+<script>
+  // Reading time based on the skim surface (glance + headlines + leads),
+  // since the details are collapsed by default.
+  (function () {
+    var nodes = document.querySelectorAll('.bullets li, .story h3, .story .lead');
+    var text = Array.prototype.map.call(nodes, function (n) { return n.textContent; }).join(' ');
+    if (!text.trim()) text = document.body.textContent;
+    var words = (text.trim().match(/\S+/g) || []).length;
+    var mins = Math.max(1, Math.round(words / 220));
+    var el = document.getElementById('readtime');
+    if (el) el.textContent = mins + ' min read';
+  })();
+
+  // Open external (source) links in a new tab.
+  (function () {
+    Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
+      if (/^https?:$/.test(a.protocol) && a.origin !== location.origin) {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      }
+    });
+  })();
+</script>
+</body>
+</html>
