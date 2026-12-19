@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- IMPORTANT: keep the date as "D Month YYYY" — the site reads it from here. -->
+  <title>AI News Digest &mdash; 19 December 2026</title>
+  <!-- One-line executive summary. The site uses this as the archive preview. -->
+  <meta name="description" content="Washington's chip-export fight and a state lawsuit over frontier-AI safety dominate, while OpenAI ships live-video voice, Anthropic adds system-wide dictation, and robotics and search startups raise big rounds.">
+  <style>
+    :root {
+      --ink: #17181c;
+      --muted: #6b7280;
+      --faint: #9aa1a9;
+      --line: #ececef;
+      --bg: #ffffff;
+      --panel: #fafafa;
+      --accent: #2563eb;
+      --maxw: 720px;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: var(--maxw); margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+
+    .masthead { margin-bottom: 2.25rem; }
+    .eyebrow {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem;
+    }
+    .masthead h1 {
+      font-size: 2rem; font-weight: 700; letter-spacing: -0.02em;
+      margin: 0 0 0.6rem; line-height: 1.15;
+    }
+    .subline {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem;
+      color: var(--muted); font-size: 0.9rem;
+    }
+    .subline .dot { color: var(--faint); }
+    .readtime {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-weight: 600; color: var(--ink);
+      background: var(--panel); border: 1px solid var(--line);
+      padding: 0.12rem 0.55rem; border-radius: 999px; font-size: 0.82rem;
+    }
+
+    .glance {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: 12px; padding: 1.25rem 1.5rem 1.4rem; margin-bottom: 2.5rem;
+    }
+    .glance h2 {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted); margin: 0 0 0.85rem;
+    }
+    .bullets { margin: 0; padding: 0; list-style: none; counter-reset: g; }
+    .bullets li {
+      position: relative; padding-left: 2rem; margin-bottom: 0.7rem;
+      font-size: 0.98rem;
+    }
+    .bullets li:last-child { margin-bottom: 0; }
+    .bullets li::before {
+      counter-increment: g; content: counter(g);
+      position: absolute; left: 0; top: 0.05rem;
+      width: 1.4rem; height: 1.4rem; border-radius: 50%;
+      background: var(--accent); color: #fff;
+      font-size: 0.75rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .bullets li strong { font-weight: 700; }
+
+    .story { padding: 1.5rem 0; border-top: 1px solid var(--line); }
+    .story:first-of-type { border-top: none; padding-top: 0; }
+    .kicker { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem; }
+    .tag {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--accent);
+    }
+    .kicker .when { font-size: 0.78rem; color: var(--faint); }
+    .story h3 {
+      font-size: 1.18rem; font-weight: 700; letter-spacing: -0.01em;
+      margin: 0 0 0.5rem; line-height: 1.3;
+    }
+    .lead { margin: 0; font-size: 1rem; color: #2c2f36; }
+    .lead .wm { font-weight: 700; color: var(--ink); }
+
+    details { margin-top: 0.75rem; }
+    summary {
+      cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 0.35rem;
+      font-size: 0.82rem; font-weight: 600; color: var(--accent);
+      user-select: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "›"; transition: transform 0.15s ease; font-size: 1rem; }
+    details[open] summary::after { transform: rotate(90deg); }
+    .detail { padding-top: 0.6rem; color: #33363d; font-size: 0.95rem; }
+    .detail p { margin: 0 0 0.75rem; }
+    ul.sources { margin: 0.5rem 0 0; padding-left: 1.1rem; font-size: 0.85rem; color: var(--muted); }
+    ul.sources li { margin-bottom: 0.2rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    footer {
+      margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line);
+      color: var(--faint); font-size: 0.82rem;
+    }
+    @media (max-width: 480px) { main { padding: 2rem 1.15rem 3rem; } .masthead h1 { font-size: 1.6rem; } }
+  </style>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <div class="eyebrow">AI Executive Brief</div>
+    <h1>19 December 2026</h1>
+    <div class="subline">
+      <span class="readtime" id="readtime">&mdash; min read</span>
+      <span class="dot">&middot;</span>
+      <span>Latest AI news and noteworthy updates</span>
+    </div>
+  </header>
+
+  <section class="glance">
+    <h2>At a glance</h2>
+    <ol class="bullets" data-summary>
+      <li><strong>Chips.</strong> Lutnick faced a Senate grilling on Nvidia China sales as Beijing said Trump offered more exports.</li>
+      <li><strong>Safety suit.</strong> Ex-lab staff swore that OpenAI and Anthropic loosened launch checks.</li>
+      <li><strong>Voice and video.</strong> OpenAI's GPT-Live-1.2 lets ChatGPT see, hear and speak at once.</li>
+      <li><strong>Capital.</strong> Physical Intelligence raised $1.5B at $20.6B; Perplexity hit $35B with Nvidia backing.</li>
+      <li><strong>Desktop AI.</strong> Anthropic's Quick Write brings Claude dictation to almost any app.</li>
+    </ol>
+  </section>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Policy</span><span class="when">17 Dec</span></div>
+    <h3>Lutnick defends Nvidia China exports in a Senate hearing</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Chip policy is now a bipartisan oversight fight, so export-licence terms for Nvidia-dependent supply plans can still change.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Commerce Secretary Howard Lutnick testified before the Senate Banking Committee on 17 December. Senators pressed him on how restricted Nvidia chips reached China and on the Megaspeed diversion case. He said he implements policy set by Treasury Secretary Scott Bessent. Separately, Beijing's readout of a post-G20 dinner says Trump told Xi the US is willing to export more chips; a White House official said export policy has not changed, and Trump said Blackwell and Rubin are excluded. Nvidia shares rose nearly 10%. This follows the 16 December report that Nvidia halted some China shipments. Note: the 18 December report that Trump said Lutnick and Bessent settled their dispute comes from a lower-quality outlet and is not used here.</p>
+        <ul class="sources">
+          <li><a href="https://www.cnbc.com/2026/12/17/howard-lutnick-testimony-live-updates.html">CNBC: Lutnick testimony live updates</a></li>
+          <li><a href="https://www.pbs.org/newshour/politics/watch-live-lutnick-faces-senate-questioning-on-oversight-of-nvidia-chip-exports-to-china">PBS NewsHour: Lutnick questioned on Nvidia chip exports</a></li>
+          <li><a href="https://thehill.com/homenews/administration/6284736-trump-xi-chip-exports-dinner/">The Hill: Trump and Xi discuss chip exports</a></li>
+          <li><a href="https://www.inquirer.com/news/nation-world/trump-xi-g20-chip-exports-china-nvidia-huang-20261216.html">Inquirer: Xi says Trump told him US could export more chips</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Safety &amp; law</span><span class="when">16 Dec</span></div>
+    <h3>Former lab staff swear that OpenAI and Anthropic relaxed safety checks</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> The state lawsuit against frontier labs now has insider testimony, which raises legal and reputational risk for vendors you depend on.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Sworn statements were filed in the case brought by four state attorneys general (reported on 17 December). Former Anthropic researcher Mrinank Sharma and former OpenAI employee Jasmine Wang are named. Outlets report claims that Anthropic narrowed security requirements before a launch and that launch teams approved their own safety cases. The claims are unproven and untested in court. Anthropic says it agrees AI needs strong oversight but disagrees with the suit. Details differ between outlets, so check the docket.</p>
+        <ul class="sources">
+          <li><a href="https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/">TechCrunch: Former AI researchers allege OpenAI and Anthropic bent safety standards</a></li>
+          <li><a href="https://cbsnews.com/news/states-sue-ai-companies-high-risk-ai-openai-anthropic-google">CBS News: 4 states sue AI companies seeking to halt high-risk models</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Models</span><span class="when">18 Dec</span></div>
+    <h3>OpenAI launches GPT-Live-1.2 with full-duplex live video</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Voice agents that can see your screen or camera while talking make support, tutoring and field-service use cases testable now.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>GPT-Live-1.2 extends GPT-Live-1's full-duplex audio to live video. It is the default voice model in ChatGPT, Codex and Dots for Plus, Pro, Business and Enterprise users; live video and screen sharing are rolling out on iOS and Android. Free and Go users get a Quip variant without live video. The API gets live video, 10 new voices and a speech_eagerness setting.</p>
+        <ul class="sources">
+          <li><a href="https://openai.com/index/introducing-gpt-live-1-2/">OpenAI: Introducing GPT-Live-1.2</a></li>
+          <li><a href="https://the-decoder.com/gpt-live-1-2-lets-chatgpt-see-hear-and-speak-at-the-same-time/">The Decoder: GPT-Live-1.2 lets ChatGPT see, hear and speak at the same time</a></li>
+          <li><a href="https://www.androidauthority.com/chatgpt-gpt-live-1-2-full-duplex-video-3748446/">Android Authority: ChatGPT gets full-duplex video</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Funding</span><span class="when">16 Dec</span></div>
+    <h3>Physical Intelligence raises $1.5B at $20.6B for robot "brains"</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Investors are pricing general-purpose robot models like frontier-LLM labs, which signals physical AI is moving from demo to platform.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Forbes reported the round, led by existing investors Avenir and Lux Capital; SiliconANGLE says the company confirmed the valuation. Earlier this year it was valued at $11.5B. The company also unveiled its pi1 model for longer, more complex tasks and remains research-focused. Rival Skild AI raised $1.4B at over $14B in January.</p>
+        <ul class="sources">
+          <li><a href="https://www.forbes.com/sites/annatong/2026/12/16/robot-startup-physical-intelligence-raises-15-billion-at-206-billion-valuation/">Forbes: Physical Intelligence raises $1.5B at $20.6B</a></li>
+          <li><a href="https://siliconangle.com/2026/12/16/physical-intelligence-a-startup-building-ai-brains-for-real-world-robots-raises-1-5b-in-funding/">SiliconANGLE: Physical Intelligence raises $1.5B</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Funding</span><span class="when">14 Dec</span></div>
+    <h3>Perplexity reaches a $35B valuation with Nvidia backing</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> An answer-engine vendor is now aiming at enterprise agents, and Nvidia is tying it closer to its open Nemotron models.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>CEO Aravind Srinivas disclosed the valuation and Nvidia's participation; the round size and Nvidia's stake were not disclosed. Reported figures from the CEO (not independently verified): enterprise is 48% of revenue and revenue grew 4.5x year over year.</p>
+        <ul class="sources">
+          <li><a href="https://techcrunch.com/2026/12/14/perplexity-raises-at-35-billion-valuation-with-participation-from-nvidia/">TechCrunch: Perplexity raises at $35B valuation with Nvidia</a></li>
+          <li><a href="https://www.bloomberg.com/news/articles/2026-12-14/perplexity-valued-at-35-billion-in-new-funding-round-ceo-says">Bloomberg: Perplexity valued at $35B</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Agents &amp; tools</span><span class="when">17 Dec</span></div>
+    <h3>Anthropic adds Quick Write dictation to the Claude desktop app</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Voice input that works in any app is a low-cost productivity pilot, but check data-handling terms before enabling it for staff.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Quick Write is in beta on Mac, Windows and Linux (X11). Hold a shortcut and speak; text appears where you click. It is opt-in, does not work in terminals or password fields, and is not yet on Team or Enterprise plans. Audio is not stored, but requests and cleaned-up dictations are saved as text. Dictation languages rose to 60 and voice mode to 50. Live translation is in beta on mobile. Outlets disagree on whether the free tier is included.</p>
+        <ul class="sources">
+          <li><a href="https://www.cnbc.com/2026/12/17/anthropic-claude-quick-write-voice-mode.html">CNBC: Anthropic adds Claude Quick Write and voice mode updates</a></li>
+          <li><a href="https://siliconangle.com/2026/12/17/anthropics-claude-gets-dictation-support-with-quick-write/">SiliconANGLE: Claude gets dictation support with Quick Write</a></li>
+          <li><a href="https://www.testingcatalog.com/anthropic-launches-claude-quick-write-and-live-translation/">TestingCatalog: Quick Write and live translation</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Policy</span><span class="when">16 Dec</span></div>
+    <h3>Microsoft and Amazon join the White House voluntary AI safety pact</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Hyperscalers signing a non-binding pact shows the likely US model for now: voluntary commitments, not statute.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Trump said on 16 December that both were cleared to join the pact that Google, Anthropic, Meta, OpenAI, Nvidia and SpaceX signed in September. It asks for risk monitoring, internal safety teams, independent auditors and board oversight. It has no legal force. Some outlets report extra deadlines; these are unverified and not repeated here.</p>
+        <ul class="sources">
+          <li><a href="https://www.cnbc.com/2026/12/17/trump-amazon-microsoft-ai-pact.html">CNBC: Microsoft and Amazon join Trump's voluntary AI safety pact</a></li>
+          <li><a href="https://www.chronline.com/stories/amazon-microsoft-join-ai-pact-after-trump-says-he-agreed-to-let-them">Chronicle: Amazon, Microsoft join AI pact</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <footer>Curated for a 5-minute read. Generated 19 December 2026.</footer>
+</main>
+
+<script>
+  // Reading time based on the skim surface (glance + headlines + leads),
+  // since the details are collapsed by default.
+  (function () {
+    var nodes = document.querySelectorAll('.bullets li, .story h3, .story .lead');
+    var text = Array.prototype.map.call(nodes, function (n) { return n.textContent; }).join(' ');
+    if (!text.trim()) text = document.body.textContent;
+    var words = (text.trim().match(/\S+/g) || []).length;
+    var mins = Math.max(1, Math.round(words / 220));
+    var el = document.getElementById('readtime');
+    if (el) el.textContent = mins + ' min read';
+  })();
+
+  // Open external (source) links in a new tab.
+  (function () {
+    Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
+      if (/^https?:$/.test(a.protocol) && a.origin !== location.origin) {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      }
+    });
+  })();
+</script>
+</body>
+</html>
