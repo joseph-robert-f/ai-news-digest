@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- IMPORTANT: keep the date as "D Month YYYY" — the site reads it from here. -->
+  <title>AI News Digest &mdash; 20 December 2026</title>
+  <!-- One-line executive summary. The site uses this as the archive preview. -->
+  <meta name="description" content="Google swapped Gemini Hydrogen for the cheaper, faster Gemini Helium, OpenAI said its models wrote a near-ceiling kernel for Etched's new chip in 28 hours, and Meta shipped a 30B open-weight model that runs on one consumer GPU.">
+  <style>
+    :root {
+      --ink: #17181c;
+      --muted: #6b7280;
+      --faint: #9aa1a9;
+      --line: #ececef;
+      --bg: #ffffff;
+      --panel: #fafafa;
+      --accent: #2563eb;
+      --maxw: 720px;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: var(--maxw); margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+
+    .masthead { margin-bottom: 2.25rem; }
+    .eyebrow {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem;
+    }
+    .masthead h1 {
+      font-size: 2rem; font-weight: 700; letter-spacing: -0.02em;
+      margin: 0 0 0.6rem; line-height: 1.15;
+    }
+    .subline {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem;
+      color: var(--muted); font-size: 0.9rem;
+    }
+    .subline .dot { color: var(--faint); }
+    .readtime {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-weight: 600; color: var(--ink);
+      background: var(--panel); border: 1px solid var(--line);
+      padding: 0.12rem 0.55rem; border-radius: 999px; font-size: 0.82rem;
+    }
+
+    .glance {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: 12px; padding: 1.25rem 1.5rem 1.4rem; margin-bottom: 2.5rem;
+    }
+    .glance h2 {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted); margin: 0 0 0.85rem;
+    }
+    .bullets { margin: 0; padding: 0; list-style: none; counter-reset: g; }
+    .bullets li {
+      position: relative; padding-left: 2rem; margin-bottom: 0.7rem;
+      font-size: 0.98rem;
+    }
+    .bullets li:last-child { margin-bottom: 0; }
+    .bullets li::before {
+      counter-increment: g; content: counter(g);
+      position: absolute; left: 0; top: 0.05rem;
+      width: 1.4rem; height: 1.4rem; border-radius: 50%;
+      background: var(--accent); color: #fff;
+      font-size: 0.75rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .bullets li strong { font-weight: 700; }
+
+    .story { padding: 1.5rem 0; border-top: 1px solid var(--line); }
+    .story:first-of-type { border-top: none; padding-top: 0; }
+    .kicker { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem; }
+    .tag {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--accent);
+    }
+    .kicker .when { font-size: 0.78rem; color: var(--faint); }
+    .story h3 {
+      font-size: 1.18rem; font-weight: 700; letter-spacing: -0.01em;
+      margin: 0 0 0.5rem; line-height: 1.3;
+    }
+    .lead { margin: 0; font-size: 1rem; color: #2c2f36; }
+    .lead .wm { font-weight: 700; color: var(--ink); }
+
+    details { margin-top: 0.75rem; }
+    summary {
+      cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 0.35rem;
+      font-size: 0.82rem; font-weight: 600; color: var(--accent);
+      user-select: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "›"; transition: transform 0.15s ease; font-size: 1rem; }
+    details[open] summary::after { transform: rotate(90deg); }
+    .detail { padding-top: 0.6rem; color: #33363d; font-size: 0.95rem; }
+    .detail p { margin: 0 0 0.75rem; }
+    ul.sources { margin: 0.5rem 0 0; padding-left: 1.1rem; font-size: 0.85rem; color: var(--muted); }
+    ul.sources li { margin-bottom: 0.2rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    footer {
+      margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line);
+      color: var(--faint); font-size: 0.82rem;
+    }
+    @media (max-width: 480px) { main { padding: 2rem 1.15rem 3rem; } .masthead h1 { font-size: 1.6rem; } }
+  </style>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <div class="eyebrow">AI Executive Brief</div>
+    <h1>20 December 2026</h1>
+    <div class="subline">
+      <span class="readtime" id="readtime">&mdash; min read</span>
+      <span class="dot">&middot;</span>
+      <span>Latest AI news and noteworthy updates</span>
+    </div>
+  </header>
+
+  <section class="glance">
+    <h2>At a glance</h2>
+    <ol class="bullets" data-summary>
+      <li><strong>Google replaces Hydrogen with Helium.</strong> Same price, over 40% fewer output tokens, and a claimed 20–30% cut in coding costs.</li>
+      <li><strong>OpenAI models write a chip kernel.</strong> A 97%-of-ceiling kernel for Etched hardware in 28 hours, from documentation alone.</li>
+      <li><strong>Meta ships Muse Glimmer 1.5.</strong> A 30B Apache 2.0 open-weight model aimed at local coding and agents.</li>
+      <li><strong>Nvidia eases payment terms.</strong> Reportedly up to a year for Amazon and 90 days for Meta, as AI funding strains grow.</li>
+      <li><strong>Quiet Sunday.</strong> Two older stories get fresh context: Google's AI maths proofs and the FAA's AI air traffic tool.</li>
+    </ol>
+  </section>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Model</span><span class="when">18 Dec</span></div>
+    <h3>Google replaces Gemini Hydrogen with the cheaper, faster Gemini Helium</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Teams on Hydrogen can move to Helium for lower cost and latency without a price change; check output quality on your own coding workloads before switching.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Google says Helium matches Hydrogen's top intelligence score while using over 40% fewer output tokens at default thinking. It reports 20–30% lower estimated coding costs and some coding turns up to twice as fast. API pricing is $1.50 / $7.50 per million input / output tokens, with Flex and Batch tiers at half that. It is closed and available in the Gemini API, AI Studio, Antigravity and the Gemini app. These figures are Google's own internal tests.</p>
+        <ul class="sources">
+          <li><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/">Google: Introducing Gemini Helium</a></li>
+          <li><a href="https://venturebeat.com/ai/google-launches-new-faster-more-capable-low-end-ai-model-gemini-helium-at-1-50-7-50-and-251-tokens-per-second">VentureBeat: Google launches Gemini Helium at $1.50 / $7.50</a></li>
+          <li><a href="https://9to5google.com/2026/12/18/gemini-helium/">9to5Google: Gemini Helium</a></li>
+          <li><a href="https://androidauthority.com/google-introduces-gemini-helium-3748410">Android Authority: Google introduces Gemini Helium</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Research</span><span class="when">18 Dec</span></div>
+    <h3>OpenAI says its models wrote a 97%-of-ceiling kernel for Etched's chip in 28 hours</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> If it holds, AI-written low-level code could shorten the time to support new accelerators, which lowers the cost of using non-Nvidia hardware.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>OpenAI says its models wrote a Kimi-K3 Gated MLA kernel for Etched hardware and reached 97% of the estimated roofline in 28 hours, using only Etched's documentation. Caveats: roofline is an estimate of the hardware ceiling, not a 97% speedup; OpenAI did not name the models, the amount of human oversight or the compute used; and this is a research result, not a product.</p>
+        <ul class="sources">
+          <li><a href="https://openai.com/index/faster-inference-with-etched/">OpenAI: Faster inference with Etched</a></li>
+          <li><a href="https://www.unite.ai/openai-models-optimize-inference-on-unfamiliar-etched-hardware/">Unite.AI: OpenAI models optimize inference on unfamiliar Etched hardware</a></li>
+          <li><a href="https://alphasignal.ai/news/openai-agents-write-etched-s-sohu-chip-to-97-peak-speed-in-28-hours">AlphaSignal: OpenAI agents write Etched&#x27;s Sohu chip to 97% peak speed</a></li>
+          <li><a href="https://runtimewire.com/article/openai-says-its-models-built-an-etched-kernel-that-hit-97-of-its-estimated">Runtime Wire: OpenAI says its models built an Etched kernel</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Open weights</span><span class="when">This week</span></div>
+    <h3>Meta releases Muse Glimmer 1.5, a 30B Apache 2.0 open-weight model</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> A permissively licensed model that fits one consumer GPU gives teams a credible local option for coding agents and for data that cannot leave the building.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Coverage describes a 30B model with weights on Hugging Face, INT4 and NVFP4 quantized checkpoints, and support in llama.cpp, ExecuTorch and vLLM. Benchmark scores vary by source (Artificial Analysis index 31 versus 34 on Meta's page), and the exact release date differs between listings, so treat both as unsettled. It follows the first Muse Glimmer from August 2026.</p>
+        <ul class="sources">
+          <li><a href="https://www.testingcatalog.com/meta-releases-muse-glimmer-1-5-for-local-coding-and-ai-agents/">TestingCatalog: Meta releases Muse Glimmer 1.5</a></li>
+          <li><a href="https://research.meta.ai/blog/muse-glimmer-1-5">Meta Research: Muse Glimmer 1.5</a></li>
+          <li><a href="https://openrouter.ai/meta/muse-glimmer-1.5">OpenRouter: Muse Glimmer 1.5</a></li>
+          <li><a href="https://www.llmreference.com/model/muse-glimmer-1-5">LLM Reference: Muse Glimmer 1.5</a></li>
+          <li><a href="https://simonwillison.net/2026/Aug/10/introducing-muse-glimmer/">Simon Willison: Introducing Muse Glimmer (August)</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Markets</span><span class="when">15 Dec</span></div>
+    <h3>Nvidia reportedly lets Amazon pay over up to a year and gives Meta 90 days</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Vendor financing on this scale suggests buyers are cash-constrained, so watch for customer-credit risk in Nvidia's results and for deal terms spreading to other buyers.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Reported, not confirmed by the companies. Nvidia has earlier helped smaller neocloud providers finance chip purchases; this is reported to extend to large customers. Separately, Reuters reported that Nvidia-backed Nscale paused construction at a West Virginia data center.</p>
+        <ul class="sources">
+          <li><a href="https://www.trendforce.com/news/2026/12/15/news-nvidia-reportedly-gives-amazon-up-to-a-year-meta-90-days-to-pay-for-gpus-as-ai-funding-pressures-mount/">TrendForce: Nvidia reportedly gives Amazon up to a year, Meta 90 days</a></li>
+          <li><a href="https://www.newsquawk.com/headlines/nvidia-nvda-has-reportedly-given-amazon-amzn-up-to-a-year-to-pay-for-tens-of-billions-of-dollars-worth-of-ai-chips-and-offered-meta-favourable-payment-terms-as-the-chipmaker-seeks-to-defend-its-market-dominance-by-easing-the-upfront-infrastruc">Newsquawk: Nvidia reportedly gives Amazon up to a year to pay</a></li>
+          <li><a href="https://techspot.com/news/114974-nvidia-offering-amazon-meta-buy-now-pay-later.html">TechSpot: Nvidia offering Amazon, Meta buy now pay later</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Research</span><span class="when">Ongoing</span></div>
+    <h3>Google's Gemini research agents keep producing machine-checked maths results</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Formal proofs checked in Lean are a reliable test of AI reasoning, but a check confirms the proof, not that the problem was stated correctly.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Background, not new today. Google Research says its Gemini-based agents have addressed open problems in number theory, combinatorics, game theory and learning theory, with results either verified by experts or checked in Lean 4. DeepMind's AlphaProof Nexus (May 2026) reportedly resolved 9 of 353 open Erd&#337;s problems. One result, on Cohen–Lenstra heuristics, awaits outside review. A December 19 newsletter claim of new proofs could not be traced to a primary source.</p>
+        <ul class="sources">
+          <li><a href="https://research.google/blog/mathematical-proof-discovery-with-gemini/">Google Research: Mathematical proof discovery with Gemini</a></li>
+          <li><a href="https://arxiv.org/abs/2605.22763">arXiv: AlphaProof Nexus (2605.22763)</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Policy</span><span class="when">Ongoing</span></div>
+    <h3>The FAA's AI air traffic tool: officials say it assists, not replaces, controllers</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Expect scrutiny to continue: the controllers' union says it was not involved in the tool's design or testing.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Older background (September–October 2026). The FAA tool SMART, built by Air Space Intelligence, helps merge airline schedules with FAA systems. Secretary Duffy said replacement "is not gonna happen"; the vendor CEO said "the machine never makes a decision." NATCA says it was not involved, and Rep. Beyer called for a pause. A December 19 aggregator report of a wider plan to hand tasks to AI could not be confirmed.</p>
+        <ul class="sources">
+          <li><a href="https://www.cbsnews.com/news/air-traffic-control-ai-software-sean-duffy/">CBS News: Duffy on AI replacing air traffic controllers</a></li>
+          <li><a href="https://avweb.com/aviation-news/ai-will-assist-air-traffic-controllers/">AVweb: AI will assist, not replace, controllers</a></li>
+          <li><a href="https://npr.org/2026/09/21/nx-s1-5976816/faa-ai-manage-airspace">NPR: Aviation regulators turn to AI</a></li>
+          <li><a href="https://www.opb.org/article/2026/10/01/ceo-explains-how-the-faas-new-ai-enhanced-software-tool-works/">OPB: CEO addresses anxiety about new FAA tool</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <footer>Curated for a 5-minute read. Generated 20 December 2026. Some primary pages could not be opened directly; those facts rest on search-result summaries of them.</footer>
+</main>
+
+<script>
+  // Reading time based on the skim surface (glance + headlines + leads),
+  // since the details are collapsed by default.
+  (function () {
+    var nodes = document.querySelectorAll('.bullets li, .story h3, .story .lead');
+    var text = Array.prototype.map.call(nodes, function (n) { return n.textContent; }).join(' ');
+    if (!text.trim()) text = document.body.textContent;
+    var words = (text.trim().match(/\S+/g) || []).length;
+    var mins = Math.max(1, Math.round(words / 220));
+    var el = document.getElementById('readtime');
+    if (el) el.textContent = mins + ' min read';
+  })();
+
+  // Open external (source) links in a new tab.
+  (function () {
+    Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
+      if (/^https?:$/.test(a.protocol) && a.origin !== location.origin) {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      }
+    });
+  })();
+</script>
+</body>
+</html>

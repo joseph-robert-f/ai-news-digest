@@ -1,7 +1,16 @@
 {
-  "generated": "2026-12-19T10:32:33.970Z",
-  "count": 153,
+  "generated": "2026-12-20T10:32:42.961Z",
+  "count": 154,
   "digests": [
+    {
+      "date": "2026-12-20",
+      "title": "AI News Digest — 20 December 2026",
+      "path": "2026/December/14 December - 20 December/20 December AI News Digest Report.html",
+      "year": 2026,
+      "month": "December",
+      "week": "14 December - 20 December",
+      "summary": "Google swapped Gemini Hydrogen for the cheaper, faster Gemini Helium, OpenAI said its models wrote a near-ceiling kernel for Etched's new chip in 28 hours, and Meta shipped a 30B open-weight model that runs on one consumer GPU."
+    },
     {
       "date": "2026-12-19",
       "title": "AI News Digest — 19 December 2026",
