@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- IMPORTANT: keep the date as "D Month YYYY" — the site reads it from here. -->
+  <title>AI News Digest &mdash; 21 December 2026</title>
+  <!-- One-line executive summary. The site uses this as the archive preview. -->
+  <meta name="description" content="The Senate cleared a bipartisan AI-chip export package ahead of a Monday House vote, Databricks and Cyera raised $5B between them, and Prime Intellect open-sourced a 284B agent model.">
+  <style>
+    :root {
+      --ink: #17181c;
+      --muted: #6b7280;
+      --faint: #9aa1a9;
+      --line: #ececef;
+      --bg: #ffffff;
+      --panel: #fafafa;
+      --accent: #2563eb;
+      --maxw: 720px;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: var(--maxw); margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+
+    .masthead { margin-bottom: 2.25rem; }
+    .eyebrow {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem;
+    }
+    .masthead h1 {
+      font-size: 2rem; font-weight: 700; letter-spacing: -0.02em;
+      margin: 0 0 0.6rem; line-height: 1.15;
+    }
+    .subline {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem;
+      color: var(--muted); font-size: 0.9rem;
+    }
+    .subline .dot { color: var(--faint); }
+    .readtime {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-weight: 600; color: var(--ink);
+      background: var(--panel); border: 1px solid var(--line);
+      padding: 0.12rem 0.55rem; border-radius: 999px; font-size: 0.82rem;
+    }
+
+    .glance {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: 12px; padding: 1.25rem 1.5rem 1.4rem; margin-bottom: 2.5rem;
+    }
+    .glance h2 {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted); margin: 0 0 0.85rem;
+    }
+    .bullets { margin: 0; padding: 0; list-style: none; counter-reset: g; }
+    .bullets li {
+      position: relative; padding-left: 2rem; margin-bottom: 0.7rem;
+      font-size: 0.98rem;
+    }
+    .bullets li:last-child { margin-bottom: 0; }
+    .bullets li::before {
+      counter-increment: g; content: counter(g);
+      position: absolute; left: 0; top: 0.05rem;
+      width: 1.4rem; height: 1.4rem; border-radius: 50%;
+      background: var(--accent); color: #fff;
+      font-size: 0.75rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .bullets li strong { font-weight: 700; }
+
+    .story { padding: 1.5rem 0; border-top: 1px solid var(--line); }
+    .story:first-of-type { border-top: none; padding-top: 0; }
+    .kicker { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem; }
+    .tag {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--accent);
+    }
+    .kicker .when { font-size: 0.78rem; color: var(--faint); }
+    .story h3 {
+      font-size: 1.18rem; font-weight: 700; letter-spacing: -0.01em;
+      margin: 0 0 0.5rem; line-height: 1.3;
+    }
+    .lead { margin: 0; font-size: 1rem; color: #2c2f36; }
+    .lead .wm { font-weight: 700; color: var(--ink); }
+
+    details { margin-top: 0.75rem; }
+    summary {
+      cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 0.35rem;
+      font-size: 0.82rem; font-weight: 600; color: var(--accent);
+      user-select: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "›"; transition: transform 0.15s ease; font-size: 1rem; }
+    details[open] summary::after { transform: rotate(90deg); }
+    .detail { padding-top: 0.6rem; color: #33363d; font-size: 0.95rem; }
+    .detail p { margin: 0 0 0.75rem; }
+    ul.sources { margin: 0.5rem 0 0; padding-left: 1.1rem; font-size: 0.85rem; color: var(--muted); }
+    ul.sources li { margin-bottom: 0.2rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    footer {
+      margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line);
+      color: var(--faint); font-size: 0.82rem;
+    }
+    @media (max-width: 480px) { main { padding: 2rem 1.15rem 3rem; } .masthead h1 { font-size: 1.6rem; } }
+  </style>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <div class="eyebrow">AI Executive Brief</div>
+    <h1>21 December 2026</h1>
+    <div class="subline">
+      <span class="readtime" id="readtime">&mdash; min read</span>
+      <span class="dot">&middot;</span>
+      <span>Latest AI news and noteworthy updates</span>
+    </div>
+  </header>
+
+  <!-- The 5 things a busy exec needs. One line each. Keep it to five. -->
+  <section class="glance">
+    <h2>At a glance</h2>
+    <ol class="bullets" data-summary>
+      <li><strong>Chips.</strong> The Senate passed a three-bill AI-chip export package by unanimous consent; the House votes Monday.</li>
+      <li><strong>Capital.</strong> Databricks raised $4B at $236B and Cyera $1B at $20B, both pitched at enterprise AI agents.</li>
+      <li><strong>Open models.</strong> Prime Intellect released INTELLECT-4, a 284B MIT-licensed agent model at $0.10 per million input tokens.</li>
+      <li><strong>Agents.</strong> An Anthropic study of 50,000 Claude Code sessions finds agent teams pile up rules and drain shared quotas.</li>
+      <li><strong>Privacy.</strong> Meta will pass Muse chat-interest summaries to Facebook and Instagram for ads from 31 March.</li>
+    </ol>
+  </section>
+
+  <!-- One <article> per story. Headline + a single "why it matters" line up top;
+       bury depth and sources inside <details> so the default view stays skimmable. -->
+  <!-- Keep the story date visible in .when. Use "Ongoing" for continuing
+       stories and label older background explicitly when useful. -->
+  <article class="story">
+    <div class="kicker"><span class="tag">Policy</span><span class="when">20&ndash;21 Dec</span></div>
+    <h3>Senate passes AI-chip export package; House vote is Monday</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Congress is moving faster than the 19 December hearing fight suggested; a House pass would put binding limits on advanced-chip sales to China and adversaries into law before year end.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>New since our 19 December item: the Senate cleared a package combining versions of the AI OVERWATCH Act, the Chip Security Act and the MATCH Act by unanimous consent early on 20 December. Reports say House leaders set fast-track votes on five chip-export bills for Monday, which need a two-thirds majority and allow no amendments. Outlets differ on the exact bill count and contents, and the outcome of the House vote was not known at writing.</p>
+        <ul class="sources">
+          <li><a href="https://thehill.com/policy/technology/6293375-senate-passes-ai-chip-export-controls/">The Hill: Senate passes chip export bills to block China's AI access</a></li>
+          <li><a href="https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/">TechCrunch: US Senate passes new chip export controls</a></li>
+          <li><a href="https://thenextweb.com/news/senate-passes-chip-export-controls-overwatch-match-chip-security-act">The Next Web: House may vote Monday</a></li>
+          <li><a href="https://stockanalysis.com/news/house-votes-five-chip-export-bills/">Stockanalysis: House lines up fast-track votes on five bills</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Funding</span><span class="when">16 Dec</span></div>
+    <h3>Databricks raises $4B at a $236B valuation on an $8B run-rate</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Data-platform vendors are being priced as the control layer for enterprise agents; expect bundling pressure on standalone agent and data-governance tools.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Databricks said TPG led the round, with Clearlake, J.P. Morgan Asset Management and T. Rowe Price as co-leads. Revenue run-rate passed $8B, up more than 70% year over year. Funds go to Genie, an always-on enterprise agent, and Unity Ontology, a governed context layer. The release does not say whether the valuation is pre- or post-money.</p>
+        <ul class="sources">
+          <li><a href="https://www.databricks.com/company/newsroom/press-releases/databricks-surpasses-8-billion-revenue-run-rate-growing-70-year">Databricks: surpasses $8B run-rate, growing &gt;70%</a></li>
+          <li><a href="https://au.investing.com/news/stock-market-news/databricks-raises-4-billion-at-236-billion-valuation-as-revenue-surges-4838331">Investing.com: Databricks raises $4B at $236B</a></li>
+          <li><a href="https://pulse2.com/databricks-raises-4-billion-at-236-billion-valuation-as-revenue-run-rate-tops-8-billion/">Pulse 2.0: Databricks raises $4B</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Funding</span><span class="when">9&ndash;16 Dec</span></div>
+    <h3>Agent infrastructure keeps drawing big rounds: Cyera $1B, Exa $500M</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Investors are paying for the tools that secure and feed agents, not only for the models; budget lines for agent security and agent search are forming now.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Cyera raised a $1B Series H at a $20B valuation (up from $12B earlier in 2026), led by Cyberstarts, to secure data and agents in the enterprise. It disclosed no revenue. Exa (older, 9 December) raised a $500M Series D at $7B, led by Menlo Ventures; the lead investor says Exa passed $100M ARR. Commentators note the Exa price is about 70 times ARR.</p>
+        <ul class="sources">
+          <li><a href="https://www.cyera.com/press-releases/cyera-raises-1-billion-to-deliver-the-intelligent-platform-needed-to-secure-the-agentic-enterprise">Cyera: raises $1B to secure the agentic enterprise</a></li>
+          <li><a href="https://dealroom.co/news/182471-cyera-raises-1b-at-20b-valuation-now-israel-s-no-2-startup/">Dealroom: Cyera raises $1B at $20B</a></li>
+          <li><a href="https://exa.ai/blog/announcing-series-d">Exa: announcing Series D</a></li>
+          <li><a href="https://fortune.com/2026/12/09/exclusive-exa-search-engine-built-for-ai-agents-raises-500-million-series-d/">Fortune: Exa raises $500M Series D</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Open models</span><span class="when">18&ndash;20 Dec</span></div>
+    <h3>Prime Intellect releases INTELLECT-4, a 284B open agent model</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> A frontier-class open-weight option at $0.10 per million input tokens lowers the price floor for long-running agent work; test it against your closed-model spend, but treat benchmarks as unverified.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>INTELLECT-4 is a mixture-of-experts model with 284B total and 13B active parameters and a 1M-token context window, post-trained from DeepSeek-V4-Flash-Base. Weights are MIT-licensed and the training stack is open. It runs on 4x B200-class GPUs or 8x H100. Listed on OpenRouter at $0.10 input and $0.40 output per million tokens. Headline scores (64.3% APEX-Agents 1.1, 81.0 Terminal-Bench 2.1) are self-reported. Sources disagree on whether launch was 18 or 19 December.</p>
+        <ul class="sources">
+          <li><a href="https://www.marktechpost.com/2026/12/20/prime-intellect-intellect-4-release/">MarkTechPost: Prime Intellect releases INTELLECT-4</a></li>
+          <li><a href="https://dev.to/paullovelace/prime-intellect-intellect-4-is-live-284b-open-model-13b-active-and-the-10-cent-api-math-2k6m">DEV Community: INTELLECT-4 is live</a></li>
+          <li><a href="https://emergent.fm/news/473">Emergent: INTELLECT-4 ships 284B MIT open weights</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Research</span><span class="when">19 Dec</span></div>
+    <h3>Anthropic: agent teams repeat human organisational failures</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Multi-agent setups need governance, not just more agents; set shared-quota limits and rule-expiry policies before scaling fleets.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Anthropic's Societal Impacts team studied a random sample of 50,000 external Claude Code sessions that used subagents. Reported findings: about 1 in 5 sessions added new rules while only 1 in 100 removed any, and internal agents used the shared GitHub API hourly quota in 23 of 24 hours in one window. Coverage also notes the study tested only Claude models. We did not find the primary paper; these details come from secondary write-ups, which differ on the publication date (9 or 19 December).</p>
+        <ul class="sources">
+          <li><a href="https://aiweekly.co/alerts/anthropic-study-of-50000-claude-code-sessions-finds-multi-agent-teams-exhibit">AI Weekly: Anthropic finds Claude agent fleets drain quotas, pile up rules</a></li>
+          <li><a href="https://aimatter.in/2026/12/19/anthropic-finds-ai-agent-groups-show-human-team-problems/">AI Matter: Anthropic finds AI agent groups show human team problems</a></li>
+          <li><a href="https://emergent.sh/news/claude-agent-teams-repeat-organizational-failures">Emergent: Claude agent teams repeat organisational failures</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Privacy</span><span class="when">18 Dec</span></div>
+    <h3>Meta will use Muse chat summaries to target ads, from 31 March</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Assistant conversations are becoming ad signals; review employee and customer use of consumer assistants, and expect regulators to ask about consent defaults.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Meta's Muse &ldquo;Interests&rdquo; connector passes a summary of interests and shopping preferences, not the chats, to Facebook and Instagram. Ad use cannot start before 31 March (reported as 2027). Reports say new Muse users with existing Facebook or Instagram accounts are opted in by default, existing users must opt in, and users can edit summaries or switch the setting off. Meta says it has no current plans for ads inside Muse.</p>
+        <ul class="sources">
+          <li><a href="https://thenextweb.com/news/meta-muse-interests-facebook-instagram-ads">The Next Web: Muse will share your interests for ads</a></li>
+          <li><a href="https://www.engadget.com/2351296/meta-interests-personalize-ads-facebook-and-instagram/">Engadget: Meta can use Muse conversations to personalize ads</a></li>
+          <li><a href="https://www.relevantaudience.com/meta/meta-muse-interests-connector-instagram-facebook-ads/">Relevant Audience: Muse Interests connector</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Software security</span><span class="when">Ongoing</span></div>
+    <h3>Developer supply-chain defences tighten as GitHub details a 4,300-repo breach</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Agents install and publish code at machine speed, so short-lived credentials and package firewalls are now baseline hygiene for any team shipping AI-assisted code.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>GitHub said attackers took about 4,300 internal repositories in a May 2026 incident, via a stolen GitHub CLI OAuth token traced to a compromised VS Code extension (reported 11 December). This week's roundup reports npm will end bypass-2FA direct publishing in February, GitHub CLI 2.108 requests expiring tokens, GitHub Apps workload federation is in public preview, and GitHub's package firewall now checks PyPI packages in preview. Separately, researchers found at least 50 malicious fake-fix comments across 45 repositories.</p>
+        <ul class="sources">
+          <li><a href="https://www.bleepingcomputer.com/news/security/github-says-hackers-breached-4-300-internal-repos-in-may-incident/">BleepingComputer: GitHub says hackers breached 4,300 internal repos</a></li>
+          <li><a href="https://tech.hub.ms/devops/roundups/weekly-devops-roundup-2026-12-21">Tech Hub: Weekly DevOps roundup, 21 Dec</a></li>
+          <li><a href="https://scworld.com/brief/github-bug-reports-targeted-by-malware-campaign-using-fake-fixes">SC World: GitHub bug reports targeted by malware campaign</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <footer>Curated for a 5-minute read. Generated 21 December 2026.</footer>
+</main>
+
+<script>
+  // Reading time based on the skim surface (glance + headlines + leads),
+  // since the details are collapsed by default.
+  (function () {
+    var nodes = document.querySelectorAll('.bullets li, .story h3, .story .lead');
+    var text = Array.prototype.map.call(nodes, function (n) { return n.textContent; }).join(' ');
+    if (!text.trim()) text = document.body.textContent;
+    var words = (text.trim().match(/\S+/g) || []).length;
+    var mins = Math.max(1, Math.round(words / 220));
+    var el = document.getElementById('readtime');
+    if (el) el.textContent = mins + ' min read';
+  })();
+
+  // Open external (source) links in a new tab.
+  (function () {
+    Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
+      if (/^https?:$/.test(a.protocol) && a.origin !== location.origin) {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      }
+    });
+  })();
+</script>
+</body>
+</html>
