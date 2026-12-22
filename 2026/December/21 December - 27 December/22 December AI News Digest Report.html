@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- IMPORTANT: keep the date as "D Month YYYY" — the site reads it from here. -->
+  <title>AI News Digest &mdash; 22 December 2026</title>
+  <!-- One-line executive summary. The site uses this as the archive preview. -->
+  <meta name="description" content="Congress sent a sweeping AI-chip export package to the President on a 331-0 House vote, Anthropic slid in its first Nasdaq-100 session, and Perplexity and GitHub traded blows in AI coding agents.">
+  <style>
+    :root {
+      --ink: #17181c;
+      --muted: #6b7280;
+      --faint: #9aa1a9;
+      --line: #ececef;
+      --bg: #ffffff;
+      --panel: #fafafa;
+      --accent: #2563eb;
+      --maxw: 720px;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: var(--maxw); margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+
+    .masthead { margin-bottom: 2.25rem; }
+    .eyebrow {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem;
+    }
+    .masthead h1 {
+      font-size: 2rem; font-weight: 700; letter-spacing: -0.02em;
+      margin: 0 0 0.6rem; line-height: 1.15;
+    }
+    .subline {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem;
+      color: var(--muted); font-size: 0.9rem;
+    }
+    .subline .dot { color: var(--faint); }
+    .readtime {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-weight: 600; color: var(--ink);
+      background: var(--panel); border: 1px solid var(--line);
+      padding: 0.12rem 0.55rem; border-radius: 999px; font-size: 0.82rem;
+    }
+
+    .glance {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: 12px; padding: 1.25rem 1.5rem 1.4rem; margin-bottom: 2.5rem;
+    }
+    .glance h2 {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted); margin: 0 0 0.85rem;
+    }
+    .bullets { margin: 0; padding: 0; list-style: none; counter-reset: g; }
+    .bullets li {
+      position: relative; padding-left: 2rem; margin-bottom: 0.7rem;
+      font-size: 0.98rem;
+    }
+    .bullets li:last-child { margin-bottom: 0; }
+    .bullets li::before {
+      counter-increment: g; content: counter(g);
+      position: absolute; left: 0; top: 0.05rem;
+      width: 1.4rem; height: 1.4rem; border-radius: 50%;
+      background: var(--accent); color: #fff;
+      font-size: 0.75rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .bullets li strong { font-weight: 700; }
+
+    .story { padding: 1.5rem 0; border-top: 1px solid var(--line); }
+    .story:first-of-type { border-top: none; padding-top: 0; }
+    .kicker { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem; }
+    .tag {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--accent);
+    }
+    .kicker .when { font-size: 0.78rem; color: var(--faint); }
+    .story h3 {
+      font-size: 1.18rem; font-weight: 700; letter-spacing: -0.01em;
+      margin: 0 0 0.5rem; line-height: 1.3;
+    }
+    .lead { margin: 0; font-size: 1rem; color: #2c2f36; }
+    .lead .wm { font-weight: 700; color: var(--ink); }
+
+    details { margin-top: 0.75rem; }
+    summary {
+      cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 0.35rem;
+      font-size: 0.82rem; font-weight: 600; color: var(--accent);
+      user-select: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "›"; transition: transform 0.15s ease; font-size: 1rem; }
+    details[open] summary::after { transform: rotate(90deg); }
+    .detail { padding-top: 0.6rem; color: #33363d; font-size: 0.95rem; }
+    .detail p { margin: 0 0 0.75rem; }
+    ul.sources { margin: 0.5rem 0 0; padding-left: 1.1rem; font-size: 0.85rem; color: var(--muted); }
+    ul.sources li { margin-bottom: 0.2rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    footer {
+      margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line);
+      color: var(--faint); font-size: 0.82rem;
+    }
+    @media (max-width: 480px) { main { padding: 2rem 1.15rem 3rem; } .masthead h1 { font-size: 1.6rem; } }
+  </style>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <div class="eyebrow">AI Executive Brief</div>
+    <h1>22 December 2026</h1>
+    <div class="subline">
+      <span class="readtime" id="readtime">&mdash; min read</span>
+      <span class="dot">&middot;</span>
+      <span>Latest AI news and noteworthy updates</span>
+    </div>
+  </header>
+
+  <!-- The 5 things a busy exec needs. One line each. Keep it to five. -->
+  <section class="glance">
+    <h2>At a glance</h2>
+    <ol class="bullets" data-summary>
+      <li><strong>Chips.</strong> The House passed the AI-chip export package 331-0; it now goes to the President.</li>
+      <li><strong>Markets.</strong> Chip stocks fell on the bill, and Anthropic slid in its first Nasdaq-100 session.</li>
+      <li><strong>Coding agents.</strong> Perplexity's agent tops a benchmark, but Copilot Fusion matches it for less.</li>
+      <li><strong>Research.</strong> A new benchmark tests whether models can do post-training research.</li>
+    </ol>
+  </section>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Policy</span><span class="when">21 Dec</span></div>
+    <h3>House passes the AI-chip export package 331-0 and sends it to the President</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Binding limits on advanced-chip and chipmaking-equipment sales are one signature from law; plan for tighter China and diversion compliance, and for allied pushback.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Update to our 21 December item: the House passed the Export Controls Modernization Act, which combines provisions from the AI OVERWATCH Act, the MATCH Act and the Chip Security Act, after the Senate cleared it. The Chip Security Act would require location tracking in AI chips; the MATCH Act targets chipmaking equipment and aims to align controls with allies. The EU said it regretted the MATCH Act approval. Semafor reported the administration backed some proposals but opposed MATCH and AI OVERWATCH, and the White House had not said whether Trump would sign. The 331-0 count comes from ABC, NBC and Quartz coverage.</p>
+        <ul class="sources">
+          <li><a href="https://abcnews.com/Politics/house-vote-senate-passed-chip-export-control-package/story?id=139093252">ABC News: House unanimously passes chip export control package</a></li>
+          <li><a href="https://www.nbcnews.com/business/economy/house-passes-ai-chip-export-limits-trump-nvidia-rcna615847">NBC News: House passes AI chip export restrictions, sending bill to Trump</a></li>
+          <li><a href="https://qz.com/house-passes-ai-chip-export-controls-bill-trump-122126">Quartz: House passes AI chip export bill 331-0</a></li>
+          <li><a href="https://www.thedailystar.net/news/world/united-states/news/us-house-approves-broad-chips-export-control-legislation-sends-bill-trump-4366741">The Daily Star: House approves broad chips export-control legislation</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Markets</span><span class="when">21 Dec</span></div>
+    <h3>Chip stocks fall on the bill; Nvidia reportedly pauses China-compliant shipments</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Investors are pricing export-control risk into Nvidia, AMD and TSMC; check supplier and cloud contracts for China-exposure clauses.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>One market-news report says Nvidia fell about 5%, AMD about 4.9% and TSMC about 3.7% after the House vote. A separate weekly briefing says Nvidia halted shipments of China-compliant AI chips amid scrutiny of diversion, and that Commerce Secretary Lutnick floated disabling export-controlled chips found in China. Both are lower-quality sources and the figures are not confirmed by a wire service; treat them as signals, not facts.</p>
+        <ul class="sources">
+          <li><a href="https://www.tradingkey.com/analysis/stocks/us-stocks/262357601-house-chip-bill-nvidia-amd-tsmc-broadcom-ai-tradingkey">TradingKey: House passes chip control bill; Nvidia and AMD fall 5%</a></li>
+          <li><a href="https://www.fxleaders.com/news/2026/12/20/nvidia-amd-and-tsmc-face-new-china-export-risks-as-us-senate-advances-chip-controls/">FX Leaders: Nvidia, AMD and TSMC face new China export risks</a></li>
+          <li><a href="https://www.distillintelligence.com/briefings/semiconductors-ai-chips-2026-12-18">Distill Intelligence: Semiconductors &amp; AI chips weekly briefing, 18 Dec</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Markets</span><span class="when">21 Dec</span></div>
+    <h3>Anthropic slides in its first session as a Nasdaq-100 member</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Index inclusion did not support the price; passive demand was front-loaded into Friday's close, so expect volatile trading as the new float settles.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Anthropic (ANT) joined the Nasdaq-100 before the open on 21 December under the Fast Entry rule, after as few as 15 trading days. It closed at a record $155.07 on 18 December, when index funds had to buy. J.P. Morgan had estimated about $12.7B of passive buying (one outlet says $18.7B). Reports of Monday's drop differ, from about 4% to over 10%, and we could not confirm a final close. Of 35 additions between 2022 and mid-2026, only 12 rose on day one.</p>
+        <ul class="sources">
+          <li><a href="https://finance.yahoo.com/technology/article/anthropic-stock-sinks-4-on-its-first-day-in-the-nasdaq-100-214358443.html">Yahoo Finance: Anthropic stock sinks 4% on first day in the Nasdaq-100</a></li>
+          <li><a href="https://qz.com/anthropic-stock-slips-first-day-nasdaq-100-index-122126">Quartz: Anthropic stock falls more than 10% on first day in Nasdaq-100</a></li>
+          <li><a href="https://www.tipranks.com/news/ant-stock-forecast-anthropic-shares-dive-7-during-their-first-day-as-part-of-the-nasdaq-100">TipRanks: Anthropic shares dive 7% on first day</a></li>
+          <li><a href="https://financefeeds.com/anthropic-ant-stock-155-sunday-12-of-35-nasdaq-100-additions-rose-day-one-bull-170-bear-144/">FinanceFeeds: 12 of 35 Nasdaq-100 additions rose on day one</a></li>
+          <li><a href="https://aiweekly.co/alerts/anthropic-joins-nasdaq-100-dec-21-127b-passive-bid-seen">AI Weekly: Anthropic joins Nasdaq-100 Dec. 21; $12.7B passive bid seen</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Developer tools</span><span class="when">Dec (ongoing)</span></div>
+    <h3>Perplexity's coding agent tops a coding benchmark, but GitHub Copilot Fusion matches it for less</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Coding-agent leadership is now about cost per solved task, not top score; pilot two vendors on your own repos before committing seats.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>The New Stack reports Perplexity's new coding agent outscored Claude Code and Google Antigravity on a leading benchmark, while GitHub Copilot Fusion matched that score at lower API cost. A separate guide says Fusion became generally available on all Copilot plans on 7 December and picks the model and effort level per step. The benchmark is not named in our sources and the scores are vendor- or press-reported.</p>
+        <ul class="sources">
+          <li><a href="https://thenewstack.io/perplexity-engineering-coding-agent">The New Stack: Perplexity's new coding agent outscores Claude Code and Antigravity</a></li>
+          <li><a href="https://digitalbydefault.ai/blog/ai-coding-agents-compared-2026">Digital by Default: AI coding agents compared (Copilot Fusion GA, 7 Dec)</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Research</span><span class="when">19 Dec</span></div>
+    <h3>New benchmark tests whether frontier models can do post-training research</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Agents that improve other models are the road to faster capability gains; this gives a measurable gauge for how close they are.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>The Surge-RSI paper (arXiv, posted 19 December) gives an agent 12 hours and a metered $10,000 to post-train a released production model, then scores the gain on held-out tasks. Separately, a NeurIPS 2026 paper (ROAR, presented 10 December) finds multimodal agents score lower in real-time multiplayer games than when the game pauses for them. We read only abstracts and press material; results are not independently replicated.</p>
+        <ul class="sources">
+          <li><a href="https://arxiv.org/abs/2612.32598">arXiv: Surge-RSI, benchmarking frontier models as post-training researchers</a></li>
+          <li><a href="https://www.globenewswire.com/news-release/2026/12/14/3421184/0/en/ctw-ai-research-scientist-co-authors-neurips-2026-benchmark-study-on-ai-agents-in-live-multiplayer-games.html">GlobeNewswire: NeurIPS 2026 benchmark study on AI agents in live multiplayer games</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Funding</span><span class="when">21 Dec</span></div>
+    <h3>Smaller AI rounds: Dalpha $35M, Desert Ant Labs EUR 21M, Tractian extends Series D</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> The money is spreading to behaviour-prediction models, on-device AI and industrial AI; useful for spotting partners beyond the big labs.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Seoul-based Dalpha raised a $35M Series A (investors include K2 Investment Partners, Legend Capital and KRAFTON) to build models that predict human responses. Amsterdam-based Desert Ant Labs reportedly raised a EUR 21M seed for on-device AI, co-led by Plural and Relentless. Tractian extended its Series D with Qatar Investment Authority money. Amounts for Desert Ant Labs come from a single aggregator; verify before relying on them.</p>
+        <ul class="sources">
+          <li><a href="https://thecitingcompany.com/news/dalpha-raises-35m-series-a-ai-predicts-human-behavior">The Citing Company: Dalpha raises $35M Series A</a></li>
+          <li><a href="https://af.net/realtime/dalpha-raises-35-million-series-a-for-human-behavior-ai-models/">AF.net: Dalpha raises $35M Series A</a></li>
+          <li><a href="https://www.thecodew.com/2026/12/startup-funding-watch-december-22-2026.html">The CODEW: Startup funding watch, 22 Dec</a></li>
+        </ul>
+      </div>
+    </details>
+  </article>
+
+  <footer>Curated for a 5-minute read. Generated 22 December 2026.</footer>
+</main>
+
+<script>
+  // Reading time based on the skim surface (glance + headlines + leads),
+  // since the details are collapsed by default.
+  (function () {
+    var nodes = document.querySelectorAll('.bullets li, .story h3, .story .lead');
+    var text = Array.prototype.map.call(nodes, function (n) { return n.textContent; }).join(' ');
+    if (!text.trim()) text = document.body.textContent;
+    var words = (text.trim().match(/\S+/g) || []).length;
+    var mins = Math.max(1, Math.round(words / 220));
+    var el = document.getElementById('readtime');
+    if (el) el.textContent = mins + ' min read';
+  })();
+
+  // Open external (source) links in a new tab.
+  (function () {
+    Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
+      if (/^https?:$/.test(a.protocol) && a.origin !== location.origin) {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      }
+    });
+  })();
+</script>
+</body>
+</html>
