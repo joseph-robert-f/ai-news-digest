@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- IMPORTANT: keep the date as "D Month YYYY" — the site reads it from here. -->
+  <title>AI News Digest &mdash; 23 December 2026</title>
+  <!-- One-line executive summary. The site uses this as the archive preview. -->
+  <meta name="description" content="The AI-chip export package heads to the White House with a distillation ban, Meta lets personal agents negotiate with each other, and sworn ex-staff statements put frontier-lab safety practices in court.">
+  <style>
+    :root {
+      --ink: #17181c;
+      --muted: #6b7280;
+      --faint: #9aa1a9;
+      --line: #ececef;
+      --bg: #ffffff;
+      --panel: #fafafa;
+      --accent: #2563eb;
+      --maxw: 720px;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: var(--maxw); margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+
+    .masthead { margin-bottom: 2.25rem; }
+    .eyebrow {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem;
+    }
+    .masthead h1 {
+      font-size: 2rem; font-weight: 700; letter-spacing: -0.02em;
+      margin: 0 0 0.6rem; line-height: 1.15;
+    }
+    .subline {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem;
+      color: var(--muted); font-size: 0.9rem;
+    }
+    .subline .dot { color: var(--faint); }
+    .readtime {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-weight: 600; color: var(--ink);
+      background: var(--panel); border: 1px solid var(--line);
+      padding: 0.12rem 0.55rem; border-radius: 999px; font-size: 0.82rem;
+    }
+
+    .glance {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: 12px; padding: 1.25rem 1.5rem 1.4rem; margin-bottom: 2.5rem;
+    }
+    .glance h2 {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted); margin: 0 0 0.85rem;
+    }
+    .bullets { margin: 0; padding: 0; list-style: none; counter-reset: g; }
+    .bullets li {
+      position: relative; padding-left: 2rem; margin-bottom: 0.7rem;
+      font-size: 0.98rem;
+    }
+    .bullets li:last-child { margin-bottom: 0; }
+    .bullets li::before {
+      counter-increment: g; content: counter(g);
+      position: absolute; left: 0; top: 0.05rem;
+      width: 1.4rem; height: 1.4rem; border-radius: 50%;
+      background: var(--accent); color: #fff;
+      font-size: 0.75rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .bullets li strong { font-weight: 700; }
+
+    .story { padding: 1.5rem 0; border-top: 1px solid var(--line); }
+    .story:first-of-type { border-top: none; padding-top: 0; }
+    .kicker { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem; }
+    .tag {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--accent);
+    }
+    .kicker .when { font-size: 0.78rem; color: var(--faint); }
+    .story h3 {
+      font-size: 1.18rem; font-weight: 700; letter-spacing: -0.01em;
+      margin: 0 0 0.5rem; line-height: 1.3;
+    }
+    .lead { margin: 0; font-size: 1rem; color: #2c2f36; }
+    .lead .wm { font-weight: 700; color: var(--ink); }
+
+    details { margin-top: 0.75rem; }
+    summary {
+      cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 0.35rem;
+      font-size: 0.82rem; font-weight: 600; color: var(--accent);
+      user-select: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "›"; transition: transform 0.15s ease; font-size: 1rem; }
+    details[open] summary::after { transform: rotate(90deg); }
+    .detail { padding-top: 0.6rem; color: #33363d; font-size: 0.95rem; }
+    .detail p { margin: 0 0 0.75rem; }
+    ul.sources { margin: 0.5rem 0 0; padding-left: 1.1rem; font-size: 0.85rem; color: var(--muted); }
+    ul.sources li { margin-bottom: 0.2rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    footer {
+      margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line);
+      color: var(--faint); font-size: 0.82rem;
+    }
+    @media (max-width: 480px) { main { padding: 2rem 1.15rem 3rem; } .masthead h1 { font-size: 1.6rem; } }
+  </style>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <div class="eyebrow">AI Executive Brief</div>
+    <h1>23 December 2026</h1>
+    <div class="subline">
+      <span class="readtime" id="readtime">&mdash; min read</span>
+      <span class="dot">&middot;</span>
+      <span>Latest AI news and noteworthy updates</span>
+    </div>
+  </header>
+
+  <!-- The 5 things a busy exec needs. One line each. Keep it to five. -->
+  <section class="glance">
+    <h2>At a glance</h2>
+    <ol class="bullets" data-summary>
+      <li><strong>Chip-export package awaits signature.</strong> It adds chip tracking and a ban on distilling US models.</li>
+      <li><strong>Nvidia scrutiny continues.</strong> More hearings are expected in January.</li>
+      <li><strong>Meta Muse Network.</strong> Personal AI agents now negotiate with each other.</li>
+      <li><strong>UK keeps WhatsApp open to rival agents.</strong> Interim CMA order, Meta objects.</li>
+      <li><strong>Ex-staff declarations.</strong> Safety practices at OpenAI and Anthropic are now in a federal case.</li>
+    </ol>
+  </section>
+
+  <!-- One <article> per story. Headline + a single "why it matters" line up top;
+       bury depth and sources inside <details> so the default view stays skimmable. -->
+  <!-- Keep the story date visible in .when. Use "Ongoing" for continuing
+       stories and label older background explicitly when useful. -->
+  <article class="story">
+    <div class="kicker"><span class="tag">Policy</span><span class="when">21&ndash;22 Dec</span></div>
+    <h3>The chip-export package is not just about China: it also bans distillation of US models</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Cloud and model vendors face tracking requirements, 15-day congressional notice on some licences, and a ban on foreign model training on US models. Plan for compliance work in 2027.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>New detail since yesterday&#39;s vote report. The package combines the Chip Security Act (location verification or tracking for exported chips) and the AI Overwatch Act (tighter limits on advanced chip exports to China and some other countries). Civil penalties rise to as much as $1.2 million, and Commerce must give Congress 15 days&#39; notice before approving licences for less powerful chips. It also bars foreign countries from training models with US models (distillation). The Senate passed it first; the House then voted unanimously. We found no report that the President has signed it.</p>
+        <ul class="sources"><li><a href="https://www.kpbs.org/news/science-technology/2026/12/21/congress-just-made-it-harder-to-sell-nvidia-chips-to-china-heres-whats-in-the-bill">NPR member station: Congress just made it harder to sell Nvidia chips to China</a></li><li><a href="https://aljazeera.com/news/2026/12/21/us-senate-passes-chip-export-controls-amid-nvidia-scandal">Al Jazeera: US Senate passes chip export controls amid Nvidia scandal</a></li><li><a href="https://www.cityam.com/us-senate-passes-sweeping-chip-export-control-legislation-in-wake-of-nvidia-scandal/">City AM: Senate passes sweeping chip export control legislation</a></li></ul>
+      </div>
+    </details>
+  </article>
+  <article class="story">
+    <div class="kicker"><span class="tag">Policy</span><span class="when">Ongoing &middot; from 1 Dec</span></div>
+    <h3>Nvidia scrutiny is the backdrop, and it will continue into January</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Expect more hearings and document requests once Democrats take control of Congress; Nvidia&#39;s China exposure stays a headline risk.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Background, 1&ndash;3 Dec: Jensen Huang was questioned for about 12 hours by House committees about his ties to a former Megaspeed executive, and then testified publicly at a Senate Banking hearing. He said his relationship did not compromise national security. Megaspeed denies wrongdoing. A House Democrat said further public hearings will follow in January. The Department of Justice also unsealed a superseding indictment accusing a Chinese executive of diverting restricted Nvidia chips for Megaspeed.</p>
+        <ul class="sources"><li><a href="https://www.opb.org/article/2026/12/02/nvidia-ceo-tells-congress-he-didn-t-compromise-national-security/">OPB: Lawmakers describe &lsquo;willful blindness&rsquo; by Nvidia&rsquo;s Huang</a></li><li><a href="https://axios.com/2026/12/02/jensen-huang-nvidia-gop-rebuke-china-smuggling">Axios: Nvidia CEO draws GOP rebuke after 12-hour grilling</a></li><li><a href="https://www.techpolicy.press/transcript-of-nvidia-ceo-jensen-huangs-testimony-before-the-senate-banking-committee">Tech Policy Press: Huang Senate Banking testimony transcript</a></li></ul>
+      </div>
+    </details>
+  </article>
+  <article class="story">
+    <div class="kicker"><span class="tag">Agents</span><span class="when">21 Dec</span></div>
+    <h3>Meta launches Muse Network: personal agents that coordinate with each other</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Agent-to-agent negotiation (dinner plans, calendars) moves from demo to a consumer product with privacy and prompt-injection claims. Test those claims before you copy the pattern.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Invitations are limited to Facebook friends or Instagram mutual follows. Meta says each Muse runs in its own virtual machine, agents talk over an end-to-end encrypted channel, a classifier screens incoming messages for prompt injection, and users can watch conversations and step in. It is also coming to WhatsApp. Press reports say one agent can confirm a time without exposing the other user&#39;s calendar. Meta&#39;s own post is the primary source.</p>
+        <ul class="sources"><li><a href="https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/">Meta: Muse Network &mdash; Connect Your Muses and Get More Done Together</a></li><li><a href="https://thenextweb.com/news/meta-muse-network-agents-coordinate-plans">The Next Web: Meta&rsquo;s Muse AI agents can now talk to each other to plan for you</a></li><li><a href="https://9to5mac.com/2026/12/21/meta-muse-network-dinner-plans/">9to5Mac: Meta Muse Network dinner plans</a></li></ul>
+      </div>
+    </details>
+  </article>
+  <article class="story">
+    <div class="kicker"><span class="tag">Regulation</span><span class="when">14&ndash;15 Dec &middot; Ongoing</span></div>
+    <h3>UK orders Meta to keep WhatsApp open to rival AI agents</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Regulators now treat messaging platforms as a gate to AI-agent distribution. If your product depends on one platform channel, plan for access risk.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>The UK CMA imposed an interim order on 14 Dec, after opening an investigation on 9 Dec. Meta must let third-party general-purpose AI assistants message UK (+44) users on the WhatsApp Business Platform, on the terms that applied before the case. It is not a finding of wrongdoing. Meta says the intervention is unnecessary. Reports say the European Commission has taken its own interim measures.</p>
+        <ul class="sources"><li><a href="https://www.gov.uk/government/news/cma-orders-meta-to-allow-rival-ai-agents-access-to-whatsapp">GOV.UK: CMA orders Meta to allow rival AI agents access to WhatsApp</a></li><li><a href="https://techcrunch.com/2026/12/15/uks-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-blocked-instinct/">TechCrunch: UK&rsquo;s CMA orders WhatsApp to allow other AI agents</a></li><li><a href="https://news.bloomberglaw.com/antitrust/meta-ordered-to-allow-ai-rivals-access-to-whatsapp-by-uk">Bloomberg Law: Meta ordered to allow AI rivals access to WhatsApp by UK</a></li></ul>
+      </div>
+    </details>
+  </article>
+  <article class="story">
+    <div class="kicker"><span class="tag">Safety</span><span class="when">16&ndash;19 Dec</span></div>
+    <h3>Ex-staff swear that OpenAI and Anthropic loosened safety work to keep pace</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> These are allegations, not findings. But sworn statements in a federal case give regulators and customers a record to cite in procurement and policy talks.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Four state attorneys general (Rhode Island, Kentucky, New Hampshire, New Mexico) filed suit on 16 Dec in federal court and attached declarations from former safety staff. One declarant alleges a safety-policy change just over a week before a May 2025 model launch. OpenAI did not comment in the coverage we found; Anthropic says it agrees on the need for oversight but disagrees with the suit. Reports differ on how many people signed declarations. Context: OpenAI published a safety-cases paper on 28 Sep and a &ldquo;Managing frontier AI risk&rdquo; post on 18 Nov.</p>
+        <ul class="sources"><li><a href="https://www.kuow.org/npr-news/2026-12-19/former-employees-say-openai-and-anthropic-prioritized-winning-over-safety">NPR (KUOW): Former employees say OpenAI and Anthropic prioritized winning over safety</a></li><li><a href="https://stockanalysis.com/news/former-staff-openai-anthropic-safety-filings/">StockAnalysis: Former staff allege companies put launches ahead of safety</a></li><li><a href="https://openai.com/index/towards-safety-cases-for-frontier-AI-training">OpenAI: Towards safety cases for frontier AI training</a></li></ul>
+      </div>
+    </details>
+  </article>
+  <article class="story">
+    <div class="kicker"><span class="tag">Research</span><span class="when">Background &middot; 15 Oct</span></div>
+    <h3>Mistral and CERN are building a foundation model for scientific discovery</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Europe&#39;s open-model lab is positioning on AI for science, a market the US labs are also entering. Watch for the first release.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Older background, not new today. CERN and Mistral AI set up a long-term partnership to build a foundation model for scientific discovery, with high-energy physics as the first focus. We found no new Mistral science announcement on 23 Dec; aggregator claims of one could not be confirmed.</p>
+        <ul class="sources"><li><a href="https://www.timeslive.co.za/news/sci-tech/2026-10-15-cern-and-mistral-partner-to-build-flare-a-new-ai-model-for-physics/">TimesLIVE: CERN and Mistral partner to build FLARE, a new AI model for physics</a></li><li><a href="https://www.hpcwire.com/off-the-wire/cern-and-mistral-plan-foundation-models-for-scientific-discovery/">HPCwire: CERN and Mistral plan foundation models for scientific discovery</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <footer>Curated for a 5-minute read. Generated 23 December 2026.</footer>
+</main>
+
+<script>
+  // Reading time based on the skim surface (glance + headlines + leads),
+  // since the details are collapsed by default.
+  (function () {
+    var nodes = document.querySelectorAll('.bullets li, .story h3, .story .lead');
+    var text = Array.prototype.map.call(nodes, function (n) { return n.textContent; }).join(' ');
+    if (!text.trim()) text = document.body.textContent;
+    var words = (text.trim().match(/\S+/g) || []).length;
+    var mins = Math.max(1, Math.round(words / 220));
+    var el = document.getElementById('readtime');
+    if (el) el.textContent = mins + ' min read';
+  })();
+
+  // Open external (source) links in a new tab.
+  (function () {
+    Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
+      if (/^https?:$/.test(a.protocol) && a.origin !== location.origin) {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      }
+    });
+  })();
+</script>
+</body>
+</html>
