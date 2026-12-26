@@ -107,6 +107,7 @@ export function checkEdition({ html, path, template, today, expected, editions =
   for (const w of ed.watch) {
     if (!isIsoDate(w.date)) fix.push(`This watch item needs a <time datetime="YYYY-MM-DD">: ${w.text.slice(0, 60)}`);
     else if (ed.date && w.date < ed.date) fix.push(`This watch item is in the past: ${w.text.slice(0, 60)}`);
+    if (!w.links.some((l) => l.href.startsWith('https:'))) fix.push(`This watch item needs a source link: ${w.text.slice(0, 60)}`);
   }
 
   let fresh = 0;

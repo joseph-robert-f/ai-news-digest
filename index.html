@@ -101,10 +101,10 @@
       timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit',
     }).format(new Date());
     const isLatest = entry === list[0];
-    let label = isLatest ? 'Latest' : 'Showing';
-    if (!wanted && /^\d{4}-(0[1-9]|1[0-2])-\d{2}$/.test(wantDate || '')) label = 'No edition for ' + formatDate(wantDate) + ' \u00b7 Showing';
-    else if (isLatest && entry.date < today) label = 'No edition yet today \u00b7 Showing';
-    latestEl.innerHTML = escapeHtml(label) + ' &middot; <strong>' + escapeHtml(formatDate(entry.date)) + '</strong>';
+    let label = isLatest ? 'Latest \u00b7' : 'Showing \u00b7';
+    if (!wanted && /^\d{4}-(0[1-9]|1[0-2])-\d{2}$/.test(wantDate || '')) label = 'No edition for ' + formatDate(wantDate) + '. Showing';
+    else if (isLatest && entry.date < today) label = 'No edition yet today. Showing';
+    latestEl.innerHTML = escapeHtml(label) + ' <strong>' + escapeHtml(formatDate(entry.date)) + '</strong>';
     document.title = 'AI News Digest — ' + formatDate(entry.date);
     frame.addEventListener('load', () => {
       statusEl.style.display = 'none';

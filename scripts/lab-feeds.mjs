@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Lists what the main AI labs published in the last few days, newest first.
 //
-//   node scripts/lab-feeds.mjs [--days 5]      up to today (US Eastern)
+//   node scripts/lab-feeds.mjs [--days 7]      up to today (US Eastern)
 //   node scripts/lab-feeds.mjs --as-of D       replay: only items dated before day D
 //
 // The feeds are public copies on GitHub, listed in scripts/feeds.json, because the
@@ -15,7 +15,7 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
-import { ROOT, addDays, daysBetween, decode, easternNow, isIsoDate } from './lib/digest.mjs';
+import { ROOT, addDays, daysBetween, decode, easternNow, isIsoDate, normalUrl, publishedStories } from './lib/digest.mjs';
 
 const run = promisify(execFile);
 const clean = (s) => decode(decode(s.replace(/<!\[CDATA\[|\]\]>/g, '')).replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
@@ -38,9 +38,12 @@ async function main(argv) {
   const asOf = opt('--as-of');
   if (asOf && !isIsoDate(asOf)) throw new Error('--as-of needs a date as YYYY-MM-DD');
   const last = asOf ? addDays(asOf, -1) : easternNow().date;
-  const first = addDays(last, 1 - Number(opt('--days', 5)));
+  const first = addDays(last, 1 - Number(opt('--days', 7)));
   const feeds = JSON.parse(await readFile(join(ROOT, 'scripts/feeds.json'), 'utf8'));
-  console.log(`Lab posts dated ${first} to ${last}`);
+  const { memoryDays } = JSON.parse(await readFile(join(ROOT, 'scripts/edition-rules.json'), 'utf8'));
+  const used = new Map();
+  for (const s of await publishedStories({ before: asOf || last, days: memoryDays })) for (const l of s.links) used.set(normalUrl(l.href), s.edition);
+  console.log(`Lab posts dated ${first} to ${last}. "PUBLISHED" means that an edition already links to the post.`);
   const problems = [];
   await Promise.all(feeds.map(async (f) => {
     try {
@@ -56,7 +59,7 @@ async function main(argv) {
     if (age > f.quietDays) problems.push(`${f.name}: no item for ${age} days, so the copy can be out of date`);
     if (!recent.length) continue;
     console.log(`\n## ${f.name}`);
-    for (const i of recent) console.log(`- ${i.date} | ${i.title}\n  ${i.link}${i.text ? `\n  ${i.text}` : ''}`);
+    for (const i of recent) console.log(`- ${i.date} | ${i.title}${used.has(normalUrl(i.link)) ? ` | PUBLISHED ${used.get(normalUrl(i.link))}` : ''}\n  ${i.link}${i.text ? `\n  ${i.text}` : ''}`);
   }
   if (problems.length) console.log(`\n## Feed problems. Search for news from these labs instead\n${problems.map((p) => `- ${p}`).join('\n')}`);
   return feeds.some((f) => f.items.length) ? 0 : 1;

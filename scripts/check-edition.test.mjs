@@ -34,8 +34,8 @@ function edition({ deeps = [1, 2, 3].map((i) => deep(i)), briefs = [1, 2, 3, 4].
     .replace(/(<ol[^>]*>)[\s\S]*?(<\/ol>)/, `$1${glance}$2`)
     .replace(/<article[^>]*data-kind="deep"[\s\S]*?<\/article>/, deeps.join('\n'))
     .replace(/<article[^>]*data-kind="brief"[\s\S]*?<\/article>/, briefs.join('\n'))
-    .replace(/(<ul>)[\s\S]*?(<\/ul>)/, `$1<li><time datetime="2027-01-25">25 January:</time> A court hears the case.</li>
-<li><time datetime="2027-02-01">1 February:</time> The rule starts.</li>$2`);
+    .replace(/(<ul>)[\s\S]*?(<\/ul>)/, `$1<li><time datetime="2027-01-25">25 January:</time> A court hears the case. <a href="https://one.org/case">Court</a></li>
+<li><time datetime="2027-02-01">1 February:</time> The rule starts. <a href="https://one.org/rule">Agency</a></li>$2`);
 }
 const run = (html, more = {}) => checkEdition({
   html, template, today: DATE, expected: DATE, path: editionPath(DATE),

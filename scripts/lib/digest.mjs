@@ -176,7 +176,7 @@ export function readEdition(html) {
     quiet: main?.attrs['data-day'] === 'quiet',
     glance: items(list).map(textOf),
     watch: items(watch).map((n) => ({
-      text: textOf(n), date: find(n, (x) => x.tag === 'time')?.attrs.datetime || '',
+      text: textOf(n), date: find(n, (x) => x.tag === 'time')?.attrs.datetime || '', links: links(n),
     })),
     links: links(root),
   };
