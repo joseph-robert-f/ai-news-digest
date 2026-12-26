@@ -27,4 +27,4 @@ if (!stories.length) console.log('No story found.');
 
 const last = (await listEditions()).filter((e) => e.date && e.date < before).at(-1);
 const open = last ? readEdition(last.html).watch : [];
-if (open.length && !text) console.log(`\n## Watch list of the ${last.date} edition\n${open.map((w) => `- ${w.text}`).join('\n')}`);
+if (last && !text) console.log(`\n## Watch list of the ${last.date} edition\n${open.map((w) => `- ${w.text}`).join('\n') || 'This edition has no watch list.'}`);

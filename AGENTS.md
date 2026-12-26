@@ -31,8 +31,8 @@ Work from facts to text. Do all the research before you write.
    chips; new export control laws; export enforcement, such as the Entity List and smuggling
    cases; Chinese labs; US policy and courts;
    EU and UK policy; funding and deals; AI safety incidents and evaluations;
-   security; developer tools; research; two weekly AI news roundups; and each open
-   item on the last watch list.
+   security; developer tools; research; one weekly AI news roundup; and each open item
+   on the last watch list.
    Start your notes with one line for each topic: the largest event of the week,
    its date, and "published" or "new". A large event that is "new" is a candidate,
    even if it is six days old. If a topic search finds little, search for a named
@@ -44,10 +44,10 @@ Work from facts to text. Do all the research before you write.
 5. **Research each deep story with at least three more searches:** the primary
    source, independent reporting, and criticism or a response. Use the
    `extended` search mode here. Make one more search for each brief. A normal
-   run makes 30 searches or more.
+   run makes 40 to 70 searches.
 6. **Open the primary source where you can.** `anthropic.com` pages open from the
-   daily run. News sites and most other sites are blocked, so do not spend time
-   on them. Use the search results.
+   daily run. News sites, `openai.com`, US government sites and most other sites are
+   blocked, so do not spend time on them. Use the search results.
 7. **Keep research notes** in a file outside the repo, such as
    `/tmp/digest-notes.md`. For each fact, write the URL, the date, "opened" or
    "search only", and the words of the page or of the search result. Write the
@@ -131,14 +131,17 @@ An example. The company and the facts are invented:
 - Keep each story's date visible in its `.when` label. Use "Ongoing" for
   continuing stories and label older background explicitly when useful.
   `data-date` holds the date of the newest fact. A range such as "19–21 Dec" is
-  correct if it contains that date.
+  correct if it contains that date. Use the local date of the event.
+- A watch item without an exact day uses the month: `<time datetime="2027-01">`. If a
+  deadline depends on an event that you cannot confirm, do not calculate a date.
 - Every claim has a source link. A deep story links to at least two sites. Mark
   the primary source with "(primary)": the paper, filing, ruling or company post
   that the news is about, also when you could read only a search result for it.
 - Search results are summaries, and they change the words of a quotation. Use
   quotation marks only for words that you read on a page you opened, or that two
-  search results from different sites give in the same words. In all other cases,
-  say it in your own words, without quotation marks.
+  search results from different sites give in the same words. The tool that opens a
+  page also shortens it, so ask it for the exact words. In all other cases, say it in
+  your own words, without quotation marks.
 - Aggregators can lead you to a story. They cannot be its source.
 - Name who says it: "Reuters, citing two people", "the company says". Do not
   write a company's claim as a fact.

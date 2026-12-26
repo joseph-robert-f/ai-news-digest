@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { checkEdition, labelHasDay, numbersIn } from './check-edition.mjs';
-import { editionPath, findRepeat, listEditions, parseHtml, pathFitsDate, readEdition } from './lib/digest.mjs';
+import { decode, editionPath, findRepeat, listEditions, parseHtml, pathFitsDate, readEdition } from './lib/digest.mjs';
 
 const template = await readFile(new URL('../templates/digest-template.html', import.meta.url), 'utf8');
 const DATE = '2027-01-20';
@@ -150,6 +150,17 @@ test('A shared background source alone does not make a repeat', () => {
   assert.equal(findRepeat(story, old('Senate sends the defense bill back', 'https://sec.gov/10q')).strong, true);
   assert.equal(findRepeat(story, old('Nvidia filing confirms probes', 'https://youtube.com/watch?v=b')), null);
 });
+
+test('A watch item can have a month without a day', () => {
+  const at = (d) => run(edition().replace(/<time datetime="[^"]*"/, `<time datetime="${d}"`)).fix;
+  assert.deepEqual(at('2027-02'), []);
+  assert.deepEqual(at('2027-01'), []);
+  has(at('2026-12'), /in the past/);
+  has(at('2027-13'), /needs a <time/);
+  has(at('soon'), /needs a <time/);
+});
+
+test('Named accents are read as letters', () => assert.equal(decode('Cl&eacute;ment &Uuml;n &amp;'), 'Clément Ün &'));
 
 test('A date label can be a range', () => {
   for (const [label, day] of [['19–21 Dec', 20], ['19–21 Dec', 21], ['30 Dec – 2 Jan', 31], ['30 Dec – 2 Jan', 1], ['21 Dec · catch-up', 21]]) assert.ok(labelHasDay(label, day), label);

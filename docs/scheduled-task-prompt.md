@@ -21,7 +21,7 @@ You are producing today's AI executive brief for the repo joseph-robert-f/ai-new
 
 2. Research and write
    - Do every step in "How to produce the daily digest", in order.
-   - Do the full research. A normal run makes 30 searches or more and takes 10 to 20 minutes. Do not stop early because you have enough stories to fill the page.
+   - Do the full research. A normal run makes 40 to 70 searches. Do not stop early because you have enough stories to fill the page.
    - Keep the research notes in /tmp/digest-notes.md, not in the repo.
 
 3. Check

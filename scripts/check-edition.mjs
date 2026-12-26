@@ -117,8 +117,9 @@ export function checkEdition({ html, path, template, today, expected, editions =
   }
   if (!inRange(ed.watch.length, rules.watch.count)) fix.push(`The watch list has ${plural(ed.watch.length, 'item')}; use ${rules.watch.count.join(' to ')}`);
   for (const w of ed.watch) {
-    if (!isIsoDate(w.date)) fix.push(`This watch item needs a <time datetime="YYYY-MM-DD">: ${w.text.slice(0, 60)}`);
-    else if (ed.date && w.date < ed.date) fix.push(`This watch item is in the past: ${w.text.slice(0, 60)}`);
+    const month = /^\d{4}-\d{2}$/.test(w.date) && isIsoDate(`${w.date}-01`);
+    if (!month && !isIsoDate(w.date)) fix.push(`This watch item needs a <time datetime="YYYY-MM-DD">, or "YYYY-MM" if only the month is known: ${w.text.slice(0, 60)}`);
+    else if (ed.date && w.date < ed.date.slice(0, w.date.length)) fix.push(`This watch item is in the past: ${w.text.slice(0, 60)}`);
     if (!w.links.some((l) => l.href.startsWith('https:'))) fix.push(`This watch item needs a source link: ${w.text.slice(0, 60)}`);
   }
 
