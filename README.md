@@ -28,8 +28,8 @@ and to render the archive.
 | `.github/workflows/edition-watch.yml` | Opens one issue if today's edition is not on the live site by about 07:05 US Eastern. |
 
 The date for each digest is read from its `<title>` (`AI News Digest — D Month
-YYYY`), **not** from the file name — so naming never breaks the site. The
-archive preview comes from each file's `<meta name="description">`.
+YYYY`). The deploy stops if the file name has a different date. The archive
+preview comes from each file's `<meta name="description">`.
 
 ## Design: a 3 to 5 minute executive read
 
@@ -52,8 +52,7 @@ useful.
 
 1. Copy `templates/digest-template.html` to the right folder, e.g.
    `2026/June/15 June - 21 June/16 June AI News Digest Report.html`.
-   (Filenames may contain spaces; an ISO prefix like
-   `2026-06-16 …` is welcome but not required.)
+   (The file name starts with the date, as `16 June …` or `2026-06-16 …`.)
 2. Fill in the content. **Make sure the `<title>` has the correct
    `D Month YYYY` date** — that is what the site sorts on.
 3. Run `node scripts/check-edition.mjs` and correct what it reports.
@@ -68,14 +67,16 @@ becomes the front-page "latest" automatically.
 
 - **STOP:** a wrong or duplicate date, a blank page, or code that is not in the
   template. The deploy uses the same check. If it fails, the live site stays as
-  it is, and `edition-watch.yml` tells you once.
+  it is. If today's edition is then missing at 07:05 US Eastern,
+  `edition-watch.yml` tells you once.
 - **FIX:** a short page, too few sources, a repeat, an aggregator link, or a
   number that is not in the research notes. The daily run repairs these at most
   two times, then publishes.
 
-**When you change the style or script code in the template,** set `checkAfter` in
-`scripts/edition-rules.json` to the date of the newest edition. The check compares
-only later editions with the new template.
+**When you merge a change to the style or script code in the template,** set
+`checkAfter` in `scripts/edition-rules.json` to the date of the newest edition on
+`main` at that time. The check compares only later editions with the new template.
+With an older date, the deploy stops until the next edition.
 
 ## One-time setup
 

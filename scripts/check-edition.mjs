@@ -5,7 +5,8 @@
 //   node scripts/check-edition.mjs <file> --date D      a given file and date
 //     --notes <file>   every number in the edition must also be in the research notes
 //     --changed        only the edition and digests.json may differ from origin/main
-//     --gate           deploy gate: only the problems that must stop an edition
+//     --gate           deploy gate: only the STOP problems, for the edition that
+//                      digests.json puts on the front page
 //
 // STOP problems mean the edition must not go live (exit 1).
 // FIX problems mean repair it, at most twice, then publish anyway (exit 2).
@@ -16,8 +17,8 @@ import { readFile } from 'node:fs/promises';
 import { join, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import {
-  ROOT, daysBetween, easternNow, editionPath, find, findAll, findRepeat, hostOf, isIsoDate,
-  listEditions, longDate, publishedStories, rawText, readEdition, wordCount,
+  ROOT, daysBetween, easternNow, editionPath, findAll, findRepeat, hostOf, isIsoDate,
+  listEditions, longDate, pathFitsDate, publishedStories, rawText, readEdition, wordCount,
 } from './lib/digest.mjs';
 
 export const rules = JSON.parse(await readFile(join(ROOT, 'scripts/edition-rules.json'), 'utf8'));
@@ -40,15 +41,25 @@ export function visibleWords(ed) {
     ...ed.watch.map((w) => w.text)].join(' '));
 }
 
-// Numbers a reader could rely on, without dates and model version numbers.
+// Numbers a reader could rely on, without links, dates and hyphenated model names.
 export function numbersIn(text) {
   const months = '(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*';
   const clean = text
-    .replace(new RegExp(`\\b\\d{1,2}(?:\\s*[–-]\\s*\\d{1,2})?\\s+${months}\\b(?:\\s+\\d{4})?`, 'g'), ' ')
-    .replace(new RegExp(`\\b${months}\\s+\\d{4}\\b`, 'g'), ' ')
+    .replace(/https?:\/\/\S+/g, ' ')
+    .replace(new RegExp(`\\b(?:\\d{1,2}\\s*(?:[–-]|to|and|or)\\s*)?\\d{1,2}\\s+${months}\\b(?:\\s+\\d{4})?`, 'g'), ' ')
+    .replace(new RegExp(`\\b${months}\\.?\\s+(?:\\d{4}|\\d{1,2})\\b`, 'g'), ' ')
     .replace(/\b20[2-3]\d\b/g, ' ');
-  return [...new Set([...clean.matchAll(/(?<![\p{L}\d.-])\d[\d,]*(?:\.\d+)?/gu)]
-    .map((m) => m[0].replace(/,/g, '').replace(/\.0+$/, '')))];
+  return [...new Set([...clean.matchAll(/(?<![\p{L}\d.\u2010-\u2013-])\d[\d,]*(?:\.\d+)?/gu)]
+    .map((m) => Number(m[0].replace(/,/g, ''))))];
+}
+
+// "19–21 Dec" holds the 20th, and "30 Dec – 2 Jan" holds the 31st and the 1st.
+export function labelHasDay(label, day) {
+  const days = [...label.matchAll(/\b\d{1,2}\b/g)].map((m) => Number(m[0]));
+  if (days.includes(day)) return true;
+  const [a, b] = days;
+  if (days.length < 2 || !/\d[^\d]*(?:[–-]|\bto\b)[^\d]*\d/.test(label)) return false;
+  return a <= b ? day > a && day < b : day > a || day < b;
 }
 
 export function checkEdition({ html, path, template, today, expected, editions = [], published = [], notes, gate = false }) {
@@ -66,20 +77,19 @@ export function checkEdition({ html, path, template, today, expected, editions =
     if (expected && ed.date !== expected) stop.push(`The title says ${longDate(ed.date)}, but the edition is for ${longDate(expected)}`);
     if (ed.date > today) stop.push(`The date ${longDate(ed.date)} is in the future`);
     if (ed.heading !== longDate(ed.date)) stop.push(`The page heading "${ed.heading}" does not match the title date`);
-    // Older weeks that span two months sit under either month, so the month folder is free.
-    const place = (p) => p.split('/').filter((_, i) => i !== 1).join('/');
-    if (path && place(path) !== place(editionPath(ed.date))) stop.push(`The file must be saved as "${editionPath(ed.date)}"`);
+    if (path && !pathFitsDate(path, ed.date)) stop.push(`The file must be saved as "${editionPath(ed.date)}"`);
     const same = editions.filter((e) => e.date === ed.date && e.path !== path);
     if (same.length) stop.push(`Another edition already has this date: ${same[0].path}`);
   }
-  for (const tag of ['style', 'script']) {
+  for (const tag of ['title', 'style', 'script']) {
+    if (tag === 'title') { if (code(ed.root, tag).length > 1) stop.push('There is more than one <title>'); continue; }
     if (JSON.stringify(code(ed.root, tag)) !== JSON.stringify(code(tpl.root, tag))) stop.push(`The <${tag}> code differs from the template`);
   }
   for (const n of findAll(ed.root, () => true)) {
     if (!TAGS.has(n.tag)) stop.push(`<${n.tag}> is not allowed in an edition`);
-    for (const a of Object.keys(n.attrs)) if (!ATTRS.has(a) && !(n.tag === 'meta' && a === 'name')) stop.push(`The attribute "${a}" on <${n.tag}> is not allowed`);
+    for (const a of Object.keys(n.attrs)) if (!ATTRS.has(a) || (a === 'id' && n.tag !== 'span')) stop.push(`The attribute "${a}" on <${n.tag}> is not allowed`);
   }
-  for (const l of ed.links) if (!/^https:\/\/[^/\s]+\.[^/\s]+/.test(l.href) && !EARLIER.test(l.href)) stop.push(`This link is not a full https address: ${l.href}`);
+  for (const l of ed.links) if (!/^https?:\/\/[^/\s]+\.[^/\s]+/.test(l.href) && !EARLIER.test(l.href)) stop.push(`This link is not a full https address: ${l.href}`);
   if (PLACEHOLDER.test(html.replace(/<!--[\s\S]*?-->/g, ''))) stop.push('Template example text is still in the edition');
   const words = visibleWords(ed);
   if (!ed.stories.length || !ed.glance.length || words < 150) stop.push(`The page is blank or almost blank (${plural(words, 'visible word')})`);
@@ -88,9 +98,11 @@ export function checkEdition({ html, path, template, today, expected, editions =
   // ------------------------------------------------ repair, then publish
   const v = rules.visibleWords;
   const min = ed.quiet ? v.quietMin : v.min;
+  for (const l of ed.links) if (l.href.startsWith('http:')) fix.push(`Use the https address: ${l.href}`);
   if (words < min) fix.push(`Too short: ${words} visible words, minimum ${min}${ed.quiet ? ' on a quiet day' : ''}. Add facts, not filler`);
   if (words > v.max) fix.push(`Too long: ${words} visible words, maximum ${v.max}`);
-  if (!inRange(ed.glance.length, [rules.glance.min, rules.glance.max])) fix.push(`At a glance has ${plural(ed.glance.length, 'bullet')}; use ${rules.glance.min} or ${rules.glance.max}`);
+  const bullets = ed.quiet ? rules.glance.quietCount : rules.glance.count;
+  if (!inRange(ed.glance.length, bullets)) fix.push(`At a glance has ${plural(ed.glance.length, 'bullet')}; use ${bullets.join(' to ')}`);
   ed.glance.forEach((g, i) => { if (!inRange(wordCount(g), rules.glance.words)) fix.push(`Glance bullet ${i + 1} has ${wordCount(g)} words; use ${rules.glance.words.join(' to ')}`); });
   if (!ed.description) fix.push('The description is empty');
   if (ed.description.length > rules.descriptionMaxChars) fix.push(`The description has ${ed.description.length} characters; the archive cuts it at ${rules.descriptionMaxChars}`);
@@ -123,14 +135,14 @@ export function checkEdition({ html, path, template, today, expected, editions =
     if (!s.when) fix.push(`${at}: no visible date`);
     if (!isIsoDate(s.date)) fix.push(`${at}: data-date must be the date of the newest fact, YYYY-MM-DD`);
     else if (ed.date) {
-      const [, m, d] = s.date.split('-').map(Number);
+      const d = Number(s.date.slice(8));
       if (s.date > ed.date) fix.push(`${at}: data-date is after the edition date`);
-      if (!/ongoing/i.test(s.when) && !new RegExp(`\\b${d}\\b`).test(s.when)) fix.push(`${at}: the visible date "${s.when}" does not match data-date ${s.date}`);
-      if (s.kind === 'deep' && m && daysBetween(s.date, ed.date) <= rules.freshDays) fresh++;
+      if (!/ongoing/i.test(s.when) && !labelHasDay(s.when, d)) fix.push(`${at}: the visible date "${s.when}" does not match data-date ${s.date}`);
+      if (s.kind === 'deep' && daysBetween(s.date, ed.date) <= rules.freshDays) fresh++;
     }
 
     const out = s.links.filter((l) => l.href.startsWith('https:'));
-    const sites = new Set(out.map((l) => hostOf(l.href)));
+    const sites = new Set(out.map((l) => hostOf(l.href)).filter((h) => !rules.ownSites.includes(h)));
     const need = s.kind === 'deep' ? rules.deep.minSites : 1;
     if (sites.size < need) fix.push(`${at} links to ${plural(sites.size, 'site')}; use at least ${need}`);
     for (const h of sites) if (rules.weakSources.some((w) => h === w || h.endsWith(`.${w}`))) fix.push(`${at}: replace the aggregator ${h} with the original report`);
@@ -141,20 +153,20 @@ export function checkEdition({ html, path, template, today, expected, editions =
     const repeat = back.length ? null : findRepeat(s, published);
     if (repeat) {
       const msg = `${at} looks like "${repeat.story.headline.slice(0, 60)}" (${longDate(repeat.story.edition)}; ${repeat.why})`;
-      if (repeat.strong) fix.push(`${msg}. Drop it, or state the new fact and link to ?date=${repeat.story.edition}`);
+      if (repeat.strong) fix.push(`${msg}. Drop it, or state the new fact and link to ?date=${repeat.story.edition}. If it is a different story, leave it and say so in your report`);
       else note.push(`${msg}. Check that it is a different story`);
     }
   }
   const needFresh = Math.min(2, deep.length);
   if (deep.length && fresh < needFresh) fix.push(`Only ${fresh} of ${deep.length} deep stories have a fact from the last ${rules.freshDays} days; use at least ${needFresh}`);
 
-  const shown = [ed.description, ...ed.glance, ...ed.stories.map((s) => s.body), ...ed.watch.map((w) => w.text)].join('\n');
-  const lower = shown.toLowerCase().replace(/[’]/g, "'");
+  // Source titles and quotes can hold these words for good reasons, so they are not scanned.
+  const prose = [ed.description, ...ed.glance, ...ed.stories.map((s) => `${s.headline} ${proseOf(s)}`), ...ed.watch.map((w) => w.text)].join('\n');
+  const lower = prose.replace(/“[^”]*”|"[^"]*"/g, ' ').toLowerCase().replace(/’/g, "'");
   for (const p of rules.workingNotes) if (new RegExp(`\\b${p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`).test(lower)) fix.push(`Working note in the text: "${p}". Attribute the claim or drop it`);
   if (notes !== undefined) {
     const known = new Set(numbersIn(notes));
-    const prose = [ed.description, ...ed.glance, ...ed.stories.map((s) => `${s.headline} ${proseOf(s)}`), ...ed.watch.map((w) => w.text)].join('\n');
-    for (const n of numbersIn(prose)) if (!known.has(n)) fix.push(`The number ${n} is not in the research notes`);
+    for (const n of numbersIn(prose)) if (!known.has(n)) fix.push(`The number ${n} is not in the research notes. Correct it from the source, or remove it`);
   }
   return { stop: [...new Set(stop)], fix: [...new Set(fix)], note, words, ed };
 }
@@ -165,38 +177,42 @@ function changedFiles(path) {
   return [...files].filter((f) => f !== path && f !== 'digests.json');
 }
 
+async function gateCheck(template, today, editions) {
+  // Read the manifest that the site uses, so this checks exactly what the front page will show.
+  const { digests } = JSON.parse(await readFile(join(ROOT, 'digests.json'), 'utf8'));
+  const newest = digests.map((d) => d.date).sort().at(-1);
+  const problems = [];
+  for (const d of digests) {
+    const e = editions.find((x) => x.path === d.path);
+    if (!e) problems.push(`digests.json lists a file that is not there: ${d.path}`);
+    else if (!e.date || !pathFitsDate(e.path, e.date)) problems.push(`The title date and the file name do not agree: ${d.path}`);
+    else if (d.date === newest && newest > rules.checkAfter) {
+      problems.push(...checkEdition({ html: e.html, path: e.path, template, today, editions, gate: true }).stop.map((m) => `${d.path}: ${m}`));
+    }
+  }
+  console.log(problems.length ? `The ${newest} edition must not go live.` : `The ${newest} edition can go live.`);
+  for (const p of problems) console.log(`STOP  ${p}`);
+  return problems.length ? 1 : 0;
+}
+
 async function main(argv) {
   const opt = (name) => { const i = argv.indexOf(name); return i < 0 ? undefined : argv.splice(i, 2)[1]; };
   const flag = (name) => { const i = argv.indexOf(name); return i >= 0 && !!argv.splice(i, 1); };
-  const root = resolve(opt('--root') || ROOT);
   const notesFile = opt('--notes');
-  const date = opt('--date');
+  const today = opt('--date') || easternNow().date;
   const gate = flag('--gate');
   const changed = flag('--changed');
-  const today = date || easternNow().date;
-  const editions = await listEditions(root);
+  const editions = await listEditions();
   const template = await readFile(join(ROOT, 'templates/digest-template.html'), 'utf8');
+  if (gate) return gateCheck(template, today, editions);
 
-  if (gate) {
-    // The newest edition is the front page. An undated one can hide behind it, so check those too.
-    const newest = editions.at(-1);
-    const due = editions.filter((e) => !e.date || (e === newest && e.date > rules.checkAfter));
-    let bad = 0;
-    for (const e of due) {
-      const { stop } = checkEdition({ html: e.html, path: e.path, template, today, editions, gate });
-      console.log(`${e.path}: ${stop.length ? 'do not deploy' : 'OK'}`);
-      for (const m of stop) console.log(`STOP  ${m}`);
-      bad += stop.length;
-    }
-    if (!due.length) console.log(`No edition after ${rules.checkAfter}. Nothing to check.`);
-    return bad ? 1 : 0;
-  }
-
-  const path = argv[0] ? relative(root, resolve(argv[0])).split('\\').join('/') : editions.at(-1)?.path;
-  const html = editions.find((e) => e.path === path)?.html ?? await readFile(join(root, path), 'utf8');
-  const published = await publishedStories({ root, before: today, days: rules.memoryDays });
+  // Prefer the file for today, so that a wrong title cannot send the check to yesterday's page.
+  const path = argv[0] ? relative(ROOT, resolve(argv[0])).split('\\').join('/')
+    : (editions.find((e) => e.path === editionPath(today)) || editions.at(-1)).path;
+  const html = editions.find((e) => e.path === path)?.html ?? await readFile(join(ROOT, path), 'utf8');
   const result = checkEdition({
-    html, path, template, today, editions, published, expected: today,
+    html, path, template, today, editions, expected: today,
+    published: await publishedStories({ before: today, days: rules.memoryDays }),
     notes: notesFile ? await readFile(notesFile, 'utf8') : undefined,
   });
   if (changed) for (const f of changedFiles(path)) result.stop.push(`This file must not change in a daily run: ${f}`);

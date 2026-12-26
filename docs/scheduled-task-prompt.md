@@ -26,8 +26,7 @@ You are producing today's AI executive brief for the repo joseph-robert-f/ai-new
    - Keep the research notes in /tmp/digest-notes.md, not in the repo.
 
 3. Check
-   - Run `node scripts/build-manifest.mjs`, then `node scripts/check-edition.mjs --notes /tmp/digest-notes.md --changed`.
-   - Do what CLAUDE.md says for STOP, FIX and NOTE lines. Never edit the check, its rules, the template or the guide to make an edition pass.
+   - Do the check in CLAUDE.md. Never edit the check, its rules, the template or the guide to make an edition pass.
 
 4. Publish: commit directly to `main`. Do NOT open a pull request.
    - `git add` the new digest and `digests.json`, commit with the message `Add D Month YYYY AI News Digest Report`, then `git push -u origin main`. Retry network failures up to 4 times with backoff (2s, 4s, 8s, 16s). If the push is rejected because main moved, run `git pull --rebase origin main` and push again.

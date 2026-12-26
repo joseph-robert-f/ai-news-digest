@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
-import { checkEdition, numbersIn } from './check-edition.mjs';
-import { editionPath, parseHtml, readEdition } from './lib/digest.mjs';
+import { checkEdition, labelHasDay, numbersIn } from './check-edition.mjs';
+import { editionPath, findRepeat, listEditions, parseHtml, pathFitsDate, readEdition } from './lib/digest.mjs';
 
 const template = await readFile(new URL('../templates/digest-template.html', import.meta.url), 'utf8');
 const DATE = '2027-01-20';
@@ -71,7 +71,9 @@ test('Unexpected code is stopped', () => {
   const code = [
     '<script>alert(1)</script>', '<script src="https://x.com/a.js"></script>', '<iframe src="https://x.com"></iframe>',
     '<img src="https://x.com/a.png">', '<p onclick="x()">a</p>', '<form action="https://x.com"></form>',
-    '<a href="javascript:alert(1)">a</a>', '<a href="http://x.com/a">a</a>', '<a href="data:text/html,a">a</a>',
+    '<a href="javascript:alert(1)">a</a>', '<a href="javascript:alert(1)" href="https://ok.com">a</a>',
+    '<!--><script>x()</script>-->', '<!---><script>x()</script>-->', '<!-- a --!><script>x()</script>-->',
+    '<title>a</title x><script>x()</script></title>', '<div id="readtime">a</div>', '<a href="data:text/html,a">a</a>',
     '<a href="/other">a</a>', '<meta http-equiv="refresh" content="0;url=https://x.com">', '<link rel="stylesheet" href="https://x.com/a.css">',
     '<svg><script>x</script></svg>', '<base href="https://x.com/">',
   ];
@@ -95,7 +97,7 @@ test('A thin edition needs repair, but can still be published', () => {
 });
 
 test('A quiet day has a lower limit', () => {
-  const html = edition({ deeps: [deep(1), deep(2)], briefs: [brief(1), brief(2)] });
+  const html = edition({ deeps: [deep(1), deep(2)], briefs: [brief(1), brief(2), brief(3)] });
   has(run(html).fix, /Too short/);
   assert.deepEqual(run(html.replace('<main>', '<main data-day="quiet">')).fix, []);
 });
@@ -106,17 +108,22 @@ test('Weak sourcing needs repair', () => {
 });
 
 test('Working notes need repair', () => {
-  has(run(edition().replace('</b> facta', '</b> We could not confirm this. facta')).fix, /could not confirm/);
+  const say = (s) => run(edition().replace('</b> facta', `</b> ${s} facta`)).fix;
+  has(say('We could not confirm this.'), /we could not/);
+  for (const s of ['Reuters could not verify the claim.', 'The sale was blocked by a court.', 'Ads appear in AI search results.', 'She said: “We found a bug.”']) {
+    assert.deepEqual(say(s), [], s);
+  }
 });
 
 test('A number that is not in the research notes needs repair', () => {
   has(run(edition(), { notes: 'It missed 85 percent.' }).fix, /number 47/);
-  assert.deepEqual(numbersIn('On 22 December 2026, GPT-6.3 cost $1,500.0 and 3.5% of 19–21 Dec'), ['1500', '3.5']);
+  assert.deepEqual(numbersIn('On 22 December 2026, GPT-6.3 cost $1,500.0 and 3.50% of 19–21 Dec'), [1500, 3.5]);
+  assert.deepEqual(numbersIn('22 and 23 December, 28 to 30 January, by Jan 10: 331–0, https://x.com/12/a'), [331]);
 });
 
 test('A repeat needs a new fact and a link to the earlier edition', () => {
-  const published = [{ edition: '2027-01-12', headline: 'Older words', links: [{ href: 'https://www.one.org/1/' }] }];
-  has(run(edition(), { published }).fix, /looks like "Older words" \(12 January 2027/);
+  const published = [{ edition: '2027-01-12', headline: 'Alphauno older words', links: [{ href: 'https://www.one.org/1/' }] }];
+  has(run(edition(), { published }).fix, /looks like "Alphauno older words" \(12 January 2027/);
   const link = (d, t = ' target="_top"') => `<a href="../../../?date=${d}"${t}>Earlier edition</a>`;
   const withLink = (a) => run(edition({ deeps: [deep(1, a), deep(2), deep(3)] }), { published });
   assert.deepEqual(withLink(link('2027-01-12')).fix, []);
@@ -128,6 +135,30 @@ test('A repeat needs a new fact and a link to the earlier edition', () => {
 test('Old facts cannot fill the top stories', () => {
   has(run(edition().replaceAll('data-date="2027-01-19"', 'data-date="2027-01-05"').replaceAll('>19 Jan<', '>5 Jan<')).fix, /last 3 days/);
   has(run(edition().replace('>19 Jan<', '>12 Jan<')).fix, /does not match/);
+});
+
+test('A shared background source alone does not make a repeat', () => {
+  const story = { headline: 'House rejects the defense bill rule', links: [{ href: 'https://sec.gov/10q' }, { href: 'https://youtube.com/watch?v=a' }] };
+  const old = (headline, href) => [{ edition: '2027-01-12', headline, links: [{ href }] }];
+  assert.equal(findRepeat(story, old('Nvidia filing confirms probes', 'https://sec.gov/10q')).strong, false);
+  assert.equal(findRepeat(story, old('Senate sends the defense bill back', 'https://sec.gov/10q')).strong, true);
+  assert.equal(findRepeat(story, old('Nvidia filing confirms probes', 'https://youtube.com/watch?v=b')), null);
+});
+
+test('A date label can be a range', () => {
+  for (const [label, day] of [['19–21 Dec', 20], ['19–21 Dec', 21], ['30 Dec – 2 Jan', 31], ['30 Dec – 2 Jan', 1], ['21 Dec · catch-up', 21]]) assert.ok(labelHasDay(label, day), label);
+  for (const [label, day] of [['19–21 Dec', 22], ['19 Dec', 20], ['30 Dec – 2 Jan', 5], ['19 and 25 Dec', 21]]) assert.ok(!labelHasDay(label, day), label);
+});
+
+test('The site itself is not a second source', () => {
+  has(run(edition().replace('https://two.com/1', 'https://joseph-robert-f.github.io/ai-news-digest/?date=2027-01-12')).fix, /links to 1 site/);
+});
+
+test('Every published edition has a file name that fits its date', async () => {
+  for (const e of await listEditions()) assert.ok(e.date && pathFitsDate(e.path, e.date), e.path);
+  assert.ok(!pathFitsDate(editionPath('2026-12-27'), '2026-12-26'));
+  assert.ok(!pathFitsDate(editionPath('2027-01-01'), '2026-01-01'));
+  assert.ok(pathFitsDate('2027/January/a/2027-01-01 AI News Digest Report.html', '2027-01-01'));
 });
 
 test('The reader reports unclosed tags and keeps correct pages clean', () => {

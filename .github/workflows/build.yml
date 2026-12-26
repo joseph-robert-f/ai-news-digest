@@ -36,6 +36,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Generate digests.json
+        run: node scripts/build-manifest.mjs
       # A blank, misdated or altered edition must not replace the live site. The
       # job does not fail, because edition-watch.yml sends the one alert.
       - name: Check the newest edition
@@ -48,8 +50,6 @@ jobs:
             echo "ok=false" >> "$GITHUB_OUTPUT"
             echo "::warning::The newest edition did not pass the check. The site was not deployed."
           fi
-      - name: Generate digests.json
-        run: node scripts/build-manifest.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

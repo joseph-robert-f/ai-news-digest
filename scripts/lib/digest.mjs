@@ -58,6 +58,14 @@ export function editionPath(iso) {
     `${d} ${MONTHS[m - 1]} AI News Digest Report.html`;
 }
 
+// The year folder and the file name must agree with the date in the title. The
+// file name starts with "D Month" or with the ISO date.
+export function pathFitsDate(path, iso) {
+  const [y, m, d] = iso.split('-').map(Number);
+  const parts = path.split('/');
+  return parts[0] === String(y) && (parts.at(-1).startsWith(`${d} ${MONTHS[m - 1]} `) || parts.at(-1).startsWith(`${iso} `));
+}
+
 // ---------------------------------------------------------------- HTML
 
 const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link',
@@ -91,6 +99,8 @@ export function parseHtml(html) {
     if (html.startsWith('<!--', lt)) {
       const end = html.indexOf('-->', lt + 4);
       if (end < 0) { errors.push('A comment is not closed'); break; }
+      // Browsers end these comments earlier than "-->", so text can escape from them.
+      if (/^<!--(?:-?>)|--!>/.test(html.slice(lt, end + 3))) errors.push('A comment has a form that browsers read differently');
       i = end + 3;
       continue;
     }
@@ -109,14 +119,14 @@ export function parseHtml(html) {
     }
     const attrs = {};
     for (const a of m[3].matchAll(/([^\s=>\/"']+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?/g)) {
-      attrs[a[1].toLowerCase()] = decode(a[2] ?? a[3] ?? a[4] ?? '');
+      attrs[a[1].toLowerCase()] ??= decode(a[2] ?? a[3] ?? a[4] ?? '');
     }
     const node = { tag, attrs, children: [] };
     top().children.push(node);
     if (VOID.has(tag)) continue;
     if (RAW.has(tag)) {
       const rest = html.slice(i);
-      const end = rest.search(new RegExp(`</${tag}\\s*>`, 'i'));
+      const end = rest.search(new RegExp(`</${tag}(?=[\\s/>])`, 'i'));
       if (end < 0) { errors.push(`<${tag}> is not closed`); node.children.push({ text: rest }); break; }
       node.children.push({ text: rest.slice(0, end) });
       i += end + rest.slice(end).indexOf('>') + 1;
@@ -221,7 +231,8 @@ export async function publishedStories({ root = ROOT, before, days }) {
 export function normalUrl(href) {
   try {
     const u = new URL(href);
-    return (u.hostname.replace(/^www\./, '') + u.pathname.replace(/\/+$/, '')).toLowerCase();
+    for (const k of [...u.searchParams.keys()]) if (/^(utm_|ref$|source$)/.test(k)) u.searchParams.delete(k);
+    return (u.hostname.replace(/^www\./, '') + u.pathname.replace(/\/+$/, '') + u.search).toLowerCase();
   } catch { return ''; }
 }
 export const hostOf = (href) => { try { return new URL(href).hostname.replace(/^www\./, '').toLowerCase(); } catch { return ''; } };
@@ -248,7 +259,7 @@ export function findRepeat(story, published) {
     const score = both.length / Math.max(1, Math.min(terms.size, old.size));
     if (!shared.length && !(both.length >= 3 && score >= 0.5)) continue;
     const rank = shared.length + score;
-    if (!best || rank >= best.rank) best = { rank, strong: shared.length > 0 || score >= 0.6, story: p, why: shared.length ? `same source ${shared[0]}` : `same subject: ${both.join(', ')}` };
+    if (!best || rank >= best.rank) best = { rank, strong: shared.length ? both.length > 0 : score >= 0.6, story: p, why: shared.length ? `same source ${shared[0]}` : `same subject: ${both.join(', ')}` };
   }
   return best;
 }
