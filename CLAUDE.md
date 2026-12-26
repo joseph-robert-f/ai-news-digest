@@ -41,7 +41,9 @@ Work from facts to text. Do all the research before you write.
    readers as deep stories, and four to six others as briefs. At least two deep
    stories need a fact from the last three days. If an earlier edition missed a
    large story, cover it now and write "catch-up" in its date label.
-5. **Research each deep story with at least three more searches:** the primary
+5. **Research each deep story.** First run
+   `node scripts/published-stories.mjs --days 60 --find "word"` with its main words, to
+   see what earlier editions said. Then make at least three more searches: the primary
    source, independent reporting, and criticism or a response. Use the
    `extended` search mode here. Make one more search for each brief. A normal
    run makes 40 to 70 searches.
@@ -62,12 +64,13 @@ Work from facts to text. Do all the research before you write.
    Compare each number, name and date with your notes. Keep the limits of the
    source: "up to", "reported", "in one test", "if signed". Remove each sentence
    that your notes do not support.
-10. **Get an independent fact-check.** Start one new agent. Give it only the path
-    and the date of the edition, and tell it to read `docs/fact-check-prompt.md` and
-    do that task. Do not give it your notes or your opinion. Correct each problem
-    that has evidence, and add the source to your notes. If you do not agree with a
-    problem, search once more, then decide. If you cannot start an agent, do the task
-    yourself and say so in your report.
+10. **Get an independent fact-check.** Start one new agent, with the model that your
+    task prompt names for the fact-check. Give it only the path and the date of the
+    edition, and tell it to read `docs/fact-check-prompt.md` and do that task. Do not
+    give it your notes or your opinion. Correct each problem that has evidence, and add
+    the source to your notes. If you do not agree with a problem, search once more, then
+    decide. If you cannot start an agent, do the task yourself and say so in your
+    report.
 11. **Check it.** Run `node scripts/build-manifest.mjs`, then
     `node scripts/check-edition.mjs --notes /tmp/digest-notes.md --changed`.
     - `STOP`: the edition must not go live. Correct the problem. If you cannot,

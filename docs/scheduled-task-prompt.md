@@ -7,7 +7,9 @@ the task too.
 The steps, the format and the quality bar are in `CLAUDE.md`, so that the prompt
 and the guide cannot disagree.
 
-Schedule: 05:30 America/New_York, every day.
+Schedule: 05:30 America/New_York, every day. The models for the writer and for the
+fact-check are set in the task. The fact-check needs a stronger model than the writer:
+in a test on three editions, the writer's own model missed most of the serious errors.
 
 ## Prompt
 
