@@ -115,6 +115,12 @@ test('Working notes need repair', () => {
   }
 });
 
+test('A quotation that is not in the research notes needs repair', () => {
+  const html = edition().replace('</b> facta', '</b> Ruiz called it “a very bad decision”. facta');
+  has(run(html, { notes: '47 a very wrong decision' }).fix, /quotation is not in the research notes: “a very bad decision”/);
+  assert.ok(!run(html, { notes: '47 "A very\nbad decision," she said' }).fix.some((f) => /quotation/.test(f)));
+});
+
 test('A number that is not in the research notes needs repair', () => {
   has(run(edition(), { notes: 'It missed 85 percent.' }).fix, /number 47/);
   assert.deepEqual(numbersIn('On 22 December 2026, GPT-6.3 cost $1,500.0 and 3.50% of 19–21 Dec'), [1500, 3.5]);

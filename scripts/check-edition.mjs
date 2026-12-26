@@ -167,6 +167,11 @@ export function checkEdition({ html, path, template, today, expected, editions =
   if (notes !== undefined) {
     const known = new Set(numbersIn(notes));
     for (const n of numbersIn(prose)) if (!known.has(n)) fix.push(`The number ${n} is not in the research notes. Correct it from the source, or remove it`);
+    const plain = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+    const noted = plain(notes);
+    for (const [, quote] of prose.matchAll(/“([^”]+)”/g)) {
+      if (plain(quote).split(' ').length > 2 && !noted.includes(plain(quote))) fix.push(`This quotation is not in the research notes: “${quote.slice(0, 60)}”. Say it in your own words`);
+    }
   }
   return { stop: [...new Set(stop)], fix: [...new Set(fix)], note, words, ed };
 }

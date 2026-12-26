@@ -7,8 +7,7 @@ the task too.
 The steps, the format and the quality bar are in `CLAUDE.md`, so that the prompt
 and the guide cannot disagree.
 
-- **Model:** Claude Sonnet 5.6
-- **Schedule:** 05:30 America/New_York, every day
+Schedule: 05:30 America/New_York, every day.
 
 ## Prompt
 

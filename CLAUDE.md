@@ -28,13 +28,15 @@ Work from facts to text. Do all the research before you write.
    one `standard` search for each topic, with words such as "this week" or a date
    range:
    OpenAI; Anthropic; Google; Meta and xAI; Microsoft and Amazon; Nvidia and
-   chips; export controls and enforcement; Chinese labs; US policy and courts;
+   chips; new export control laws; export enforcement, such as the Entity List and smuggling
+   cases; Chinese labs; US policy and courts;
    EU and UK policy; funding and deals; AI safety incidents and evaluations;
    security; developer tools; research; two weekly AI news roundups; and each open
    item on the last watch list.
    Start your notes with one line for each topic: the largest event of the week,
    its date, and "published" or "new". A large event that is "new" is a candidate,
-   even if it is six days old.
+   even if it is six days old. If a topic search finds little, search for a named
+   event from the feeds or the roundups.
 4. **Choose.** Take the three stories that change a decision for the most
    readers as deep stories, and four to six others as briefs. At least two deep
    stories need a fact from the last three days. If an earlier edition missed a
@@ -50,7 +52,7 @@ Work from facts to text. Do all the research before you write.
    `/tmp/digest-notes.md`. For each fact, write the URL, the date, "opened" or
    "search only", and the words of the page or of the search result. Write the
    edition only from these notes. If two sources disagree on a number, find out
-   why, or name both.
+   why, or name both. If a source has no clear date, find its date or do not use it.
 8. **Write** the edition from `templates/digest-template.html`. Save it as
    `YEAR/Month/<Monday - Sunday>/D Month AI News Digest Report.html`, e.g.
    `2026/July/6 July - 12 July/6 July AI News Digest Report.html`.
@@ -65,6 +67,7 @@ Work from facts to text. Do all the research before you write.
     - `FIX`: repair the edition and check again, at most two times. Then publish
       it, and list what is left in your report.
     - `NOTE`: read it and decide.
+    Add a number or a quotation to the notes only if a source gives it.
     If you change the page after this, run the check again.
 11. **Commit to `main` and push.**
 
@@ -132,14 +135,17 @@ An example. The company and the facts are invented:
 - Every claim has a source link. A deep story links to at least two sites. Mark
   the primary source with "(primary)": the paper, filing, ruling or company post
   that the news is about, also when you could read only a search result for it.
+- Search results are summaries, and they change the words of a quotation. Use
+  quotation marks only for words that you read on a page you opened, or that two
+  search results from different sites give in the same words. In all other cases,
+  say it in your own words, without quotation marks.
 - Aggregators can lead you to a story. They cannot be its source.
 - Name who says it: "Reuters, citing two people", "the company says". Do not
   write a company's claim as a fact.
 - A story from the last 14 days needs a new fact and a link to the earlier
   edition: `<a href="../../../?date=YYYY-MM-DD" target="_top">19 December
   edition</a>`. Link only to an edition that covered the same story. Without a new
-  fact, drop it. If events prove an earlier edition
-  wrong, say so.
+  fact, drop it. If events prove an earlier edition wrong, say so.
 - Do not say "not covered before" unless `published-stories.mjs` shows it.
 - Do not write about your research on the page: no "could not confirm", no lists
   of rejected items. Put that in your report.
