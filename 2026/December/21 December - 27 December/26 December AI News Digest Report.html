@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- IMPORTANT: keep the date as "D Month YYYY" — the site reads it from here. -->
+  <title>AI News Digest &mdash; 26 December 2026</title>
+  <!-- One-line executive summary. The site uses this as the archive preview. -->
+  <meta name="description" content="Trump now says he will sign the AI chip-export bill, while Anthropic's Opus 5.6 and OpenAI's gated GPT-Ada set the year-end frontier-model tone.">
+  <style>
+    :root {
+      --ink: #17181c;
+      --muted: #6b7280;
+      --faint: #9aa1a9;
+      --line: #ececef;
+      --bg: #ffffff;
+      --panel: #fafafa;
+      --accent: #2563eb;
+      --maxw: 720px;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: var(--maxw); margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+
+    .masthead { margin-bottom: 2.25rem; }
+    .eyebrow {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem;
+    }
+    .masthead h1 {
+      font-size: 2rem; font-weight: 700; letter-spacing: -0.02em;
+      margin: 0 0 0.6rem; line-height: 1.15;
+    }
+    .subline {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem;
+      color: var(--muted); font-size: 0.9rem;
+    }
+    .subline .dot { color: var(--faint); }
+    .readtime {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-weight: 600; color: var(--ink);
+      background: var(--panel); border: 1px solid var(--line);
+      padding: 0.12rem 0.55rem; border-radius: 999px; font-size: 0.82rem;
+    }
+
+    .glance {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: 12px; padding: 1.25rem 1.5rem 1.4rem; margin-bottom: 2.5rem;
+    }
+    .glance h2 {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted); margin: 0 0 0.85rem;
+    }
+    .bullets { margin: 0; padding: 0; list-style: none; counter-reset: g; }
+    .bullets li {
+      position: relative; padding-left: 2rem; margin-bottom: 0.7rem;
+      font-size: 0.98rem;
+    }
+    .bullets li:last-child { margin-bottom: 0; }
+    .bullets li::before {
+      counter-increment: g; content: counter(g);
+      position: absolute; left: 0; top: 0.05rem;
+      width: 1.4rem; height: 1.4rem; border-radius: 50%;
+      background: var(--accent); color: #fff;
+      font-size: 0.75rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .bullets li strong { font-weight: 700; }
+
+    .story { padding: 1.5rem 0; border-top: 1px solid var(--line); }
+    .story:first-of-type { border-top: none; padding-top: 0; }
+    .kicker { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem; }
+    .tag {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--accent);
+    }
+    .kicker .when { font-size: 0.78rem; color: var(--faint); }
+    .story h3 {
+      font-size: 1.18rem; font-weight: 700; letter-spacing: -0.01em;
+      margin: 0 0 0.5rem; line-height: 1.3;
+    }
+    .lead { margin: 0; font-size: 1rem; color: #2c2f36; }
+    .lead .wm { font-weight: 700; color: var(--ink); }
+
+    details { margin-top: 0.75rem; }
+    summary {
+      cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 0.35rem;
+      font-size: 0.82rem; font-weight: 600; color: var(--accent);
+      user-select: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "›"; transition: transform 0.15s ease; font-size: 1rem; }
+    details[open] summary::after { transform: rotate(90deg); }
+    .detail { padding-top: 0.6rem; color: #33363d; font-size: 0.95rem; }
+    .detail p { margin: 0 0 0.75rem; }
+    ul.sources { margin: 0.5rem 0 0; padding-left: 1.1rem; font-size: 0.85rem; color: var(--muted); }
+    ul.sources li { margin-bottom: 0.2rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    footer {
+      margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line);
+      color: var(--faint); font-size: 0.82rem;
+    }
+    @media (max-width: 480px) { main { padding: 2rem 1.15rem 3rem; } .masthead h1 { font-size: 1.6rem; } }
+  </style>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <div class="eyebrow">AI Executive Brief</div>
+    <h1>26 December 2026</h1>
+    <div class="subline">
+      <span class="readtime" id="readtime">&mdash; min read</span>
+      <span class="dot">&middot;</span>
+      <span>Latest AI news and noteworthy updates</span>
+    </div>
+  </header>
+
+  <section class="glance">
+    <h2>At a glance</h2>
+    <ol class="bullets" data-summary>
+      <li><strong>Chips:</strong> Trump says he will sign the export bill; no signature yet.</li>
+      <li><strong>Anthropic:</strong> Opus 5.6 and Sonnet 5.6 ship at flat prices, with a pretraining-research block.</li>
+      <li><strong>OpenAI:</strong> GPT-Ada goes to invite-only Voyager partners; GPT-6.2 Cyber is vetted-access.</li>
+      <li><strong>Markets:</strong> A reported $90B 2027 compute bill raises OpenAI IPO pressure.</li>
+      <li><strong>Open models:</strong> Nvidia's Nemotron Coalition targets open frontier models in 2027.</li>
+    </ol>
+  </section>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Policy</span><span class="when">24 Dec</span></div>
+    <h3>Trump now says he will sign the chip-export bill</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> The 25 December brief showed no signature; the President has now said publicly he will sign, so plan for new licensing oversight and a Beijing response in early 2027.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>New since the 24 December brief ("We'll see"): on 24 December Trump said the bill "can cause lots of problems but I'm going to sign it." The Export Controls Modernization Act passed both chambers unanimously and bundles the AI Overwatch, Chip Security and MATCH Acts. Beijing has threatened countermeasures. No signature was reported as of this brief.</p>
+        <ul class="sources"><li><a href="https://www.upi.com/Top_News/US/2026/12/24/trump-will-sign-export-control-bill/7491798143013">UPI: Trump says he will sign AI chip export control bill</a></li><li><a href="https://abcnews.com/Politics/trump-hell-sign-chip-export-control-bill-congress/story?id=139175009">ABC News: Trump says he'll sign chip export control bill</a></li><li><a href="https://www.yahoo.com/news/articles/trump-sign-chip-export-controls-175733438.html">Yahoo: Trump to sign bill restricting China's access to AI chips</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Models</span><span class="when">21 Dec (catch-up)</span></div>
+    <h3>Anthropic ships Opus 5.6 and Sonnet 5.6, with a pretraining-research block</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Prices are flat, but Opus 5.6 redirects LLM-pretraining requests to Opus 5.5 — a lab-imposed capability limit that rivals, including Nvidia, are already criticizing.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Opus 5.6 is $4/$20 per million tokens and Sonnet 5.6 is $2/$10. A classifier on Opus 5.6 reroutes pretraining-research requests (data, tokenizers, architectures, optimizers, scaling); Anthropic says it affects under 0.1% of sessions. Benchmark figures (FrontierCode 2.0: 57.6% and 52.1%) are Anthropic's own. Coverage of the exact exemption terms for internal models is contested and not confirmed by a primary source.</p>
+        <ul class="sources"><li><a href="https://siliconangle.com/2026/12/21/anthropic-ships-claude-opus-5-6-and-sonnet-5-6-amid-backlash-over-its-pretraining-block/">SiliconANGLE: Anthropic ships Claude Opus 5.6 and Sonnet 5.6 amid backlash</a></li><li><a href="https://thenewstack.io/anthropic-opus-sonnet-5-6/">The New Stack: Anthropic Opus and Sonnet 5.6</a></li><li><a href="https://www.testingcatalog.com/anthropic-launches-claude-opus-5-6-and-sonnet-5-6/">TestingCatalog: Anthropic launches Claude Opus 5.6 and Sonnet 5.6</a></li><li><a href="https://thenextweb.com/news/anthropic-claude-pretraining-research-block-next-opus">TNW: Anthropic's next Opus will refuse pretraining research</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Models</span><span class="when">21 Dec (catch-up)</span></div>
+    <h3>OpenAI gates GPT-Ada behind invite-only "Voyager" and ships GPT-6.2 Cyber to vetted users</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> The strongest models are moving to approval-based access; expect enterprise access to frontier capability to be negotiated, not bought off the shelf.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Voyager gives a small set of partners (reported: AMD, Shopify, Epic Games) early access to unreleased models, starting with GPT-Ada, via Codex, the API and partner platforms. Pricing is undisclosed; OpenAI has no public release date. The same day OpenAI launched GPT-6.2 Cyber, a vulnerability-research model limited to its approval-based Daybreak Red programme. Its ExploitBench numbers are vendor claims. OpenAI's own announcement was not found; this rests on secondary coverage.</p>
+        <ul class="sources"><li><a href="https://www.neowin.net/news/openai-introduces-gpt-ada-a-powerful-new-ai-model-you-cant-access-yet/">Neowin: OpenAI introduces GPT-Ada</a></li><li><a href="https://www.androidheadlines.com/2026/12/openai-launches-voyager-program-with-gpt-ada-ai-model-but-regular-chatgpt-users-cannot-touch-it.html">Android Headlines: OpenAI launches Voyager program</a></li><li><a href="https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html">The Hacker News: Anthropic and OpenAI launch new AI</a></li><li><a href="https://www.ibtimes.com/openai-anthropic-unveil-four-ai-models-3811159">IBTimes: OpenAI, Anthropic unveil four AI models</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Markets</span><span class="when">Recent report</span></div>
+    <h3>OpenAI's reported $90B 2027 compute bill raises IPO pressure</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Compute commitments, not demand, may set OpenAI's listing timetable — a signal for anyone depending on its pricing or long-term contracts.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>The Information reports at least $90B in 2027 compute payments (rising to $120–160B in 2028), against projected 2027 revenue of about $105B. Oracle contract payments reportedly begin June 2027. The original is paywalled; figures come from secondary coverage and are reports, not filings.</p>
+        <ul class="sources"><li><a href="https://thenextweb.com/news/openai-compute-bill-90-billion-2027-ipo">The Next Web: OpenAI faces a $90B compute bill in 2027</a></li><li><a href="https://dealroom.co/news/184655-openai-s-90b-compute-bill-in-2027-ramps-up-ipo-pressure/">Dealroom: OpenAI's $90B compute bill ramps up IPO pressure</a></li><li><a href="https://www.theinformation.com/articles/openai-wants-go-public-90-billion-compute-bill-may-force-hand">The Information: OpenAI wants to go public</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Research</span><span class="when">17 Dec (older)</span></div>
+    <h3>Anthropic publishes ~270 Claude-generated biology conjectures and offers up to $100M to test them</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> AI-as-hypothesis-generator is now backed with real grant money, but only a handful of leads have lab support and scientists are cool on it.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Open catalog from Claude agent teams working on public genome and protein data; reportedly four conjectures have preliminary lab support. The $100M is a ceiling; grants go to academic and nonprofit labs (reported $120K cash plus $100K credits per project). IFLScience reports a lukewarm scientific reception.</p>
+        <ul class="sources"><li><a href="https://stockanalysis.com/news/anthropic-claude-conjectures-biology-grants/">StockAnalysis: Anthropic offers up to $100M in grants</a></li><li><a href="https://www.iflscience.com/anthropic-publishes-hundreds-of-ai-generated-biological-conjectures-to-a-lukewarm-reception-among-scientists-85508">IFLScience: lukewarm reception among scientists</a></li><li><a href="https://techtimes.com/articles/332744/20261218/anthropic-posts-270-claude-biology-conjectures-only-four-have-lab-support-three-older-models.htm">Tech Times: 270 conjectures, only four have lab support</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Chips</span><span class="when">15 Dec (older)</span></div>
+    <h3>Nvidia paused four export-compliant China chips before the bill moved</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Even rule-compliant China sales are being paused on scrutiny alone, so treat China revenue and supply plans as at risk regardless of the bill's final text.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>Reuters-sourced reports say Nvidia halted the L20, RTX Pro 5000, 5500 and 6000D for Chinese customers, with no stated reason or duration. Context: in November Nvidia said it had stopped shipping H200s to China.</p>
+        <ul class="sources"><li><a href="https://scmp.com/tech/tech-war/article/3378176/nvidia-halts-shipments-four-ai-chip-models-china-amid-us-export-scrutiny-sources">SCMP: Nvidia halts shipments of four AI chip models to China</a></li><li><a href="https://www.ibtimes.com/nvidia-suspends-ai-chip-shipments-china-3810904">IBTimes: Nvidia suspends AI chip shipments to China</a></li><li><a href="https://www.zawya.com/en/special-coverage/nvidia-halts-china-shipments-of-several-ai-chips-that-meet-us-export-rules-sources-say-2942810">Zawya (Reuters): Nvidia halts China shipments</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <article class="story">
+    <div class="kicker"><span class="tag">Open models</span><span class="when">Ongoing</span></div>
+    <h3>Nvidia's Nemotron Coalition is building open frontier models; Nemotron 4 Super is due early 2027</h3>
+    <p class="lead"><span class="wm">Why it matters:</span> Nvidia is becoming a model supplier as well as a chip vendor, which gives enterprises a credible open-weights path outside the closed labs.</p>
+    <details>
+      <summary>Detail &amp; sources</summary>
+      <div class="detail">
+        <p>The coalition (Mistral, Perplexity, Cursor, Thinking Machines Lab and others) starts with a Mistral–Nvidia base model to be open-sourced. Nemotron 4 Super is first in the new family. Some aggregators describe a broader "frontier company" pivot; that framing was not confirmed by Nvidia sources.</p>
+        <ul class="sources"><li><a href="https://nvidianews.nvidia.com/news/nvidia-launches-nemotron-coalition-of-leading-global-ai-labs-to-advance-open-frontier-models">NVIDIA: Nemotron Coalition launch</a></li><li><a href="https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries">NVIDIA: Open models advance frontier for enterprises</a></li><li><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidias-nemoclaw-coalition-brings-eight-ai-labs-together-to-build-open-frontier-models">Tom's Hardware: Nvidia coalition brings eight labs together</a></li></ul>
+      </div>
+    </details>
+  </article>
+
+  <footer>Curated for a 5-minute read. Generated 26 December 2026. Quiet holiday news day: several items are catch-up from 15&ndash;22 December and are labelled as such.</footer>
+</main>
+
+<script>
+  // Reading time based on the skim surface (glance + headlines + leads),
+  // since the details are collapsed by default.
+  (function () {
+    var nodes = document.querySelectorAll('.bullets li, .story h3, .story .lead');
+    var text = Array.prototype.map.call(nodes, function (n) { return n.textContent; }).join(' ');
+    if (!text.trim()) text = document.body.textContent;
+    var words = (text.trim().match(/\S+/g) || []).length;
+    var mins = Math.max(1, Math.round(words / 220));
+    var el = document.getElementById('readtime');
+    if (el) el.textContent = mins + ' min read';
+  })();
+
+  // Open external (source) links in a new tab.
+  (function () {
+    Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
+      if (/^https?:$/.test(a.protocol) && a.origin !== location.origin) {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      }
+    });
+  })();
+</script>
+</body>
+</html>
