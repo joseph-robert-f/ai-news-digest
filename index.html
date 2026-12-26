@@ -89,16 +89,22 @@
     const params = new URLSearchParams(location.search);
     const wantPath = params.get('path');
     const wantDate = params.get('date');
-    let entry = list[0];
-    if (wantPath) entry = list.find((d) => d.path === wantPath) || entry;
-    else if (wantDate) entry = list.find((d) => d.date === wantDate) || entry;
+    const wanted = wantPath ? list.find((d) => d.path === wantPath)
+      : wantDate ? list.find((d) => d.date === wantDate) : null;
+    const entry = wanted || list[0];
 
     const url = encodePath(entry.path);
     frame.src = url;
     openNew.href = url;
+    // Editions are dated in US Eastern time.
+    const today = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit',
+    }).format(new Date());
     const isLatest = entry === list[0];
-    latestEl.innerHTML = (isLatest ? 'Latest &middot; ' : 'Showing &middot; ') +
-      '<strong>' + escapeHtml(formatDate(entry.date)) + '</strong>';
+    let label = isLatest ? 'Latest' : 'Showing';
+    if (!wanted && /^\d{4}-(0[1-9]|1[0-2])-\d{2}$/.test(wantDate || '')) label = 'No edition for ' + formatDate(wantDate) + ' \u00b7 Showing';
+    else if (isLatest && entry.date < today) label = 'No edition yet today \u00b7 Showing';
+    latestEl.innerHTML = escapeHtml(label) + ' &middot; <strong>' + escapeHtml(formatDate(entry.date)) + '</strong>';
     document.title = 'AI News Digest — ' + formatDate(entry.date);
     frame.addEventListener('load', () => {
       statusEl.style.display = 'none';

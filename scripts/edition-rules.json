@@ -1,0 +1,24 @@
+{
+  "checkAfter": "2026-12-26",
+  "visibleWords": { "min": 650, "max": 1100, "quietMin": 400 },
+  "glance": { "min": 4, "max": 5, "words": [12, 28] },
+  "deep": { "count": [3, 3], "quietCount": [1, 3], "words": [130, 210], "minSites": 2 },
+  "brief": { "count": [4, 6], "quietCount": [2, 6], "words": [35, 65] },
+  "watch": { "count": [2, 4] },
+  "headlineMaxWords": 14,
+  "descriptionMaxChars": 280,
+  "freshDays": 3,
+  "memoryDays": 14,
+  "weakSources": [
+    "aiuniversejournal.org", "aiweekly.co", "creati.ai", "cryptobriefing.com", "dataconomy.com",
+    "distillintelligence.com", "fourweekmba.com", "fxleaders.com", "i10x.ai", "kucoin.com",
+    "letsdatascience.com", "mlq.ai", "newslantern.com", "runtimewire.com", "superpowerdaily.com",
+    "techtimes.com", "tradingkey.com", "trendingaitools.com", "unite.ai"
+  ],
+  "workingNotes": [
+    "could not confirm", "could not verify", "could not open", "could not find", "did not open",
+    "did not verify", "in our sources", "this session", "search result", "search snippet",
+    "sourcing bar", "left out", "not covered in recent", "editor's note", "was blocked",
+    "check the primary", "we found", "we read", "i read", "i found", "i excluded"
+  ]
+}

@@ -1,0 +1,15 @@
+[
+  { "name": "Anthropic news", "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_news.xml", "quietDays": 14 },
+  { "name": "Anthropic research", "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_research.xml", "quietDays": 14 },
+  { "name": "Claude blog", "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_claude.xml", "quietDays": 14 },
+  { "name": "OpenAI", "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_openai_main.xml", "quietDays": 7 },
+  { "name": "Google developers", "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_google_ai.xml", "quietDays": 14 },
+  { "name": "Mistral", "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_mistral.xml", "quietDays": 30 },
+  { "name": "Cohere", "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_cohere.xml", "quietDays": 30 },
+  { "name": "DeepSeek", "url": "https://raw.githubusercontent.com/tedzards509/ai-blogs-rss/refs/heads/main/feeds/feed_deepseek_updates.xml", "quietDays": 45 },
+  { "name": "Qwen", "url": "https://raw.githubusercontent.com/tedzards509/ai-blogs-rss/refs/heads/main/feeds/feed_qwen.xml", "quietDays": 45 },
+  { "name": "Kimi", "url": "https://raw.githubusercontent.com/tedzards509/ai-blogs-rss/refs/heads/main/feeds/feed_kimi.xml", "quietDays": 45 },
+  { "name": "MiniMax", "url": "https://raw.githubusercontent.com/tedzards509/ai-blogs-rss/refs/heads/main/feeds/feed_minimax.xml", "quietDays": 45 },
+  { "name": "UK AI Security Institute", "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_aisi.xml", "quietDays": 45 },
+  { "name": "TLDR AI headlines (to find stories only, never a source)", "url": "https://raw.githubusercontent.com/alan-turing-institute/ai-rss-feeds/refs/heads/main/feeds/tldr-ai.xml", "quietDays": 7 }
+]

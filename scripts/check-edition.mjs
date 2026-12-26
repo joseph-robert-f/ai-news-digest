@@ -1,0 +1,210 @@
+#!/usr/bin/env node
+// Checks one edition before it goes live.
+//
+//   node scripts/check-edition.mjs                      newest edition, dated today (US Eastern)
+//   node scripts/check-edition.mjs <file> --date D      a given file and date
+//     --notes <file>   every number in the edition must also be in the research notes
+//     --changed        only the edition and digests.json may differ from origin/main
+//     --gate           deploy gate: only the problems that must stop an edition
+//
+// STOP problems mean the edition must not go live (exit 1).
+// FIX problems mean repair it, at most twice, then publish anyway (exit 2).
+// Limits and word lists are in scripts/edition-rules.json.
+
+import { execFileSync } from 'node:child_process';
+import { readFile } from 'node:fs/promises';
+import { join, relative, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import {
+  ROOT, daysBetween, easternNow, editionPath, find, findAll, findRepeat, hostOf, isIsoDate,
+  listEditions, longDate, publishedStories, rawText, readEdition, wordCount,
+} from './lib/digest.mjs';
+
+export const rules = JSON.parse(await readFile(join(ROOT, 'scripts/edition-rules.json'), 'utf8'));
+
+const PARTS = { happened: 'What happened', new: 'What is new', matters: 'Why it matters', other: 'Other side', watch: 'Watch' };
+const TAGS = new Set(['html', 'head', 'meta', 'title', 'style', 'body', 'main', 'header', 'footer', 'section',
+  'article', 'div', 'span', 'h1', 'h2', 'h3', 'p', 'ol', 'ul', 'li', 'a', 'b', 'strong', 'em', 'i', 'time', 'br', 'script']);
+const ATTRS = new Set(['class', 'id', 'lang', 'charset', 'name', 'content', 'href', 'target', 'rel', 'datetime',
+  'data-summary', 'data-kind', 'data-date', 'data-part', 'data-day']);
+const PLACEHOLDER = /example\.com|Sharp, specific headline|One-sentence summary of the single most|\bWho did what, with a number or date\b/i;
+const EARLIER = /^\.\.\/\.\.\/\.\.\/\?date=(\d{4}-\d{2}-\d{2})$/;
+
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const inRange = (n, [lo, hi]) => n >= lo && n <= hi;
+const code = (root, tag) => findAll(root, (n) => n.tag === tag).map((n) => rawText(n).replace(/\s+/g, ' ').trim());
+const proseOf = (story) => Object.values(story.parts).join(' ');
+
+export function visibleWords(ed) {
+  return wordCount([...ed.glance, ...ed.stories.map((s) => `${s.headline} ${proseOf(s)}`),
+    ...ed.watch.map((w) => w.text)].join(' '));
+}
+
+// Numbers a reader could rely on, without dates and model version numbers.
+export function numbersIn(text) {
+  const months = '(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*';
+  const clean = text
+    .replace(new RegExp(`\\b\\d{1,2}(?:\\s*[–-]\\s*\\d{1,2})?\\s+${months}\\b(?:\\s+\\d{4})?`, 'g'), ' ')
+    .replace(new RegExp(`\\b${months}\\s+\\d{4}\\b`, 'g'), ' ')
+    .replace(/\b20[2-3]\d\b/g, ' ');
+  return [...new Set([...clean.matchAll(/(?<![\p{L}\d.-])\d[\d,]*(?:\.\d+)?/gu)]
+    .map((m) => m[0].replace(/,/g, '').replace(/\.0+$/, '')))];
+}
+
+export function checkEdition({ html, path, template, today, expected, editions = [], published = [], notes, gate = false }) {
+  const stop = [];
+  const fix = [];
+  const note = [];
+  const ed = readEdition(html);
+  const tpl = readEdition(template);
+
+  // ------------------------------------------------ must not go live
+  stop.push(...ed.errors);
+  if (!/^AI News Digest — \d{1,2} [A-Z][a-z]+ \d{4}$/.test(ed.title) || !ed.date) {
+    stop.push(`The title must be "AI News Digest — D Month YYYY", not "${ed.title}"`);
+  } else {
+    if (expected && ed.date !== expected) stop.push(`The title says ${longDate(ed.date)}, but the edition is for ${longDate(expected)}`);
+    if (ed.date > today) stop.push(`The date ${longDate(ed.date)} is in the future`);
+    if (ed.heading !== longDate(ed.date)) stop.push(`The page heading "${ed.heading}" does not match the title date`);
+    // Older weeks that span two months sit under either month, so the month folder is free.
+    const place = (p) => p.split('/').filter((_, i) => i !== 1).join('/');
+    if (path && place(path) !== place(editionPath(ed.date))) stop.push(`The file must be saved as "${editionPath(ed.date)}"`);
+    const same = editions.filter((e) => e.date === ed.date && e.path !== path);
+    if (same.length) stop.push(`Another edition already has this date: ${same[0].path}`);
+  }
+  for (const tag of ['style', 'script']) {
+    if (JSON.stringify(code(ed.root, tag)) !== JSON.stringify(code(tpl.root, tag))) stop.push(`The <${tag}> code differs from the template`);
+  }
+  for (const n of findAll(ed.root, () => true)) {
+    if (!TAGS.has(n.tag)) stop.push(`<${n.tag}> is not allowed in an edition`);
+    for (const a of Object.keys(n.attrs)) if (!ATTRS.has(a) && !(n.tag === 'meta' && a === 'name')) stop.push(`The attribute "${a}" on <${n.tag}> is not allowed`);
+  }
+  for (const l of ed.links) if (!/^https:\/\/[^/\s]+\.[^/\s]+/.test(l.href) && !EARLIER.test(l.href)) stop.push(`This link is not a full https address: ${l.href}`);
+  if (PLACEHOLDER.test(html.replace(/<!--[\s\S]*?-->/g, ''))) stop.push('Template example text is still in the edition');
+  const words = visibleWords(ed);
+  if (!ed.stories.length || !ed.glance.length || words < 150) stop.push(`The page is blank or almost blank (${plural(words, 'visible word')})`);
+  if (gate) return { stop: [...new Set(stop)], fix, note, words, ed };
+
+  // ------------------------------------------------ repair, then publish
+  const v = rules.visibleWords;
+  const min = ed.quiet ? v.quietMin : v.min;
+  if (words < min) fix.push(`Too short: ${words} visible words, minimum ${min}${ed.quiet ? ' on a quiet day' : ''}. Add facts, not filler`);
+  if (words > v.max) fix.push(`Too long: ${words} visible words, maximum ${v.max}`);
+  if (!inRange(ed.glance.length, [rules.glance.min, rules.glance.max])) fix.push(`At a glance has ${plural(ed.glance.length, 'bullet')}; use ${rules.glance.min} or ${rules.glance.max}`);
+  ed.glance.forEach((g, i) => { if (!inRange(wordCount(g), rules.glance.words)) fix.push(`Glance bullet ${i + 1} has ${wordCount(g)} words; use ${rules.glance.words.join(' to ')}`); });
+  if (!ed.description) fix.push('The description is empty');
+  if (ed.description.length > rules.descriptionMaxChars) fix.push(`The description has ${ed.description.length} characters; the archive cuts it at ${rules.descriptionMaxChars}`);
+  if (!ed.footer.includes(ed.date ? longDate(ed.date) : '')) fix.push('The footer date does not match the title');
+
+  const deep = ed.stories.filter((s) => s.kind === 'deep');
+  const brief = ed.stories.filter((s) => s.kind === 'brief');
+  if (deep.length + brief.length !== ed.stories.length) fix.push('Every story needs data-kind="deep" or data-kind="brief"');
+  for (const [name, list, r] of [['deep stories', deep, rules.deep], ['briefs', brief, rules.brief]]) {
+    const range = ed.quiet ? r.quietCount : r.count;
+    if (!inRange(list.length, range)) fix.push(`There are ${list.length} ${name}; use ${range[0] === range[1] ? range[0] : range.join(' to ')}`);
+  }
+  if (!inRange(ed.watch.length, rules.watch.count)) fix.push(`The watch list has ${plural(ed.watch.length, 'item')}; use ${rules.watch.count.join(' to ')}`);
+  for (const w of ed.watch) {
+    if (!isIsoDate(w.date)) fix.push(`This watch item needs a <time datetime="YYYY-MM-DD">: ${w.text.slice(0, 60)}`);
+    else if (ed.date && w.date < ed.date) fix.push(`This watch item is in the past: ${w.text.slice(0, 60)}`);
+  }
+
+  let fresh = 0;
+  for (const s of ed.stories) {
+    const at = `"${s.headline.slice(0, 60)}"`;
+    const size = wordCount(`${s.headline} ${proseOf(s)}`);
+    const range = (s.kind === 'deep' ? rules.deep : rules.brief).words;
+    if (!inRange(size, range)) fix.push(`${at} has ${size} words; use ${range.join(' to ')}`);
+    if (wordCount(s.headline) > rules.headlineMaxWords) fix.push(`${at}: the headline has more than ${rules.headlineMaxWords} words`);
+    if (s.kind === 'deep') for (const [p, label] of Object.entries(PARTS)) if (wordCount(s.parts[p] || '') < wordCount(label) + 3) fix.push(`${at}: the part "${label}" is missing or empty`);
+    if (s.kind === 'brief' && !s.parts.brief) fix.push(`${at}: the text needs data-part="brief"`);
+
+    if (!s.when) fix.push(`${at}: no visible date`);
+    if (!isIsoDate(s.date)) fix.push(`${at}: data-date must be the date of the newest fact, YYYY-MM-DD`);
+    else if (ed.date) {
+      const [, m, d] = s.date.split('-').map(Number);
+      if (s.date > ed.date) fix.push(`${at}: data-date is after the edition date`);
+      if (!/ongoing/i.test(s.when) && !new RegExp(`\\b${d}\\b`).test(s.when)) fix.push(`${at}: the visible date "${s.when}" does not match data-date ${s.date}`);
+      if (s.kind === 'deep' && m && daysBetween(s.date, ed.date) <= rules.freshDays) fresh++;
+    }
+
+    const out = s.links.filter((l) => l.href.startsWith('https:'));
+    const sites = new Set(out.map((l) => hostOf(l.href)));
+    const need = s.kind === 'deep' ? rules.deep.minSites : 1;
+    if (sites.size < need) fix.push(`${at} links to ${plural(sites.size, 'site')}; use at least ${need}`);
+    for (const h of sites) if (rules.weakSources.some((w) => h === w || h.endsWith(`.${w}`))) fix.push(`${at}: replace the aggregator ${h} with the original report`);
+
+    const back = s.links.map((l) => EARLIER.exec(l.href)?.[1]).filter(Boolean);
+    for (const b of back) if (editions.length && !editions.some((e) => e.date === b)) fix.push(`${at}: there is no ${longDate(b)} edition to link to`);
+    if (s.links.some((l) => EARLIER.test(l.href) && l.target !== '_top')) fix.push(`${at}: add target="_top" to the link to the earlier edition`);
+    const repeat = back.length ? null : findRepeat(s, published);
+    if (repeat) {
+      const msg = `${at} looks like "${repeat.story.headline.slice(0, 60)}" (${longDate(repeat.story.edition)}; ${repeat.why})`;
+      if (repeat.strong) fix.push(`${msg}. Drop it, or state the new fact and link to ?date=${repeat.story.edition}`);
+      else note.push(`${msg}. Check that it is a different story`);
+    }
+  }
+  const needFresh = Math.min(2, deep.length);
+  if (deep.length && fresh < needFresh) fix.push(`Only ${fresh} of ${deep.length} deep stories have a fact from the last ${rules.freshDays} days; use at least ${needFresh}`);
+
+  const shown = [ed.description, ...ed.glance, ...ed.stories.map((s) => s.body), ...ed.watch.map((w) => w.text)].join('\n');
+  const lower = shown.toLowerCase().replace(/[’]/g, "'");
+  for (const p of rules.workingNotes) if (new RegExp(`\\b${p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`).test(lower)) fix.push(`Working note in the text: "${p}". Attribute the claim or drop it`);
+  if (notes !== undefined) {
+    const known = new Set(numbersIn(notes));
+    const prose = [ed.description, ...ed.glance, ...ed.stories.map((s) => `${s.headline} ${proseOf(s)}`), ...ed.watch.map((w) => w.text)].join('\n');
+    for (const n of numbersIn(prose)) if (!known.has(n)) fix.push(`The number ${n} is not in the research notes`);
+  }
+  return { stop: [...new Set(stop)], fix: [...new Set(fix)], note, words, ed };
+}
+
+function changedFiles(path) {
+  const git = (...a) => execFileSync('git', ['-C', ROOT, '-c', 'core.quotepath=off', ...a], { encoding: 'utf8' }).split('\n').filter(Boolean);
+  const files = new Set([...git('diff', '--name-only', 'origin/main'), ...git('ls-files', '--others', '--exclude-standard')]);
+  return [...files].filter((f) => f !== path && f !== 'digests.json');
+}
+
+async function main(argv) {
+  const opt = (name) => { const i = argv.indexOf(name); return i < 0 ? undefined : argv.splice(i, 2)[1]; };
+  const flag = (name) => { const i = argv.indexOf(name); return i >= 0 && !!argv.splice(i, 1); };
+  const root = resolve(opt('--root') || ROOT);
+  const notesFile = opt('--notes');
+  const date = opt('--date');
+  const gate = flag('--gate');
+  const changed = flag('--changed');
+  const today = date || easternNow().date;
+  const editions = await listEditions(root);
+  const template = await readFile(join(ROOT, 'templates/digest-template.html'), 'utf8');
+
+  if (gate) {
+    // The newest edition is the front page. An undated one can hide behind it, so check those too.
+    const newest = editions.at(-1);
+    const due = editions.filter((e) => !e.date || (e === newest && e.date > rules.checkAfter));
+    let bad = 0;
+    for (const e of due) {
+      const { stop } = checkEdition({ html: e.html, path: e.path, template, today, editions, gate });
+      console.log(`${e.path}: ${stop.length ? 'do not deploy' : 'OK'}`);
+      for (const m of stop) console.log(`STOP  ${m}`);
+      bad += stop.length;
+    }
+    if (!due.length) console.log(`No edition after ${rules.checkAfter}. Nothing to check.`);
+    return bad ? 1 : 0;
+  }
+
+  const path = argv[0] ? relative(root, resolve(argv[0])).split('\\').join('/') : editions.at(-1)?.path;
+  const html = editions.find((e) => e.path === path)?.html ?? await readFile(join(root, path), 'utf8');
+  const published = await publishedStories({ root, before: today, days: rules.memoryDays });
+  const result = checkEdition({
+    html, path, template, today, editions, published, expected: today,
+    notes: notesFile ? await readFile(notesFile, 'utf8') : undefined,
+  });
+  if (changed) for (const f of changedFiles(path)) result.stop.push(`This file must not change in a daily run: ${f}`);
+  console.log(`${path}: ${result.words} visible words, ${plural(result.ed.stories.length, 'story').replace('storys', 'stories')}`);
+  for (const [label, list] of [['STOP', result.stop], ['FIX', result.fix], ['NOTE', result.note]]) for (const m of list) console.log(`${label}  ${m}`);
+  if (!result.stop.length && !result.fix.length) console.log('OK');
+  return result.stop.length ? 1 : result.fix.length ? 2 : 0;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main(process.argv.slice(2)).then((c) => { process.exitCode = c; }, (e) => { console.error(`STOP  ${e.message}`); process.exitCode = 1; });
+}

@@ -19,31 +19,34 @@ and to render the archive.
 | `archive.html` | Browse every digest, grouped by month, newest first. |
 | `digests.json` | Generated manifest (date, title, path, summary for each digest). |
 | `scripts/build-manifest.mjs` | Regenerates `digests.json` from the digest HTML files. |
+| `scripts/published-stories.mjs` | Lists the stories of the last 14 days, so a run does not repeat one by accident. |
+| `scripts/lab-feeds.mjs` | Lists recent posts from the main AI labs (sources in `scripts/feeds.json`). |
+| `scripts/check-edition.mjs` | Checks an edition before it goes live (limits in `scripts/edition-rules.json`). |
 | `templates/digest-template.html` | Starting point for a new digest. |
-| `.github/workflows/build.yml` | On every push to `main`: regenerate the manifest and deploy to GitHub Pages. |
+| `docs/scheduled-task-prompt.md` | The prompt of the scheduled task that writes the daily digest. |
+| `.github/workflows/build.yml` | On every push to `main`: check the newest edition, regenerate the manifest and deploy to GitHub Pages. |
+| `.github/workflows/edition-watch.yml` | Opens one issue if today's edition is not on the live site by about 07:05 US Eastern. |
 
 The date for each digest is read from its `<title>` (`AI News Digest — D Month
 YYYY`), **not** from the file name — so naming never breaks the site. The
 archive preview comes from each file's `<meta name="description">`.
 
-## Design: built for a 5-minute executive skim
+## Design: a 3 to 5 minute executive read
 
 `templates/digest-template.html` is a minimalist "executive brief" layout:
 
-- **At a glance** — up to five one-line bullets: the whole day in ~30 seconds.
-- **Story cards** — a sharp headline plus a single *"Why it matters"* line.
-  Deeper context and sources live inside a collapsible **Detail & sources**
-  section, so the default view stays scannable.
-- An auto-computed **reading-time** badge (from the skim surface) keeps each
-  day honest against the 5-minute target.
+- **At a glance** — the whole day in about 30 seconds.
+- **Top stories** — three deep stories. Each says what happened, what is new, why
+  it matters, who disagrees and what to watch.
+- **In brief** — four to six short stories.
+- **Watch list** — the next events, with dates.
 
-Keep it tight: 5 glance bullets, ~5–8 story cards, one takeaway line each.
+All the text is visible, and each story ends with its sources. `CLAUDE.md` holds
+the lengths and the rules, so this file does not repeat them.
 
 The masthead reads **"Latest AI news and noteworthy updates"**. Keep story dates
 visible, mark continuing stories as "Ongoing", and label older background when
-useful. Select items for new or useful information rather than a strict 24-hour
-cutoff. This repository contains the template and authoring guides, but no daily
-news-generation routine; any external routine must follow this guidance too.
+useful.
 
 ## Adding a new digest (no PR needed)
 
@@ -53,10 +56,26 @@ news-generation routine; any external routine must follow this guidance too.
    `2026-06-16 …` is welcome but not required.)
 2. Fill in the content. **Make sure the `<title>` has the correct
    `D Month YYYY` date** — that is what the site sorts on.
-3. Commit straight to `main` and push.
+3. Run `node scripts/check-edition.mjs` and correct what it reports.
+4. Commit straight to `main` and push.
 
-That's it. The GitHub Action regenerates `digests.json` and redeploys, so the
-new digest becomes the front-page "latest" automatically.
+The GitHub Action regenerates `digests.json` and redeploys, so the new digest
+becomes the front-page "latest" automatically.
+
+## What stops a bad edition
+
+`check-edition.mjs` sorts problems into two groups:
+
+- **STOP:** a wrong or duplicate date, a blank page, or code that is not in the
+  template. The deploy uses the same check. If it fails, the live site stays as
+  it is, and `edition-watch.yml` tells you once.
+- **FIX:** a short page, too few sources, a repeat, an aggregator link, or a
+  number that is not in the research notes. The daily run repairs these at most
+  two times, then publishes.
+
+**When you change the style or script code in the template,** set `checkAfter` in
+`scripts/edition-rules.json` to the date of the newest edition. The check compares
+only later editions with the new template.
 
 ## One-time setup
 
@@ -77,6 +96,10 @@ node scripts/build-manifest.mjs
 The committed `digests.json` is also rebuilt in CI on every deploy, so editing
 it by hand is never necessary.
 
-To check the template and latest digest's editorial framing locally, run
-`node --test scripts/editorial-framing.test.mjs`. Pull requests run this check
-after rebuilding the manifest, without deploying the site.
+To run all the tests locally:
+
+```bash
+node --test scripts/*.test.mjs .github/scripts/*.test.mjs
+```
+
+Pull requests run these tests and the deploy check, without deploying the site.

@@ -17,5 +17,7 @@ jobs:
           node-version: 20
       - name: Rebuild manifest
         run: node scripts/build-manifest.mjs
-      - name: Check template and latest digest
-        run: node --test scripts/editorial-framing.test.mjs
+      - name: Check template, scripts and latest digest
+        run: node --test scripts/*.test.mjs .github/scripts/*.test.mjs
+      - name: Check that the newest edition can deploy
+        run: node scripts/check-edition.mjs --gate

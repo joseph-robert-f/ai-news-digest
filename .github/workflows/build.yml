@@ -29,11 +29,25 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      ok: ${{ steps.gate.outputs.ok }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      # A blank, misdated or altered edition must not replace the live site. The
+      # job does not fail, because edition-watch.yml sends the one alert.
+      - name: Check the newest edition
+        id: gate
+        shell: bash # turns on pipefail, so tee cannot hide a failed check
+        run: |
+          if node scripts/check-edition.mjs --gate | tee -a "$GITHUB_STEP_SUMMARY"; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::The newest edition did not pass the check. The site was not deployed."
+          fi
       - name: Generate digests.json
         run: node scripts/build-manifest.mjs
       - uses: actions/configure-pages@v5
@@ -43,6 +57,7 @@ jobs:
 
   deploy:
     needs: build
+    if: needs.build.outputs.ok == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

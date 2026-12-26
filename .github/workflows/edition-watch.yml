@@ -1,0 +1,35 @@
+name: Tell me if today's edition is missing
+
+# Looks at the live site once each morning. If today's edition is not there, it
+# opens one issue that names the repository owner, so GitHub sends one email.
+# It never closes an issue and never writes on a normal day, so a normal day
+# sends nothing.
+
+on:
+  schedule:
+    # 07:05 US Eastern in summer (11:05 UTC) and in winter (12:05 UTC). The
+    # script does nothing before 07:00 Eastern and opens only one issue a day.
+    - cron: "5 11 * * *"
+    - cron: "5 12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: edition-watch
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node .github/scripts/edition-watch.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SITE_URL: https://joseph-robert-f.github.io/ai-news-digest/

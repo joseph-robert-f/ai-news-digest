@@ -75,34 +75,30 @@
     }
     .bullets li strong { font-weight: 700; }
 
+    .section-title {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted); margin: 0 0 1.1rem;
+    }
+    .group { margin-bottom: 2.25rem; }
     .story { padding: 1.5rem 0; border-top: 1px solid var(--line); }
     .story:first-of-type { border-top: none; padding-top: 0; }
-    .kicker { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem; }
+    .kicker { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.4rem; }
     .tag {
       font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;
       text-transform: uppercase; color: var(--accent);
     }
-    .kicker .when { font-size: 0.78rem; color: var(--faint); }
-    .story h3 {
-      font-size: 1.18rem; font-weight: 700; letter-spacing: -0.01em;
-      margin: 0 0 0.5rem; line-height: 1.3;
-    }
-    .lead { margin: 0; font-size: 1rem; color: #2c2f36; }
-    .lead .wm { font-weight: 700; color: var(--ink); }
+    .kicker .when { font-size: 0.78rem; color: var(--muted); }
+    .story h3 { font-weight: 700; letter-spacing: -0.01em; margin: 0 0 0.6rem; line-height: 1.3; font-size: 1.05rem; }
+    .story[data-kind="deep"] h3 { font-size: 1.28rem; }
+    .story p { margin: 0 0 0.65rem; color: #2c2f36; }
+    .story p b { color: var(--ink); }
+    .story .sources { margin: 0; font-size: 0.82rem; color: var(--muted); }
 
-    details { margin-top: 0.75rem; }
-    summary {
-      cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 0.35rem;
-      font-size: 0.82rem; font-weight: 600; color: var(--accent);
-      user-select: none;
-    }
-    summary::-webkit-details-marker { display: none; }
-    summary::after { content: "›"; transition: transform 0.15s ease; font-size: 1rem; }
-    details[open] summary::after { transform: rotate(90deg); }
-    .detail { padding-top: 0.6rem; color: #33363d; font-size: 0.95rem; }
-    .detail p { margin: 0 0 0.75rem; }
-    ul.sources { margin: 0.5rem 0 0; padding-left: 1.1rem; font-size: 0.85rem; color: var(--muted); }
-    ul.sources li { margin-bottom: 0.2rem; }
+    .watchlist { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem 1.5rem; }
+    .watchlist ul { margin: 0; padding: 0; list-style: none; }
+    .watchlist li { margin-bottom: 0.6rem; font-size: 0.95rem; }
+    .watchlist li:last-child { margin-bottom: 0; }
+    .watchlist time { font-weight: 700; }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
@@ -125,45 +121,64 @@
     </div>
   </header>
 
-  <!-- The 5 things a busy exec needs. One line each. Keep it to five. -->
+  <!-- Lengths and rules: see CLAUDE.md. Check the finished page with scripts/check-edition.mjs.
+       Change only the text, links, dates and data-date values. Keep the style and script code as it is. -->
+  <!-- Quiet day only: change <main> to <main data-day="quiet">. -->
   <section class="glance">
     <h2>At a glance</h2>
     <ol class="bullets" data-summary>
-      <li><strong>Lead point.</strong> The single sentence that captures why it matters.</li>
-      <li><strong>Second point.</strong> One line.</li>
-      <li><strong>Third point.</strong> One line.</li>
-      <li><strong>Fourth point.</strong> One line.</li>
-      <li><strong>Fifth point.</strong> One line.</li>
+      <li><strong>Lead point.</strong> Who did what, with a number or date.</li>
+      <li><strong>Second point.</strong> Who did what, with a number or date.</li>
+      <li><strong>Third point.</strong> Who did what, with a number or date.</li>
+      <li><strong>Fourth point.</strong> Who did what, with a number or date.</li>
     </ol>
   </section>
 
-  <!-- One <article> per story. Headline + a single "why it matters" line up top;
-       bury depth and sources inside <details> so the default view stays skimmable. -->
-  <!-- Keep the story date visible in .when. Use "Ongoing" for continuing
-       stories and label older background explicitly when useful. -->
-  <article class="story">
-    <div class="kicker"><span class="tag">Company</span><span class="when">1 Jan</span></div>
-    <h3>Sharp, specific headline</h3>
-    <p class="lead"><span class="wm">Why it matters:</span> one or two sentences of executive takeaway &mdash; the decision or implication, not the play-by-play.</p>
-    <details>
-      <summary>Detail &amp; sources</summary>
-      <div class="detail">
-        <p>Optional deeper context for anyone who wants it.</p>
-        <ul class="sources">
-          <li><a href="https://example.com">Publication: article title</a></li>
-        </ul>
-      </div>
-    </details>
-  </article>
+  <section class="group">
+    <h2 class="section-title">Top stories</h2>
+
+    <!-- Three deep stories. data-date is the date of the newest fact. The visible date must agree with it.
+         Use "Ongoing" for continuing stories and label older background explicitly when useful. -->
+    <article class="story" data-kind="deep" data-date="2026-01-01">
+      <div class="kicker"><span class="tag">Topic</span><span class="when">1 Jan</span></div>
+      <h3>Sharp, specific headline</h3>
+      <p data-part="happened"><b>What happened:</b> Who, what and when, with at least two numbers, names or quotes.</p>
+      <!-- Follow-up story: <a href="../../../?date=2025-12-30" target="_top">30 December edition</a> -->
+      <p data-part="new"><b>What is new:</b> The fact that changed since the last edition, or "First coverage here."</p>
+      <p data-part="matters"><b>Why it matters:</b> The effect on a decision, a cost or a plan.</p>
+      <p data-part="other"><b>Other side:</b> Who disagrees, or what is still unknown.</p>
+      <p data-part="watch"><b>Watch:</b> The next event, with a date if one exists.</p>
+      <p class="sources">Sources: <a href="https://example.com/primary">Organization: document title</a> (primary) &middot; <a href="https://example.com/report">Publication: article title</a></p>
+    </article>
+  </section>
+
+  <section class="group">
+    <h2 class="section-title">In brief</h2>
+
+    <!-- Four to six briefs. One fact sentence, then one consequence sentence. -->
+    <article class="story" data-kind="brief" data-date="2026-01-01">
+      <div class="kicker"><span class="tag">Topic</span><span class="when">1 Jan</span></div>
+      <h3>Sharp, specific headline</h3>
+      <p data-part="brief">What happened, with a number or a name. What follows from it.</p>
+      <p class="sources">Source: <a href="https://example.com/report">Publication: article title</a></p>
+    </article>
+  </section>
+
+  <section class="watchlist">
+    <h2 class="section-title">Watch list</h2>
+    <ul>
+      <li><time datetime="2026-01-15">15 January:</time> The event, and what it decides.</li>
+      <li><time datetime="2026-01-20">20 January:</time> The event, and what it decides.</li>
+    </ul>
+  </section>
 
   <footer>Curated for a 5-minute read. Generated 1 January 2026.</footer>
 </main>
 
 <script>
-  // Reading time based on the skim surface (glance + headlines + leads),
-  // since the details are collapsed by default.
+  // Reading time covers all the text except tags, dates and source lists.
   (function () {
-    var nodes = document.querySelectorAll('.bullets li, .story h3, .story .lead');
+    var nodes = document.querySelectorAll('.bullets li, .story h3, .story [data-part], .watchlist li');
     var text = Array.prototype.map.call(nodes, function (n) { return n.textContent; }).join(' ');
     if (!text.trim()) text = document.body.textContent;
     var words = (text.trim().match(/\S+/g) || []).length;
