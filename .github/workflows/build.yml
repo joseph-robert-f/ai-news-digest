@@ -38,6 +38,11 @@ jobs:
           node-version: 20
       - name: Generate digests.json
         run: node scripts/build-manifest.mjs
+      # The RSS feed and the archive search are extras, so a fault in them must
+      # not stop an edition.
+      - name: Generate feed.xml and search.json
+        continue-on-error: true
+        run: node scripts/build-feed.mjs
       # A blank, misdated or altered edition must not replace the live site. The
       # job does not fail, because edition-watch.yml sends the one alert.
       - name: Check the newest edition
@@ -61,7 +66,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: https://joseph-robert-f.github.io/ai-news-digest/
+      url: https://cup-of-joe.net/
     steps:
       # GitHub Pages' backend intermittently fails a deploy ("Deployment failed,
       # try again later") or hangs in deployment_queued. Retry up to 3 times with

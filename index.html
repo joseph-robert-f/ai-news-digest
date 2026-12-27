@@ -4,6 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI News Digest</title>
+<meta name="description" content="A daily AI executive brief: what happened, why it matters and what to watch. A 3 to 5 minute read, with sources.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI News Digest">
+<meta property="og:title" content="AI News Digest">
+<meta property="og:description" content="A daily AI executive brief: what happened, why it matters and what to watch. A 3 to 5 minute read, with sources.">
+<meta property="og:image" content="https://cup-of-joe.net/assets/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI News Digest, a daily AI executive brief">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="./favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="./assets/icon-180.png">
+<link rel="alternate" type="application/rss+xml" title="AI News Digest" href="./feed.xml">
 <style>
   :root {
     --ink: #17181c;
@@ -32,7 +47,13 @@
     text-transform: uppercase; color: var(--accent);
   }
   .brand .name { font-size: 1.02rem; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .shown { display: flex; align-items: center; gap: 0.15rem; }
   .latest { color: var(--muted); font-size: 0.88rem; }
+  .step {
+    color: var(--muted); text-decoration: none; font-size: 1.15rem; line-height: 1;
+    padding: 0.3rem 0.55rem 0.4rem; border-radius: 7px;
+  }
+  .step:hover { color: var(--ink); background: #f4f5f7; }
   .latest strong { color: var(--ink); font-weight: 600; }
   nav { margin-left: auto; display: flex; align-items: center; gap: 0.4rem; }
   nav a, nav button {
@@ -40,6 +61,16 @@
     padding: 0.35rem 0.7rem; border-radius: 7px; background: none; border: 0; cursor: pointer;
   }
   nav a:hover, nav button:hover, nav button[aria-expanded="true"] { color: var(--ink); background: #f4f5f7; }
+  /* On a phone, the arrows go in the row of the menu, so that the bar has two rows. */
+  @media (max-width: 480px) {
+    header.bar { gap: 0.35rem 0.5rem; }
+    header.bar::after { content: ""; flex-basis: 100%; order: 1; }
+    .shown { display: contents; }
+    .step { order: 2; font-size: 1.3rem; padding: 0.2rem 0.7rem 0.35rem; }
+    nav { order: 3; gap: 0; }
+    nav a, nav button { padding: 0.35rem 0.5rem; }
+  }
+  @media (max-width: 359px) { .step { padding-inline: 0.45rem; } nav a, nav button { padding-inline: 0.3rem; } }
   .changes {
     max-height: 45vh; overflow: auto; padding: 0.75rem 1.25rem 0.85rem;
     background: #fafafa; border-bottom: 1px solid var(--line); font-size: 0.9rem; line-height: 1.5;
@@ -81,7 +112,11 @@
     <span class="eyebrow">AI Executive Brief</span>
     <span class="name">AI News Digest</span>
   </a>
-  <span class="latest" id="latest"></span>
+  <div class="shown">
+    <a class="step" id="older" rel="prev" hidden>&lsaquo;</a>
+    <span class="latest" id="latest"></span>
+    <a class="step" id="newer" rel="next" hidden>&rsaquo;</a>
+  </div>
   <nav>
     <button type="button" id="changes-open" aria-expanded="false" hidden>Changes</button>
     <a href="./archive.html">Archive</a>
@@ -196,6 +231,16 @@ function changesForEdition(changes, date) {
     else if (isLatest && entry.date < today) label = 'No edition yet today. Showing';
     latestEl.innerHTML = escapeHtml(label) + ' <strong>' + escapeHtml(formatDate(entry.date)) + '</strong>';
     document.title = 'AI News Digest — ' + formatDate(entry.date);
+    const step = (id, to, name) => {
+      if (!to) return;
+      const a = document.getElementById(id);
+      a.href = to === list[0] ? './' : './?date=' + to.date;
+      a.title = name + ' edition: ' + formatDate(to.date);
+      a.setAttribute('aria-label', a.title);
+      a.hidden = false;
+    };
+    step('older', list[list.indexOf(entry) + 1], 'Previous');
+    step('newer', list[list.indexOf(entry) - 1], 'Next');
     frame.addEventListener('load', () => {
       statusEl.style.display = 'none';
       // Source links should leave the site in a new tab, not load inside the

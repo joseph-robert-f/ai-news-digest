@@ -4,7 +4,7 @@ This repo is a small static website (GitHub Pages) that publishes a daily
 **AI executive brief**. The front page always shows the latest digest; every
 push to `main` rebuilds `digests.json` and redeploys the site.
 
-Live site: https://joseph-robert-f.github.io/ai-news-digest/
+Live site: https://cup-of-joe.net/
 
 ## Publishing rule (read this first)
 
@@ -249,7 +249,7 @@ topic:
 ## Repo map
 
 - `index.html` — front page; frames the latest digest (`?date=YYYY-MM-DD` deep links).
-- `archive.html` — browse all digests, grouped by month.
+- `archive.html` — browse all digests, grouped by month, and search them.
 - `digests.json` — generated manifest (date/title/path/summary).
 - `changes.json` — statements that are no longer true, for the strip on the front page.
 - `templates/digest-template.html` — the template for new digests.
@@ -261,6 +261,9 @@ topic:
 - `scripts/check-edition.mjs`, `scripts/edition-rules.json` — the edition check and its limits.
 - `scripts/lib/changes.mjs` — the check of `changes.json`, part of the edition check.
 - `scripts/build-manifest.mjs` — regenerates the manifest from digest `<title>`s.
+- `scripts/build-feed.mjs` — makes `feed.xml` (RSS) and `search.json` during the deploy.
+  A daily run does not run it, and the two files are not in git.
+- `assets/`, `favicon.ico` — the site icon and the picture for shared links.
 - `.github/workflows/build.yml` — check the newest edition, rebuild the manifest,
   deploy Pages on push to `main`.
 - `.github/workflows/edition-watch.yml` — opens one issue if today's edition is not

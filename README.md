@@ -3,8 +3,9 @@
 A small static website that surfaces the **latest AI news digest** on the front
 page, with a browsable archive of every past digest.
 
-**Live site:** https://joseph-robert-f.github.io/ai-news-digest/
-(after GitHub Pages is enabled — see [Setup](#one-time-setup) below)
+**Live site:** https://cup-of-joe.net/
+(the setup is in [One-time setup](#one-time-setup) and in
+[custom-domain-migration.md](custom-domain-migration.md))
 
 ## How it works
 
@@ -16,17 +17,19 @@ and to render the archive.
 | File | Purpose |
 | --- | --- |
 | `index.html` | Landing page — loads the **newest** digest in a frame. Supports `?date=YYYY-MM-DD` to deep-link a specific day. |
-| `archive.html` | Browse every digest, grouped by month, newest first. |
+| `archive.html` | Browse every digest, grouped by month, newest first. Search with the box or with `?q=chip+export`. |
 | `digests.json` | Generated manifest (date, title, path, summary for each digest). |
 | `changes.json` | Statements on the site that are no longer true, each with what is true now and a source. |
 | `scripts/build-manifest.mjs` | Regenerates `digests.json` from the digest HTML files. |
+| `scripts/build-feed.mjs` | Makes `feed.xml` (RSS, the newest 30 editions) and `search.json` (for the archive search). Only the deploy runs it. |
+| `assets/`, `favicon.ico` | The site icon and the picture that a shared link shows. |
 | `scripts/published-stories.mjs` | Lists the stories of the last 14 days, so a run does not repeat one by accident. |
 | `scripts/lab-feeds.mjs` | Lists recent posts from the main AI labs (sources in `scripts/feeds.json`). |
 | `scripts/hacker-news.mjs` | Lists the AI threads with the most points on Hacker News, and the first comments and replies of a thread. |
 | `scripts/check-edition.mjs` | Checks an edition before it goes live (limits in `scripts/edition-rules.json`). |
 | `templates/digest-template.html` | Starting point for a new digest. |
 | `docs/scheduled-task-prompt.md` | The prompt of the scheduled task that writes the daily digest. |
-| `.github/workflows/build.yml` | On every push to `main`: check the newest edition, regenerate the manifest and deploy to GitHub Pages. |
+| `.github/workflows/build.yml` | On every push to `main`: check the newest edition, regenerate the manifest, the feed and the search data, and deploy to GitHub Pages. |
 | `.github/workflows/edition-watch.yml` | Opens one issue if today's edition is not deployed by about 07:05 US Eastern. It reads GitHub's deploy records, because Cloudflare refuses automated visitors to the site. |
 
 The date for each digest is read from its `<title>` (`AI News Digest — D Month
@@ -103,7 +106,7 @@ With an older date, the deploy stops until the next edition.
 1. **Enable GitHub Pages:** repo **Settings → Pages → Build and deployment →
    Source: GitHub Actions**.
 2. Push to `main` (or run the workflow manually from the **Actions** tab). The
-   site deploys to https://joseph-robert-f.github.io/ai-news-digest/.
+   site deploys to https://cup-of-joe.net/.
 
 `main` has no branch protection, so direct commits work today — no PR workflow
 required.
@@ -113,6 +116,9 @@ required.
 ```bash
 node scripts/build-manifest.mjs
 ```
+
+To try the feed and the full search locally, also run `node scripts/build-feed.mjs`. Git
+ignores its two files. Without them, the search covers only titles and summaries.
 
 The committed `digests.json` is also rebuilt in CI on every deploy, so editing
 it by hand is never necessary.

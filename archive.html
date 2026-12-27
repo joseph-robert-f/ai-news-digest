@@ -4,6 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI News Digest &mdash; Archive</title>
+<meta name="description" content="Every edition of the daily AI executive brief, with search.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI News Digest">
+<meta property="og:title" content="AI News Digest: archive">
+<meta property="og:description" content="Every edition of the daily AI executive brief, with search.">
+<meta property="og:image" content="https://cup-of-joe.net/assets/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI News Digest, a daily AI executive brief">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="./favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="./assets/icon-180.png">
+<link rel="alternate" type="application/rss+xml" title="AI News Digest" href="./feed.xml">
 <style>
   :root {
     --ink: #17181c;
@@ -29,6 +44,17 @@
   .masthead h1 { font-size: 1.9rem; font-weight: 700; letter-spacing: -0.02em; margin: 0; }
   .masthead a.home { color: var(--accent); text-decoration: none; font-size: 0.88rem; font-weight: 500; }
   .masthead a.home:hover { text-decoration: underline; }
+  .masthead p { margin: 0.5rem 0 0; display: flex; justify-content: space-between; gap: 1rem; }
+  .search { margin-top: 1.5rem; }
+  .search input {
+    width: 100%; font: inherit; font-size: 1rem; color: var(--ink); background: #fff;
+    border: 1px solid #d5d7db; border-radius: 9px; padding: 0.6rem 0.85rem;
+  }
+  .search input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+  .search p { min-height: 1.4rem; margin: 0.4rem 0 0; color: var(--muted); font-size: 0.82rem; }
+  .hits { margin: 0.45rem 0 0; padding: 0 0 0 0.8rem; list-style: none; border-left: 2px solid var(--accent); font-size: 0.88rem; }
+  .hits li { padding: 0.12rem 0; }
+  [hidden] { display: none !important; }
   h2 {
     font-size: 0.74rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
     color: var(--muted); margin: 2.25rem 0 0.5rem; padding-bottom: 0.5rem;
@@ -59,9 +85,35 @@
 <header class="masthead">
   <div class="eyebrow">AI Executive Brief</div>
   <h1>Archive</h1>
-  <p style="margin:0.5rem 0 0;"><a class="home" href="./">&larr; Latest digest</a></p>
+  <p><a class="home" href="./">&larr; Latest digest</a><a class="home" href="./feed.xml">RSS feed</a></p>
 </header>
+<div class="search" role="search" id="search" hidden>
+  <input type="search" id="q" aria-label="Search the archive" placeholder="Search all editions, for example: chip export" autocomplete="off" spellcheck="false">
+  <p id="found" role="status"></p>
+</div>
 <div id="content"><div class="status">Loading&hellip;</div></div>
+<script id="search-logic">
+// These functions do not touch the page, so scripts/feed.test.mjs can test them.
+function plainText(s) {
+  return s.normalize('NFKD').replace(/\p{M}/gu, '').replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[\u2010-\u2015]/g, '-').toLowerCase();
+}
+// Every word of the query must start a word in the edition. Returns { date: [lines to show] }.
+// `lines` is search.json. Without it, the search still covers the titles and the summaries.
+function searchEditions(list, lines, query) {
+  const words = plainText(query).split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w))
+    .map((w) => new RegExp('(^|[^\\p{L}\\p{N}])' + w.replace(/[.*+?^${}()|[\]\\\/]/g, (c) => '\\' + c), 'u'));
+  const found = {};
+  if (!words.length) return found;
+  for (const d of list) {
+    const own = Object.hasOwn(lines, d.date) && Array.isArray(lines[d.date]) ? lines[d.date] : [];
+    const all = plainText([d.title, d.month, d.summary || '', ...own].join('\n'));
+    if (!words.every((w) => w.test(all))) continue;
+    const score = (s) => { const t = plainText(s); return words.filter((w) => w.test(t)).length; };
+    found[d.date] = own.map((s) => [score(s), s]).filter(([n]) => n).sort((a, b) => b[0] - a[0]).slice(0, 3).map(([, s]) => s);
+  }
+  return found;
+}
+</script>
 <script>
 (async function () {
   const content = document.getElementById('content');
@@ -95,23 +147,58 @@
     const html = groups.map((g) => {
       const items = g.items.map((d) => {
         const isNewest = d === list[0];
-        return '<li class="entry">' +
+        return '<li class="entry" data-date="' + escapeHtml(d.date) + '">' +
           '<a class="title" href="./?date=' + encodeURIComponent(d.date) + '">' +
             escapeHtml(d.title.replace(/^AI News Digest\s*[—–-]\s*/, '')) +
             (isNewest ? '<span class="badge">Latest</span>' : '') +
           '</a>' +
           '<div class="date">' + escapeHtml(formatDate(d.date)) + '</div>' +
           (d.summary ? '<div class="summary">' + escapeHtml(d.summary) + '</div>' : '') +
+          '<ul class="hits" hidden></ul>' +
           '<div class="actions"><a href="' + encodePath(d.path) + '" target="_blank" rel="noopener">Open standalone &#8599;</a></div>' +
         '</li>';
       }).join('');
-      return '<h2>' + escapeHtml(g.label) + '</h2><ul class="digests">' + items + '</ul>';
+      return '<section><h2>' + escapeHtml(g.label) + '</h2><ul class="digests">' + items + '</ul></section>';
     }).join('');
 
     content.innerHTML = html;
+    startSearch(list);
   } catch (err) {
     content.innerHTML = '<div class="status error">' +
       escapeHtml((err && err.message) ? err.message : String(err)) + '</div>';
+  }
+
+  function startSearch(list) {
+    const input = document.getElementById('q');
+    const status = document.getElementById('found');
+    let lines = null; // search.json, loaded when the reader first uses the search
+    let file = null;
+    const loadLines = () => file ??= fetch('./search.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
+      .then((data) => { lines = data && typeof data === 'object' ? data : {}; if (input.value.trim()) show(); });
+    const show = () => {
+      const query = input.value.trim();
+      const found = searchEditions(list, lines || {}, query);
+      const count = Object.keys(found).length;
+      for (const li of content.querySelectorAll('.entry')) {
+        const hits = found[li.dataset.date];
+        li.hidden = !!query && !hits;
+        const box = li.querySelector('.hits');
+        box.replaceChildren(...(hits || []).map((s) => Object.assign(document.createElement('li'), { textContent: s })));
+        box.hidden = !box.children.length;
+      }
+      for (const s of content.querySelectorAll('section')) s.hidden = !s.querySelector('.entry:not([hidden])');
+      status.textContent = !query ? '' : !lines ? 'Searching\u2026'
+        : count ? count + (count === 1 ? ' edition' : ' editions') + ' found'
+          : 'No edition found. The search covers headlines, summaries and the main points.';
+      const url = new URL(location.href);
+      if (query) url.searchParams.set('q', query); else url.searchParams.delete('q');
+      history.replaceState(null, '', url);
+    };
+    document.getElementById('search').hidden = false;
+    input.value = new URLSearchParams(location.search).get('q') || '';
+    input.addEventListener('focus', loadLines);
+    input.addEventListener('input', () => { loadLines(); show(); });
+    if (input.value.trim()) { loadLines(); show(); }
   }
 })();
 </script>
