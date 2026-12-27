@@ -26,7 +26,9 @@ const brief = (id) => `<article class="story" data-kind="brief" data-date="2027-
 <p class="sources">Source: <a href="https://three.com/${id}">Three: title</a></p>
 </article>`;
 
-function edition({ deeps = [1, 2, 3].map((i) => deep(i)), briefs = [1, 2, 3, 4].map(brief) } = {}) {
+const thread = (id, extra = '') => `<li><a href="https://news.ycombinator.com/item?id=${id}"><strong>Thread ${NAME[id]}</strong></a>: ${words(14)}. ${extra}412 points, 230 comments. <a href="https://four.com/${id}">Linked page</a></li>`;
+
+function edition({ threads = [1, 2, 3].map((i) => thread(i)), deeps = [1, 2, 3].map((i) => deep(i)), briefs = [1, 2, 3, 4].map(brief) } = {}) {
   const glance = Array.from({ length: 4 }, () => `<li><strong>Lead.</strong> ${words(18)}.</li>`).join('\n');
   return template
     .replace(/1 January 2026/g, '20 January 2027')
@@ -34,7 +36,8 @@ function edition({ deeps = [1, 2, 3].map((i) => deep(i)), briefs = [1, 2, 3, 4].
     .replace(/(<ol[^>]*>)[\s\S]*?(<\/ol>)/, `$1${glance}$2`)
     .replace(/<article[^>]*data-kind="deep"[\s\S]*?<\/article>/, deeps.join('\n'))
     .replace(/<article[^>]*data-kind="brief"[\s\S]*?<\/article>/, briefs.join('\n'))
-    .replace(/(<ul>)[\s\S]*?(<\/ul>)/, `$1<li><time datetime="2027-01-25">25 January:</time> A court hears the case. <a href="https://one.org/case">Court</a></li>
+    .replace(/(data-kind="hn">[\s\S]*?<ul>)[\s\S]*?(<\/ul>)/, `$1${threads.join('\n')}$2`)
+    .replace(/(<h2 class="section-title">Watch list<\/h2>\s*<ul>)[\s\S]*?(<\/ul>)/, `$1<li><time datetime="2027-01-25">25 January:</time> A court hears the case. <a href="https://one.org/case">Court</a></li>
 <li><time datetime="2027-02-01">1 February:</time> The rule starts. <a href="https://one.org/rule">Agency</a></li>$2`);
 }
 const run = (html, more = {}) => checkEdition({
@@ -44,7 +47,7 @@ const run = (html, more = {}) => checkEdition({
 const has = (list, re) => assert.ok(list.some((m) => re.test(m)), `expected ${re} in:\n${list.join('\n') || '(empty)'}`);
 
 test('A complete edition passes', () => {
-  const r = run(edition(), { notes: 'It missed 85 percent. The list has 47 firms.' });
+  const r = run(edition(), { notes: 'It missed 85 percent. The list has 47 firms. 412 points, 230 comments.' });
   assert.deepEqual(r.stop, []);
   assert.deepEqual(r.fix, []);
 });
@@ -187,4 +190,26 @@ test('The reader reports unclosed tags and keeps correct pages clean', () => {
 test('Weeks that span two months or years get the right folder', () => {
   assert.equal(editionPath('2027-01-01'), '2027/January/28 December - 3 January/1 January AI News Digest Report.html');
   assert.equal(editionPath('2026-12-26'), '2026/December/21 December - 27 December/26 December AI News Digest Report.html');
+});
+
+test('The Hacker News watch has its own rules', () => {
+  const fixes = (threads, more) => run(edition({ threads }), more).fix;
+  const three = [1, 2, 3].map((i) => thread(i));
+  assert.deepEqual(fixes(three), []);
+  has(fixes(three.slice(1)), /has 2 threads; use 3 to 5/);
+  has(fixes([...three.slice(1), thread(1).replace('item?id=1', 'news')]), /needs a link to/);
+  has(fixes([...three.slice(1), thread(1).replace('412 points, ', '')]), /points and comments/);
+  has(fixes([...three.slice(1), thread(1, `${words(30)}. `)]), /words; use 14 to 38/);
+  const old = (date, id) => ({ editions: [{ date, path: 'x', html: `<a href="https://news.ycombinator.com/item?id=${id}">` }] });
+  has(fixes(three, old('2027-01-19', 1)), /already in the 19 January 2027 edition/);
+  assert.deepEqual(fixes(three, old('2027-01-19', 11)), []);
+  assert.deepEqual(fixes(three, old('2026-12-19', 1)), []);
+});
+test('An edition without the Hacker News watch still passes, with a note', () => {
+  const r = run(edition().replace(/<div class="group">\s*<section class="watchlist" data-kind="hn">[\s\S]*?<\/section>\s*<\/div>/, ''));
+  assert.deepEqual([r.stop, r.fix, r.ed.hn.length, r.ed.watch.length], [[], [], 0, 2]);
+  has(r.note, /no Hacker News watch/);
+});
+test('A Hacker News thread cannot be the source of a story', () => {
+  has(run(edition().replace('https://three.com/1', 'https://news.ycombinator.com/item?id=9')).fix, /replace the aggregator news\.ycombinator\.com/);
 });

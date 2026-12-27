@@ -29,6 +29,7 @@ const TAGS = new Set(['html', 'head', 'meta', 'title', 'style', 'body', 'main', 
 const ATTRS = new Set(['class', 'id', 'lang', 'charset', 'name', 'content', 'href', 'target', 'rel', 'datetime',
   'data-summary', 'data-kind', 'data-date', 'data-part', 'data-day']);
 const PLACEHOLDER = /example\.com|Sharp, specific headline|One-sentence summary of the single most|\bWho did what, with a number or date\b/i;
+const THREAD = /^https:\/\/news\.ycombinator\.com\/item\?id=(\d+)$/;
 const EARLIER = /^\.\.\/\.\.\/\.\.\/\?date=(\d{4}-\d{2}-\d{2})$/;
 
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
@@ -36,6 +37,7 @@ const inRange = (n, [lo, hi]) => n >= lo && n <= hi;
 const code = (root, tag) => findAll(root, (n) => n.tag === tag).map((n) => rawText(n).replace(/\s+/g, ' ').trim());
 const proseOf = (story) => Object.values(story.parts).join(' ');
 
+// The Hacker News watch has its own limits, so it is not in this count.
 export function visibleWords(ed) {
   return wordCount([...ed.glance, ...ed.stories.map((s) => `${s.headline} ${proseOf(s)}`),
     ...ed.watch.map((w) => w.text)].join(' '));
@@ -123,6 +125,19 @@ export function checkEdition({ html, path, template, today, expected, editions =
     if (!w.links.some((l) => l.href.startsWith('https:'))) fix.push(`This watch item needs a source link: ${w.text.slice(0, 60)}`);
   }
 
+  if (!ed.hn.length) note.push('There is no Hacker News watch. Say in your report why');
+  else if (!inRange(ed.hn.length, rules.hn.count)) fix.push(`The Hacker News watch has ${plural(ed.hn.length, 'thread')}; use ${rules.hn.count.join(' to ')}`);
+  const recent = editions.filter((e) => ed.date && e.date && e.date < ed.date && daysBetween(e.date, ed.date) <= rules.memoryDays);
+  for (const t of ed.hn) {
+    const at = `Hacker News thread "${t.text.slice(0, 50)}"`;
+    const id = t.links.map((l) => THREAD.exec(l.href)?.[1]).find(Boolean);
+    if (!id) fix.push(`${at} needs a link to https://news.ycombinator.com/item?id=...`);
+    if (!inRange(wordCount(t.text), rules.hn.words)) fix.push(`${at} has ${wordCount(t.text)} words; use ${rules.hn.words.join(' to ')}`);
+    if (!/\d point/.test(t.text) || !/\d comment/.test(t.text)) fix.push(`${at} needs its points and comments`);
+    const shown = id && recent.find((e) => new RegExp(`item\\?id=${id}\\b`).test(e.html || ''));
+    if (shown) fix.push(`${at} was already in the ${longDate(shown.date)} edition; use a different thread`);
+  }
+
   let fresh = 0;
   for (const s of ed.stories) {
     const at = `"${s.headline.slice(0, 60)}"`;
@@ -162,7 +177,7 @@ export function checkEdition({ html, path, template, today, expected, editions =
   if (deep.length && fresh < needFresh) fix.push(`Only ${fresh} of ${deep.length} deep stories have a fact from the last ${rules.freshDays} days; use at least ${needFresh}`);
 
   // Source titles and quotes can hold these words for good reasons, so they are not scanned.
-  const prose = [ed.description, ...ed.glance, ...ed.stories.map((s) => `${s.headline} ${proseOf(s)}`), ...ed.watch.map((w) => w.text)].join('\n');
+  const prose = [ed.description, ...ed.glance, ...ed.stories.map((s) => `${s.headline} ${proseOf(s)}`), ...ed.watch.map((w) => w.text), ...ed.hn.map((t) => t.text)].join('\n');
   const lower = prose.replace(/“[^”]*”|"[^"]*"/g, ' ').toLowerCase().replace(/’/g, "'");
   for (const p of rules.workingNotes) if (new RegExp(`\\b${p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`).test(lower)) fix.push(`Working note in the text: "${p}". Attribute the claim or drop it`);
   if (notes !== undefined) {

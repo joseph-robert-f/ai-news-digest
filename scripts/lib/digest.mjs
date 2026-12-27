@@ -177,7 +177,8 @@ export function readEdition(html) {
     };
   });
   const list = find(root, (n) => n.tag === 'ol' && 'data-summary' in n.attrs);
-  const watch = find(root, (n) => hasClass(n, 'watchlist'));
+  const watch = find(root, (n) => hasClass(n, 'watchlist') && n.attrs['data-kind'] !== 'hn');
+  const hn = find(root, (n) => hasClass(n, 'watchlist') && n.attrs['data-kind'] === 'hn');
   const items = (n) => (n ? findAll(n, (x) => x.tag === 'li') : []);
   return {
     root, errors, title, stories,
@@ -190,6 +191,7 @@ export function readEdition(html) {
     watch: items(watch).map((n) => ({
       text: textOf(n), date: find(n, (x) => x.tag === 'time')?.attrs.datetime || '', links: links(n),
     })),
+    hn: items(hn).map((n) => ({ text: textOf(n), links: links(n) })),
     links: links(root),
   };
 }
