@@ -171,10 +171,12 @@ topic:
   change. A wrong line is worse than no line, so leave out a pair that is not clean.
 - "was" and "now" are about the same fact and the same speaker. One lab's plan does not
   replace a government's target. Do not use a price or a rank that moves each day.
-- "was" has one line for each edition that said it. Read that edition and give its main
-  claim fairly, with its limits.
-- "now" says who did what. "date" is the day of the event, "edition" is the edition that
-  reports it, and "source" is a link from that edition.
+- "was" has one line for each edition that said it in a headline, in At a glance or in
+  "Why it matters". An error of fact counts anywhere. Run `published-stories.mjs --days 60
+  --find "word"` to find them. Give the claim fairly, with its limits ("reportedly").
+- "now" says who did what. "date" is the day of the event. "edition" is the first edition
+  that reports it, and "source" is a link from that edition. If no edition reports it,
+  leave "edition" out and use the original report.
 - If the topic is in the file, do not make a new entry. Move the text of "now" to "was"
   with its edition, and write the new "now". Do this also when "now" is still correct but
   a newer event replaces it, such as "says he will sign" after the signature.

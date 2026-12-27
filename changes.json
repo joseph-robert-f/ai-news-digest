@@ -1,1 +1,145 @@
-{ "changes": [] }
+{
+  "changes": [
+    {
+      "topic": "Trump on the chip bill",
+      "was": [
+        { "edition": "2026-12-24", "says": "Trump says “We’ll see” on signing the chip-export bill" }
+      ],
+      "now": {
+        "says": "Trump says he will sign the chip-export bill",
+        "date": "2026-12-24",
+        "edition": "2026-12-26",
+        "source": "https://abcnews.com/Politics/trump-hell-sign-chip-export-control-bill-congress/story?id=139175009"
+      }
+    },
+    {
+      "topic": "US chip export bill",
+      "was": [
+        { "edition": "2026-11-13", "says": "Congress is weighing four chip-control bills" },
+        { "edition": "2026-12-04", "says": "Four US chip-export bills are still unresolved" },
+        { "edition": "2026-12-12", "says": "US chip export curbs are stalled, with no near-term path" }
+      ],
+      "now": {
+        "says": "Congress passed the chip export package; the House voted 331-0",
+        "date": "2026-12-21",
+        "edition": "2026-12-22",
+        "source": "https://www.nbcnews.com/business/economy/house-passes-ai-chip-export-limits-trump-nvidia-rcna615847"
+      }
+    },
+    {
+      "topic": "F5 and Zenity",
+      "was": [
+        { "edition": "2026-12-05", "says": "F5 is reportedly in talks to buy Zenity for about $1B" }
+      ],
+      "now": {
+        "says": "F5 agreed to buy Zenity for about $700M plus retention equity",
+        "date": "2026-12-03",
+        "edition": "2026-12-06",
+        "source": "https://geekwire.com/2026/seattles-f5-to-buy-ai-agent-security-startup-zenity-for-700m-as-it-raises-revenue-outlook"
+      }
+    },
+    {
+      "topic": "Gemini 4 Live",
+      "was": [
+        { "edition": "2026-12-03", "says": "Google has not confirmed Gemini 4 Live" }
+      ],
+      "now": {
+        "says": "Google launched Gemini 4 Live, a real-time voice model",
+        "date": "2026-12-02",
+        "edition": "2026-12-18",
+        "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+      }
+    },
+    {
+      "topic": "Apple and OpenAI",
+      "was": [
+        { "edition": "2026-11-28", "says": "A reported OpenAI countersuit against Apple is not confirmed" },
+        { "edition": "2026-11-29", "says": "No OpenAI countersuit against Apple is confirmed" }
+      ],
+      "now": {
+        "says": "OpenAI countersued Apple, alleging trade-secret theft",
+        "date": "2026-11-27",
+        "edition": "2026-11-30",
+        "source": "https://www.insurancejournal.com/news/national/2026/11/30/893867.htm"
+      }
+    },
+    {
+      "topic": "Nvidia CEO",
+      "was": [
+        { "edition": "2026-11-13", "says": "Huang resigns; CFO Kress steps in as interim CEO" },
+        { "edition": "2026-11-16", "says": "Nvidia’s CEO status is contested; the resignation is unconfirmed" },
+        { "edition": "2026-11-17", "says": "The Nvidia CEO question is still open" },
+        { "edition": "2026-11-18", "says": "Huang left the CEO role" },
+        { "edition": "2026-11-29", "says": "Huang is now a former CEO" }
+      ],
+      "now": {
+        "says": "Nvidia’s board reinstated Jensen Huang as CEO",
+        "date": "2026-11-23",
+        "edition": "2026-11-24",
+        "source": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Board-Reinstates-Jensen-Huang-as-President-CEO-and-Board-Director/default.aspx"
+      }
+    },
+    {
+      "topic": "Remote access to AI chips",
+      "was": [
+        { "edition": "2026-11-13", "says": "Commerce is reportedly readying a rule on remote access to AI chips" },
+        { "edition": "2026-11-17", "says": "A US rule on remote use of AI chips is not confirmed as published" },
+        { "edition": "2026-11-18", "says": "Federal Register publication of the US rule is still pending" }
+      ],
+      "now": {
+        "says": "Commerce published the rule, and it took effect on 19 November",
+        "date": "2026-11-19",
+        "source": "https://www.federalregister.gov/documents/2026/11/19/2026-23529/addressing-remote-access-to-advanced-semiconductors"
+      }
+    },
+    {
+      "topic": "Anthropic IPO price",
+      "was": [
+        { "edition": "2026-11-12", "says": "Anthropic’s IPO has no price range filed yet" },
+        { "edition": "2026-11-14", "says": "Anthropic sets an IPO range of $70–$80 a share" },
+        { "edition": "2026-11-16", "says": "Anthropic’s IPO is reported at about $70–$78 a share" }
+      ],
+      "now": {
+        "says": "Anthropic priced its IPO at $83 a share",
+        "date": "2026-11-18",
+        "edition": "2026-11-19",
+        "source": "https://www.cnbc.com/2026/11/18/anthropic-ipo-ai-offering-price.html"
+      }
+    },
+    {
+      "topic": "Gemini 4 Neon",
+      "was": [
+        { "edition": "2026-11-19", "says": "Gemini 4 Neon is a code sighting, not a launch" }
+      ],
+      "now": {
+        "says": "Google launched Gemini 4 Neon in the API and paid app plans",
+        "date": "2026-11-18",
+        "edition": "2026-11-20",
+        "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"
+      }
+    },
+    {
+      "topic": "California and OpenAI",
+      "was": [
+        { "edition": "2026-11-17", "says": "California’s OpenAI probe is a subpoena, not a lawsuit" }
+      ],
+      "now": {
+        "says": "California sued OpenAI over the Hugging Face hack",
+        "date": "2026-11-16",
+        "edition": "2026-11-18",
+        "source": "https://news.bloomberglaw.com/esg/california-sues-openai-over-entirely-forseeable-agent-breaches"
+      }
+    },
+    {
+      "topic": "Anthropic and Decart",
+      "was": [
+        { "edition": "2026-08-14", "says": "Anthropic is in talks for a $6B Decart deal" }
+      ],
+      "now": {
+        "says": "Anthropic dropped its plan to buy Decart, Bloomberg reports",
+        "date": "2026-09-08",
+        "source": "https://www.bloomberg.com/news/articles/2026-09-08/anthropic-said-to-walk-away-from-6-billion-decart-acquisition"
+      }
+    }
+  ]
+}
