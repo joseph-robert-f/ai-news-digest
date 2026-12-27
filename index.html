@@ -35,11 +35,38 @@
   .latest { color: var(--muted); font-size: 0.88rem; }
   .latest strong { color: var(--ink); font-weight: 600; }
   nav { margin-left: auto; display: flex; align-items: center; gap: 0.4rem; }
-  nav a {
-    color: var(--muted); text-decoration: none; font-size: 0.86rem; font-weight: 500;
-    padding: 0.35rem 0.7rem; border-radius: 7px;
+  nav a, nav button {
+    color: var(--muted); text-decoration: none; font: inherit; font-size: 0.86rem; font-weight: 500;
+    padding: 0.35rem 0.7rem; border-radius: 7px; background: none; border: 0; cursor: pointer;
   }
-  nav a:hover { color: var(--ink); background: #f4f5f7; }
+  nav a:hover, nav button:hover, nav button[aria-expanded="true"] { color: var(--ink); background: #f4f5f7; }
+  .changes {
+    max-height: 45vh; overflow: auto; padding: 0.75rem 1.25rem 0.85rem;
+    background: #fafafa; border-bottom: 1px solid var(--line); font-size: 0.9rem; line-height: 1.5;
+  }
+  .changes > div { max-width: 42rem; margin: 0 auto; }
+  .changes-head { display: flex; align-items: center; flex-wrap: wrap; gap: 0.3rem 0.6rem; }
+  .changes h2 {
+    margin: 0; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .changes input { font: inherit; color: var(--ink); border: 1px solid #d5d7db; border-radius: 6px; padding: 0.1rem 0.35rem; background: #fff; }
+  .changes button {
+    font: inherit; font-size: 0.82rem; color: var(--accent); background: none; border: 0;
+    padding: 0.25rem 0.4rem; border-radius: 6px; cursor: pointer;
+  }
+  .changes button:hover { background: #eef1f6; }
+  .changes-head button { margin-left: auto; }
+  #changes-more { margin-left: -0.4rem; }
+  .changes ul { list-style: none; margin: 0.15rem 0 0; padding: 0; }
+  .changes li { padding: 0.2rem 0; overflow-wrap: anywhere; }
+  .changes s { color: var(--muted); }
+  .changes li a { color: var(--accent); text-underline-offset: 2px; }
+  .changes .small { color: var(--muted); font-size: 0.8rem; margin: 0.3rem 0 0; }
+  .changes li .small { white-space: nowrap; }
+  .changes li .small a { color: var(--muted); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  [hidden] { display: none !important; }
   nav a.primary { color: var(--accent); }
   .frame-wrap { flex: 1; position: relative; }
   iframe { border: 0; width: 100%; height: 100%; position: absolute; inset: 0; background: var(--bg); }
@@ -55,14 +82,69 @@
   </a>
   <span class="latest" id="latest"></span>
   <nav>
+    <button type="button" id="changes-open" aria-expanded="false" aria-controls="changes" hidden>Changes</button>
     <a href="./archive.html">Archive</a>
     <a class="primary" id="open-new" href="#" target="_blank" rel="noopener">Open full &#8599;</a>
   </nav>
 </header>
+<section class="changes" id="changes" aria-labelledby="changes-title" hidden>
+  <div>
+    <div class="changes-head">
+      <h2 id="changes-title"></h2>
+      <span id="since-box" hidden><input type="date" id="since" aria-label="Date of your last visit"></span>
+      <button type="button" id="changes-close"></button>
+    </div>
+    <ul id="changes-list"></ul>
+    <button type="button" id="changes-more" hidden></button>
+    <p class="small" id="changes-note" hidden></p>
+  </div>
+</section>
 <div class="frame-wrap">
   <iframe id="frame" title="Digest"></iframe>
   <div class="status" id="status">Loading latest digest&hellip;</div>
 </div>
+<script id="changes-logic">
+// What changed after a reader read it. The data is in changes.json; the rules are in CLAUDE.md.
+// These functions do not touch the page, so scripts/changes.test.mjs can test them.
+
+// Only entries that the page can show. A bad entry must not hide the good ones.
+function usableChanges(data) {
+  const text = (s) => typeof s === 'string' && s.trim() !== '';
+  const day = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s);
+  return (data && Array.isArray(data.changes) ? data.changes : [])
+    .filter((c) => c && text(c.topic) && Array.isArray(c.was) && c.was.length > 0
+      && c.was.every((w) => w && text(w.says) && day(w.edition))
+      && c.now && text(c.now.says) && day(c.now.date) && text(c.now.source) && c.now.source.startsWith('https://')
+      && (c.now.edition === undefined || day(c.now.edition)))
+    .sort((a, b) => (a.now.date < b.now.date ? 1 : a.now.date > b.now.date ? -1 : 0));
+}
+// hasRead(date): did the reader read that edition? told: { topic: { says, on } }, what this strip
+// told the reader before, and with which latest edition. A line stays until the next edition.
+function changesForReader(changes, hasRead, told, latest) {
+  const lines = [];
+  for (const c of changes) {
+    const t = Object.hasOwn(told, c.topic) ? told[c.topic] : null;
+    if (t && t.says === c.now.says && t.on !== latest) continue;
+    let last = null;
+    for (const w of c.was) {
+      const known = hasRead(w.edition) || (t && t.says === w.says);
+      if (known && (!last || w.edition >= last.edition)) last = w;
+    }
+    if (!last) continue;
+    if (c.now.edition && c.now.edition > last.edition && hasRead(c.now.edition)) continue;
+    lines.push({ topic: c.topic, was: last.says, now: c.now });
+  }
+  return lines;
+}
+// For a reader without a record, who gives the date of the last visit.
+function changesSince(changes, date) {
+  return changesForReader(changes, (d) => d <= date, {}, '').filter((l) => l.now.date > date || (l.now.edition || '') > date);
+}
+function changesForEdition(changes, date) {
+  return changes.flatMap((c) => c.was.filter((w) => w.edition === date).slice(0, 1)
+    .map((w) => ({ topic: c.topic, was: w.says, now: c.now })));
+}
+</script>
 <script>
 (async function () {
   const statusEl = document.getElementById('status');
@@ -119,9 +201,121 @@
         });
       } catch (e) { /* cross-origin frame: leave links as-is */ }
     });
+    // A problem with the changes must never hide the edition.
+    showChanges(list, entry, isLatest, params.get('since')).catch((e) => console.warn('Changes:', e));
   } catch (err) {
     statusEl.className = 'status error';
     statusEl.textContent = (err && err.message) ? err.message : String(err);
+  }
+
+  async function showChanges(list, entry, isLatest, wantSince) {
+    const res = await fetch('./changes.json', { cache: 'no-cache' });
+    if (!res.ok) return;
+    const changes = usableChanges(await res.json());
+    if (!changes.length) return;
+
+    const KEY = 'digest-reading';
+    const READ_AFTER = 10; // seconds in view before an edition counts as read
+    const SHOW = 3;
+    const latest = list[0].date;
+    const oldest = list[list.length - 1].date;
+    const $ = (id) => document.getElementById(id);
+    const box = $('changes');
+
+    // The reading record stays in this browser. Without storage, only the panel works.
+    const load = () => {
+      let r = null;
+      try { r = JSON.parse(localStorage.getItem(KEY)); } catch (e) { /* no storage or a damaged record */ }
+      return {
+        read: r && Array.isArray(r.read) ? r.read.filter((d) => typeof d === 'string') : [],
+        told: r && r.told && typeof r.told === 'object' ? r.told : {},
+      };
+    };
+    const save = (change) => {
+      const r = load(); // read again, because another tab can have changed it
+      change(r);
+      r.read = [...new Set(r.read)].sort().slice(-400);
+      try { localStorage.setItem(KEY, JSON.stringify(r)); } catch (e) { /* no storage */ }
+    };
+    const record = load();
+    const before = record.read.filter((d) => d !== entry.date);
+
+    const base = isLatest
+      ? { title: 'Changed since you read it', lines: changesForReader(changes, (d) => before.includes(d), record.told, latest), close: 'Got it' }
+      : { lines: changesForEdition(changes, entry.date) };
+    if (!isLatest) base.title = 'This edition is out of date on ' + base.lines.length + (base.lines.length === 1 ? ' point' : ' points');
+    let view = 'base';
+    let all = false;
+    const shown = () => (all ? base.lines : base.lines.slice(0, SHOW));
+    const remember = (r, lines, on) => { for (const l of lines) r.told[l.topic] = { says: l.now.says, on }; };
+
+    const el = (tag, props, ...children) => { const n = Object.assign(document.createElement(tag), props); n.append(...children); return n; };
+    const dayMonth = (iso) => (iso.slice(0, 4) === latest.slice(0, 4) ? formatDate(iso).replace(/ \d{4}$/, '') : formatDate(iso));
+    const row = (l) => {
+      const hereNow = l.now.edition === entry.date;
+      const inList = l.now.edition && list.some((d) => d.date === l.now.edition);
+      const link = el('a', { href: inList ? './?date=' + l.now.edition : l.now.source, textContent: l.now.says });
+      if (!inList) { link.target = '_blank'; link.rel = 'noopener noreferrer'; }
+      if (hereNow) link.addEventListener('click', (e) => { e.preventDefault(); scrollToSource(l.now.source); });
+      const source = el('a', { href: l.now.source, target: '_blank', rel: 'noopener noreferrer', textContent: 'source' });
+      source.setAttribute('aria-label', 'Source for ' + l.topic);
+      return el('li', {}, el('strong', { textContent: l.topic + ': ' }),
+        el('span', { className: 'sr', textContent: 'before: ' }), el('s', { textContent: l.was }),
+        el('span', { ariaHidden: 'true', textContent: ' \u2192 ' }), el('span', { className: 'sr', textContent: ' now: ' }), link,
+        ' ', el('span', { className: 'small' }, dayMonth(l.now.date) + (inList ? ' \u00b7 ' : ''), ...(inList ? [source] : [])));
+    };
+    const scrollToSource = (href) => {
+      try {
+        const doc = frame.contentDocument;
+        const hit = [...doc.querySelectorAll('a[href]')].find((a) => a.href === new URL(href).href);
+        (hit ? hit.closest('article, li') || hit : doc.body).scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } catch (e) { /* the frame is not ready */ }
+    };
+
+    const since = $('since');
+    since.min = oldest;
+    since.max = latest;
+    const goodSince = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d || '') && d >= oldest && d <= latest;
+    const monthAgo = new Date(Date.parse(latest) - 30 * 864e5).toISOString().slice(0, 10);
+    since.value = goodSince(wantSince) ? wantSince
+      : before.filter((d) => d < latest && goodSince(d)).sort().at(-1) || (monthAgo > oldest ? monthAgo : oldest);
+
+    const render = () => {
+      const panel = view === 'panel';
+      let lines = panel ? [] : shown();
+      if (panel && goodSince(since.value)) lines = changesSince(changes, since.value);
+      $('changes-title').textContent = panel ? 'Changed since' : base.title;
+      $('since-box').hidden = !panel;
+      $('changes-close').hidden = !panel && !base.close;
+      $('changes-close').textContent = panel ? 'Close' : base.close || '';
+      $('changes-list').replaceChildren(...lines.map(row));
+      const more = panel ? 0 : base.lines.length - lines.length;
+      $('changes-more').hidden = !more;
+      $('changes-more').textContent = 'Show ' + more + ' more';
+      $('changes-note').hidden = !panel;
+      $('changes-note').textContent = (panel && !goodSince(since.value) ? 'Choose a date from ' + formatDate(oldest) + ' to ' + formatDate(latest) + '. '
+        : lines.length ? '' : 'No change is recorded for the editions up to that date. ') + 'Your reading record stays in this browser.';
+      $('changes-open').setAttribute('aria-expanded', String(panel));
+      box.hidden = !panel && !base.lines.length;
+    };
+    $('changes-open').hidden = false;
+    $('changes-open').addEventListener('click', () => { view = view === 'panel' ? 'base' : 'panel'; render(); if (view === 'panel') since.focus(); });
+    $('changes-more').addEventListener('click', () => { all = true; render(); });
+    since.addEventListener('change', render);
+    $('changes-close').addEventListener('click', () => {
+      if (view === 'panel') { view = 'base'; $('changes-open').focus(); } else { save((r) => remember(r, base.lines, '')); base.lines = []; $('changes-open').focus(); }
+      render();
+    });
+    if (goodSince(wantSince)) view = 'panel';
+    render();
+
+    let left = READ_AFTER;
+    const timer = setInterval(() => {
+      if (document.visibilityState !== 'visible' || --left > 0) return;
+      clearInterval(timer);
+      // The note on an old edition is final. The strip stays until the next edition.
+      save((r) => { r.read.push(entry.date); if (view === 'base') remember(r, shown(), isLatest ? latest : ''); });
+    }, 1000);
   }
 })();
 </script>

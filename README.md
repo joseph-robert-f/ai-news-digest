@@ -18,6 +18,7 @@ and to render the archive.
 | `index.html` | Landing page — loads the **newest** digest in a frame. Supports `?date=YYYY-MM-DD` to deep-link a specific day. |
 | `archive.html` | Browse every digest, grouped by month, newest first. |
 | `digests.json` | Generated manifest (date, title, path, summary for each digest). |
+| `changes.json` | Statements on the site that are no longer true, each with what is true now and a source. |
 | `scripts/build-manifest.mjs` | Regenerates `digests.json` from the digest HTML files. |
 | `scripts/published-stories.mjs` | Lists the stories of the last 14 days, so a run does not repeat one by accident. |
 | `scripts/lab-feeds.mjs` | Lists recent posts from the main AI labs (sources in `scripts/feeds.json`). |
@@ -50,6 +51,22 @@ the lengths and the rules, so this file does not repeat them.
 The masthead reads **"Latest AI news and noteworthy updates"**. Keep story dates
 visible, mark continuing stories as "Ongoing", and label older background when
 useful.
+
+## Changed since you read it
+
+The front page shows a thin strip above the brief when something that this reader read
+here is no longer true: what the site said, what is true now, and the source. An old
+edition that is out of date shows the same note when you open it on the site.
+
+- **Data:** `changes.json`. The daily run adds a line only when a new fact makes an earlier
+  statement wrong. The fact-checker tests each new line, and `check-edition.mjs` tests the
+  dates, the numbers and the links.
+- **Reading record:** an edition counts as read after 10 seconds in view. The record stays
+  in the reader's browser (`localStorage`, key `digest-reading`). The site does not get it.
+- **Without a record** (a new device, or a browser that deleted it), the **Changes** button
+  asks for the date of the last visit. A link such as `?since=2026-12-12` does the same.
+- **Limit:** the note does not show on a page that you open with "Open full" or "Open
+  standalone", because the site does not change published editions.
 
 ## Adding a new digest (no PR needed)
 

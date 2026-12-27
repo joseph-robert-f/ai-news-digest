@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Lists the stories of the last 14 days and the open items on the last watch list,
-// so a run does not repeat or forget one by accident.
+// Lists the stories of the last 14 days, the open items on the last watch list and the
+// topics in changes.json, so a run does not repeat or forget one by accident.
 //
 //   node scripts/published-stories.mjs [--days 14] [--before YYYY-MM-DD] [--find "text"]
 
@@ -27,4 +27,7 @@ if (!stories.length) console.log('No story found.');
 
 const last = (await listEditions()).filter((e) => e.date && e.date < before).at(-1);
 const open = last ? readEdition(last.html).watch : [];
+const { changes } = JSON.parse(await readFile(join(ROOT, 'changes.json'), 'utf8').catch(() => '{"changes":[]}'));
+const topics = changes.filter((c) => JSON.stringify(c).toLowerCase().includes(text));
+if (topics.length) console.log(`\n## Topics in changes.json. Is "now" still true?\n${topics.map((c) => `- ${c.topic}: ${c.now.says} (${c.now.date})`).join('\n')}`);
 if (last && !text) console.log(`\n## Watch list of the ${last.date} edition\n${open.map((w) => `- ${w.text}`).join('\n') || 'This edition has no watch list.'}`);

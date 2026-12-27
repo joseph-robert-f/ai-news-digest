@@ -4,13 +4,15 @@
 //   node scripts/check-edition.mjs                      newest edition, dated today (US Eastern)
 //   node scripts/check-edition.mjs <file> --date D      a given file and date
 //     --notes <file>   every number in the edition must also be in the research notes
-//     --changed        only the edition and digests.json may differ from origin/main
+//     --changed        only the edition, digests.json and changes.json may differ from
+//                      origin/main, and changes.json must keep its earlier entries
 //     --gate           deploy gate: only the STOP problems, for the edition that
 //                      digests.json puts on the front page
 //
 // STOP problems mean the edition must not go live (exit 1).
 // FIX problems mean repair it, at most twice, then publish anyway (exit 2).
-// Limits and word lists are in scripts/edition-rules.json.
+// Limits and word lists are in scripts/edition-rules.json. A problem in changes.json is
+// a FIX, because the front page leaves out an entry that it cannot read.
 
 import { execFileSync } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
@@ -20,6 +22,7 @@ import {
   ROOT, daysBetween, easternNow, editionPath, findAll, findRepeat, hostOf, isIsoDate,
   listEditions, longDate, pathFitsDate, publishedStories, rawText, readEdition, wordCount,
 } from './lib/digest.mjs';
+import { checkChanges } from './lib/changes.mjs';
 
 export const rules = JSON.parse(await readFile(join(ROOT, 'scripts/edition-rules.json'), 'utf8'));
 
@@ -199,7 +202,15 @@ export function checkEdition({ html, path, template, today, expected, editions =
 function changedFiles(path) {
   const git = (...a) => execFileSync('git', ['-C', ROOT, '-c', 'core.quotepath=off', ...a], { encoding: 'utf8' }).split('\n').filter(Boolean);
   const files = new Set([...git('diff', '--name-only', 'origin/main'), ...git('ls-files', '--others', '--exclude-standard')]);
-  return [...files].filter((f) => f !== path && f !== 'digests.json');
+  return [...files].filter((f) => f !== path && f !== 'digests.json' && f !== 'changes.json');
+}
+
+async function changesProblems(editions, today, changed) {
+  let data;
+  let old;
+  try { data = JSON.parse(await readFile(join(ROOT, 'changes.json'), 'utf8')); } catch (e) { return [`changes.json cannot be read: ${e.message}`]; }
+  if (changed) try { old = JSON.parse(execFileSync('git', ['-C', ROOT, 'show', 'origin/main:changes.json'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })); } catch { /* not on main yet */ }
+  return checkChanges({ data, editions, today, rules, old });
 }
 
 async function gateCheck(template, today, editions) {
@@ -241,6 +252,7 @@ async function main(argv) {
     notes: notesFile ? await readFile(notesFile, 'utf8') : undefined,
   });
   if (changed) for (const f of changedFiles(path)) result.stop.push(`This file must not change in a daily run: ${f}`);
+  result.fix.push(...await changesProblems(editions, [today, easternNow().date].sort().at(-1), changed));
   console.log(`${path}: ${result.words} visible words, ${plural(result.ed.stories.length, 'story').replace('storys', 'stories')}`);
   for (const [label, list] of [['STOP', result.stop], ['FIX', result.fix], ['NOTE', result.note]]) for (const m of list) console.log(`${label}  ${m}`);
   if (!result.stop.length && !result.fix.length) console.log('OK');
