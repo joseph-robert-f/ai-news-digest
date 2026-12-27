@@ -11,7 +11,10 @@ export async function findProblem(site, date, get = fetch) {
   const bust = `?check=${Date.now()}`;
   try {
     const res = await get(new URL(`digests.json${bust}`, site));
-    if (!res.ok) return `The site did not answer correctly (HTTP ${res.status} for digests.json).`;
+    if (!res.ok) {
+      console.log(`${res.url} answered ${res.status}, server "${res.headers?.get('server')}", type "${res.headers?.get('content-type')}": ${textOf(readEdition(await res.text()).root).slice(0, 300)}`);
+      return `The site did not answer correctly (HTTP ${res.status} for digests.json).`;
+    }
     const entry = ((await res.json()).digests || []).find((d) => d.date === date);
     if (!entry) return 'The site has no edition with today\'s date.';
     const page = await get(new URL(entry.path.split('/').map(encodeURIComponent).join('/') + bust, site));
@@ -41,17 +44,20 @@ export function issueFor(date, problem, { owner, repo, server = 'https://github.
 }
 
 async function main() {
-  const { GITHUB_TOKEN, GITHUB_REPOSITORY: repo, GITHUB_REPOSITORY_OWNER: owner, GITHUB_API_URL, GITHUB_SERVER_URL, SITE_URL } = process.env;
+  const { GITHUB_TOKEN, GITHUB_REPOSITORY: repo, GITHUB_REPOSITORY_OWNER: owner, GITHUB_API_URL, GITHUB_SERVER_URL, SITE_URL, GITHUB_REF_NAME } = process.env;
+  const testRun = GITHUB_REF_NAME !== 'main'; // a run on another branch never opens an issue
   const now = easternNow();
   if (now.minutes < EARLIEST) { console.log('It is before 07:00 US Eastern. Nothing to check yet.'); return; }
 
   let problem = await findProblem(SITE_URL, now.date);
-  for (let i = 0; problem && i < 2; i++) { // a deploy can still be in progress
+  for (let i = 0; problem && !testRun && i < 2; i++) { // a deploy can still be in progress
     console.log(`${problem} Trying again in 90 seconds.`);
     await new Promise((r) => { setTimeout(r, 90_000); });
     problem = await findProblem(SITE_URL, now.date);
   }
   if (!problem) { console.log(`The ${longDate(now.date)} edition is live.`); return; }
+
+  if (testRun) { console.log(`Test run, so no issue: ${problem}`); return; }
 
   const api = async (path, init = {}) => {
     const res = await fetch(`${GITHUB_API_URL}/repos/${repo}/${path}`, {
