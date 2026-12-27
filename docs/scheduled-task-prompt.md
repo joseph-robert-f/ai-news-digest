@@ -32,7 +32,7 @@ You are producing today's AI executive brief for the repo joseph-robert-f/ai-new
 4. Publish: commit directly to `main`. Do NOT open a pull request.
    - `git add` the new digest, `digests.json`, and `changes.json` if you changed it, commit with the message `Add D Month YYYY AI News Digest Report`, then `git push -u origin main`. Retry network failures up to 4 times with backoff (2s, 4s, 8s, 16s). If the push is rejected because main moved, run `git pull --rebase origin main` and push again.
    - The GitHub Action `.github/workflows/build.yml` rebuilds the manifest and deploys the site. No other step is needed.
-   - Only if a direct push to main is refused by permissions: push to a branch, open a PR containing only that day's digest, and squash-merge it yourself into main.
+   - Only if a direct push to main is refused by permissions: push to a branch, open a PR containing only the files of that day's run, and squash-merge it yourself into main.
 
 5. Finish with a short report in ASD-STE100 style: the file path, the commit SHA on main, the number of stories, the number of searches, the problems that the fact-checker found and what you did with each one, each FIX line that is left, and any problem that you found.
 ```

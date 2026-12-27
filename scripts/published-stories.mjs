@@ -29,6 +29,7 @@ if (!stories.length) console.log('No story found.');
 const last = (await listEditions()).filter((e) => e.date && e.date < before).at(-1);
 const open = last ? readEdition(last.html).watch : [];
 const changes = await readFile(join(ROOT, 'changes.json'), 'utf8').then(JSON.parse).catch(() => null);
+if (!changes) console.log('\nchanges.json cannot be read. Repair it in step 8: `git log -p -- changes.json` shows the last good version.');
 const topics = wellFormed(changes).filter((c) => JSON.stringify(c).toLowerCase().includes(text));
 if (topics.length) console.log(`\n## Topics in changes.json. Is "now" still true?\n${topics.map((c) => `- ${c.topic}: ${c.now.says} (${c.now.date})`).join('\n')}`);
 if (last && !text) console.log(`\n## Watch list of the ${last.date} edition\n${open.map((w) => `- ${w.text}`).join('\n') || 'This edition has no watch list.'}`);

@@ -108,6 +108,7 @@
     {
       "topic": "Anthropic IPO price",
       "was": [
+        { "edition": "2026-11-04", "says": "Anthropic’s IPO still has no price range" },
         { "edition": "2026-11-12", "says": "Anthropic’s IPO has no price range filed yet" },
         { "edition": "2026-11-14", "says": "Anthropic sets an IPO range of $70–$80 a share" },
         { "edition": "2026-11-16", "says": "Anthropic’s IPO is reported at about $70–$78 a share" }

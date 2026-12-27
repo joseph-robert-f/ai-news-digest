@@ -71,12 +71,13 @@ export function checkChanges({ data, editions, today, rules, old }) {
   if (old !== undefined) {
     const mine = new Map(wellFormed(data).map((c) => [c.topic, c]));
     const before = new Map(wellFormed(old).map((c) => [c.topic, c]));
+    const wrong = checkChanges({ data: old, editions, today, rules });
     for (const [topic, c] of before) {
       const m = mine.get(topic);
       if (!m) { out.push(`changes.json: the topic "${topic}" is gone. Put it back`); continue; }
+      if (wrong.some((p) => p.startsWith(`changes.json, "${topic}":`))) continue; // a run can repair it
       for (const w of c.was) if (!m.was.some((x) => x.edition === w.edition && x.says === w.says)) out.push(`changes.json, "${topic}": put back in "was", in the same words, what the ${w.edition} edition said: ${w.says}`);
-      const reworded = c.now.edition === m.now.edition && c.now.date === m.now.date;
-      if (c.now.edition && !reworded && !m.was.some((x) => x.edition === c.now.edition)) out.push(`changes.json, "${topic}": "was" must hold what the ${c.now.edition} edition said: ${c.now.says}`);
+      if (c.now.edition && c.now.edition !== m.now.edition && !m.was.some((x) => x.edition === c.now.edition)) out.push(`changes.json, "${topic}": "was" must hold what the ${c.now.edition} edition said: ${c.now.says}`);
     }
     for (const [topic, c] of mine) for (const w of c.was) {
       if (before.get(topic)?.was.some((x) => x.edition === w.edition)) continue;
@@ -84,4 +85,11 @@ export function checkChanges({ data, editions, today, rules, old }) {
     }
   }
   return [...new Set(out)];
+}
+
+// A better wording of "now" is correct, but it can also hide a new event.
+export function rewordedNow(data, old) {
+  const before = new Map(wellFormed(old).map((c) => [c.topic, c.now]));
+  return wellFormed(data).filter(({ topic, now }) => before.has(topic) && before.get(topic).edition === now.edition && now.edition && before.get(topic).says !== now.says)
+    .map(({ topic }) => `changes.json, "${topic}": "says" in "now" is different, but the edition is the same. If this is a new event, move the old text to "was" and change the date, the edition and the source`);
 }

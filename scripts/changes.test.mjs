@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
-import { checkChanges, wellFormed } from './lib/changes.mjs';
+import { checkChanges, rewordedNow, wellFormed } from './lib/changes.mjs';
 import { easternNow, listEditions } from './lib/digest.mjs';
 
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), 'utf8');
@@ -138,6 +138,21 @@ test('A daily run can add, but it cannot drop what an edition said', () => {
   const more = [...editions, page('2026-11-30', 'New role')];
   has(check([{ ...ceo, now: next }], { old, editions: more }), /must hold what the 2026-11-24 edition said/);
   assert.deepEqual(check([{ ...ceo, was: [...ceo.was, { edition: '2026-11-24', says: ceo.now.says }], now: next }], { old, editions: more }), []);
+});
+
+test('A daily run can repair a wrong line on main', () => {
+  const bad = { ...ceo, was: [{ ...ceo.was[0], says: `${ceo.was[0].says} for $987B` }, ...ceo.was.slice(1)] };
+  has(check([bad]), /number 987 is not in/);
+  assert.deepEqual(check([ceo], { old: { changes: [bad] } }), []);
+  has(check([], { old: { changes: [bad] } }), /is gone/);
+});
+
+test('A new event behind the same edition gets a note, and a corrected date does not', () => {
+  const old = { changes: [ceo] };
+  assert.equal(rewordedNow({ changes: withNow({ says: 'The board brought Huang back' }) }, old).length, 1);
+  assert.deepEqual(rewordedNow(old, old), []);
+  assert.deepEqual(rewordedNow(old, undefined), []);
+  assert.deepEqual(check(withNow({ date: '2026-11-22' }), { old }), []);
 });
 
 test('A bad file on main does not stop the next daily run', () => {

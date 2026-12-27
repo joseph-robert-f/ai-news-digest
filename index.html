@@ -288,7 +288,7 @@ function changesForEdition(changes, date) {
       try {
         const doc = frame.contentDocument;
         const hit = [...doc.querySelectorAll('a[href^="http"]')].find((a) => plain(a.href) === plain(href));
-        (hit ? hit.closest('article, li') || hit : doc.body).scrollIntoView({ behavior: 'smooth', block: 'start' });
+        (hit ? hit.closest('article') || hit.closest('li') || hit : doc.body).scrollIntoView({ behavior: 'smooth', block: 'start' });
       } catch (e) { /* the frame is not ready */ }
     };
 
@@ -316,6 +316,7 @@ function changesForEdition(changes, date) {
         : rows.length ? '' : 'Nothing that the site said up to that date is known to be out of date. ') + 'Your reading record stays in this browser.';
       $('changes-open').setAttribute('aria-expanded', String(panel));
       box.hidden = !panel && !lines.length;
+      if (left <= 0 && !panel && lines.length) save((r) => tell(r.told, shown(), latest, isNote));
     };
     const close = () => {
       if (view === 'panel') view = 'base';
@@ -334,10 +335,10 @@ function changesForEdition(changes, date) {
       count = lines.length;
       render();
       $('changes-list').children[first].querySelector('a').focus();
-      if (left <= 0) save((r) => tell(r.told, shown(), latest, isNote));
     });
     since.addEventListener('change', render);
-    $('changes-close').addEventListener('click', close);
+    // The second click of a double-click must not close lines that the reader did not see.
+    $('changes-close').addEventListener('click', (e) => { if (e.detail < 2) close(); });
     box.addEventListener('keydown', (e) => { if (e.key === 'Escape' && view === 'panel') close(); });
     if (goodSince(wantSince)) view = 'panel';
     render();

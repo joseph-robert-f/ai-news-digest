@@ -22,7 +22,7 @@ import {
   ROOT, daysBetween, easternNow, editionPath, findAll, findRepeat, hostOf, isIsoDate,
   listEditions, longDate, pathFitsDate, publishedStories, rawText, readEdition, wordCount,
 } from './lib/digest.mjs';
-import { checkChanges } from './lib/changes.mjs';
+import { checkChanges, rewordedNow } from './lib/changes.mjs';
 
 export const rules = JSON.parse(await readFile(join(ROOT, 'scripts/edition-rules.json'), 'utf8'));
 
@@ -208,9 +208,17 @@ function changedFiles(path) {
 async function changesProblems(editions, today, changed) {
   let data;
   let old;
-  try { data = JSON.parse(await readFile(join(ROOT, 'changes.json'), 'utf8')); } catch (e) { return [`changes.json cannot be read: ${e.message}`]; }
-  if (changed) try { old = JSON.parse(execFileSync('git', ['-C', ROOT, 'show', 'origin/main:changes.json'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })); } catch { /* not on main yet */ }
-  return checkChanges({ data, editions, today, rules, old });
+  try { data = JSON.parse(await readFile(join(ROOT, 'changes.json'), 'utf8')); } catch (e) { return { fix: [`changes.json cannot be read: ${e.message}`], note: [] }; }
+  if (changed) {
+    // The newest version on main that can be read, so that a broken file does not turn off the comparison.
+    const git = (...a) => execFileSync('git', ['-C', ROOT, ...a], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+    let revs = [];
+    try { revs = git('log', '--format=%H', 'origin/main', '--', 'changes.json').split('\n').filter(Boolean); } catch { /* no main here */ }
+    for (const rev of revs) {
+      try { old = JSON.parse(git('show', `${rev}:changes.json`)); break; } catch { /* try the one before it */ }
+    }
+  }
+  return { fix: checkChanges({ data, editions, today, rules, old }), note: rewordedNow(data, old) };
 }
 
 async function gateCheck(template, today, editions) {
@@ -252,7 +260,9 @@ async function main(argv) {
     notes: notesFile ? await readFile(notesFile, 'utf8') : undefined,
   });
   if (changed) for (const f of changedFiles(path)) result.stop.push(`This file must not change in a daily run: ${f}`);
-  result.fix.push(...await changesProblems(editions, [today, easternNow().date].sort().at(-1), changed));
+  const problems = await changesProblems(editions, [today, easternNow().date].sort().at(-1), changed);
+  result.fix.push(...problems.fix);
+  result.note.push(...problems.note);
   console.log(`${path}: ${result.words} visible words, ${plural(result.ed.stories.length, 'story').replace('storys', 'stories')}`);
   for (const [label, list] of [['STOP', result.stop], ['FIX', result.fix], ['NOTE', result.note]]) for (const m of list) console.log(`${label}  ${m}`);
   if (!result.stop.length && !result.fix.length) console.log('OK');

@@ -169,8 +169,9 @@ topic:
 
 - **The test:** a reader who repeats the "was" words today would be wrong, or would do
   the wrong thing. Two things are not a change: a follow-up that only adds detail, and an
-  event that happened as the edition said. Most days have no change. A wrong line is
-  worse than no line, so leave out a pair that is not clean.
+  event that happened as the edition said, unless its topic is already in the file. Most
+  days have no change. A wrong line is worse than no line, so leave out a pair that is not
+  clean.
 - "was" and "now" are about the same fact and the same speaker. A deal in talks that is
   then signed or dropped is the same fact. One lab's plan does not replace a government's
   target. Do not use a price or a rank that moves each day.
@@ -183,11 +184,13 @@ topic:
   leave "edition" out and use the original report.
 - If the topic is in the file and its "now" is out of date, such as "says he will sign"
   after the signature, do not make a new entry. Move that text to "was" with its edition,
-  and write the new "now". If that "now" has no edition, only replace it. If "now" is
-  still true, leave it, because the page strikes through everything in "was". Then make a
-  new entry with a different topic name for the new fact.
+  and write the new "now". If that "now" has no edition, only replace it. In both cases,
+  search for the other editions that said the same, and add a "was" line for each one. If
+  "now" is still true, leave it, because the page strikes through everything in "was".
+  Then make a new entry with a different topic name for the new fact.
 - If a "was" line becomes true again, such as a rule that a court blocked and then put
-  back, add `"trueAgain": true` to that line. The page then leaves it out.
+  back, add `"trueAgain": true` to that line. The page then leaves it out. Do the same if
+  the edition never said it, and say so in your report.
 - Put a new entry at the top. Use 3 to 12 plain words, and at most 90 characters, for
   each "says", without a final period. Do not delete or change what an earlier edition
   said.
