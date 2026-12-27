@@ -95,18 +95,37 @@
 <script id="search-logic">
 // These functions do not touch the page, so scripts/feed.test.mjs can test them.
 function plainText(s) {
-  return s.normalize('NFKD').replace(/\p{M}/gu, '').replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[\u2010-\u2015]/g, '-').toLowerCase();
+  return s.normalize('NFKD').replace(/\p{M}/gu, '').replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"')
+    .replace(/[\u2010-\u2015\u2212]/g, '-').toLowerCase().replace(/\b([a-z])\.([a-z])\b\.?/g, '$1$2'); // "U.S." is "us"
+}
+// "27 December", "Dec 27, 2026" and "27th december 2026" give "27 dec 2026" or "27 dec".
+function dateQuery(words) {
+  const [x, y, year] = words.map(plainText);
+  const [day, month] = /^\d/.test(x) ? [x, y] : [y, x];
+  const m = 'january february march april may june july august september october november december'.split(' ')
+    .find((n) => month && month.length > 2 && n.startsWith(month));
+  const d = /^(\d{1,2})(st|nd|rd|th)?$/.exec(day || '');
+  return d && m && words.length < 4 && (!year || /^\d{4}$/.test(year)) ? Number(d[1]) + ' ' + m + (year ? ' ' + year : '') : null;
 }
 // Every word of the query must start a word in the edition. Returns { date: [lines to show] }.
 // `lines` is search.json. Without it, the search still covers the titles and the summaries.
 function searchEditions(list, lines, query) {
-  const words = plainText(query).split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w))
-    .map((w) => new RegExp('(^|[^\\p{L}\\p{N}])' + w.replace(/[.*+?^${}()|[\]\\\/]/g, (c) => '\\' + c), 'u'));
+  const typed = query.split(/\s+/).map((w) => w.replace(/^[^\p{L}\p{N}$\u20ac\u00a3\u2212-]+|[^\p{L}\p{N}%+#]+$/gu, '').replace(/^-+(?!\d)/, ''))
+    .filter((w) => /[\p{L}\p{N}]/u.test(w));
   const found = {};
-  if (!words.length) return found;
+  if (!typed.length) return found;
+  const title = (d) => plainText(d.title) + ' ';
+  const date = dateQuery(typed);
+  const ofDate = date ? list.filter((d) => title(d).includes(' ' + date + ' ')) : [];
+  if (ofDate.length) return Object.fromEntries(ofDate.map((d) => [d.date, []]));
+  const words = typed.map((w) => {
+    const end = /(^|\D)\d{1,2}$/.test(w) ? '(?!\\d)' // 1 is not 10
+      : /^\p{Lu}{2,3}$/u.test(w.replaceAll('.', '')) ? 's?(?![\\p{L}\\p{N}])' : ''; // US is not "used", but GPU is also "GPUs"
+    return new RegExp('(^|[^\\p{L}\\p{N}])' + plainText(w).replace(/[.*+?^${}()|[\]\\\/]/g, (c) => '\\' + c) + end, 'u');
+  });
   for (const d of list) {
     const own = Object.hasOwn(lines, d.date) && Array.isArray(lines[d.date]) ? lines[d.date] : [];
-    const all = plainText([d.title, d.month, d.summary || '', ...own].join('\n'));
+    const all = plainText([/\d{4}-\d/.test(query) ? d.date : '', d.title, d.summary || '', ...own].join('\n'));
     if (!words.every((w) => w.test(all))) continue;
     const score = (s) => { const t = plainText(s); return words.filter((w) => w.test(t)).length; };
     found[d.date] = own.map((s) => [score(s), s]).filter(([n]) => n).sort((a, b) => b[0] - a[0]).slice(0, 3).map(([, s]) => s);
@@ -173,8 +192,14 @@ function searchEditions(list, lines, query) {
     const status = document.getElementById('found');
     let lines = null; // search.json, loaded when the reader first uses the search
     let file = null;
-    const loadLines = () => file ??= fetch('./search.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
-      .then((data) => { lines = data && typeof data === 'object' ? data : {}; if (input.value.trim()) show(); });
+    let failed = false; // then the next input tries again
+    const loadLines = () => file ??= fetch('./search.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null)
+      .then((data) => {
+        failed = !data || typeof data !== 'object' || Array.isArray(data);
+        lines = failed ? {} : data;
+        if (failed) file = null;
+        if (input.value.trim()) show();
+      });
     const show = () => {
       const query = input.value.trim();
       const found = searchEditions(list, lines || {}, query);
@@ -189,7 +214,8 @@ function searchEditions(list, lines, query) {
       for (const s of content.querySelectorAll('section')) s.hidden = !s.querySelector('.entry:not([hidden])');
       status.textContent = !query ? '' : !lines ? 'Searching\u2026'
         : count ? count + (count === 1 ? ' edition' : ' editions') + ' found'
-          : 'No edition found. The search covers headlines, summaries and the main points.';
+          : 'No edition found.' + (failed ? '' : ' The search covers headlines, summaries and the main points.');
+      if (query && lines && failed) status.textContent += ' Only the summaries could be searched.';
       const url = new URL(location.href);
       if (query) url.searchParams.set('q', query); else url.searchParams.delete('q');
       history.replaceState(null, '', url);

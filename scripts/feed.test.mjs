@@ -65,7 +65,27 @@ test('The search finds editions by the start of each word', () => {
   assert.deepEqual(dates('chips', {}), ['2026-12-27'], 'without search.json');
   for (const q of ['', '   ', '((', '\\', '[a', '*', '--', 'c++', '\\u{', 'a'.repeat(5000)]) assert.ok(dates(q) !== null, q);
   assert.deepEqual(dates('c++'), ['2026-12-26']);
+  for (const q of ['"nvidia deal"', 'Nvidia, deal?', '(Nvidia)', '“nvidia”', '-nvidia', '$6B.', '2026-12-27', 'Dec 27, 2026', 'december 27th', '27 dec']) assert.deepEqual(dates(q), ['2026-12-27'], q);
+  assert.deepEqual(dates('2026-12'), ['2026-12-27', '2026-12-26'], 'a month');
   assert.equal(plainText('“É” – x'), '"e" - x');
+});
+
+test('A date, a number and a short name do not find other ones', () => {
+  const list = editions.map((e) => ({ date: e.date, title: `AI News Digest — ${longDate(e.date)}`, summary: '' }));
+  const all = buildSearch(editions);
+  for (const d of list) assert.deepEqual(Object.keys(searchEditions(list, all, longDate(d.date).slice(0, -5))), [d.date]);
+  const one = (text, q) => Object.keys(searchEditions([{ date: '2026-12-27', title: '', summary: text }], {}, q)).length;
+  for (const [text, q, n] of [['about 125 people', '12', 0], ['GPT-6.3 ships', 'GPT-6', 1], ['It used chips', 'US', 0], ['U.S. rule', 'US', 1], ['a US rule', 'U.S.', 1], ['More GPUs', 'GPU', 1],
+    ['EUR 21M', 'EU', 0], ['down \u22127% today', '-7%', 1], ['December 2026', 'December 202', 1], ['31 February', '31 February', 1]]) assert.equal(one(text, q), n, `${q} in "${text}"`);
+});
+
+test('Old headings and signs are readable', () => {
+  const lines = Object.values(buildSearch(editions)).flat();
+  assert.deepEqual(lines.filter((s) => /&[a-z]+;/i.test(s)), []);
+  assert.ok(lines.some((s) => s.startsWith('Anthropic: Andrej Karpathy joins')));
+  const [i] = items(buildFeed([edition('2026-12-27', 'A', { summary: 'It drops &lt;think&gt; tags &amp; costs &lt; $5' })]));
+  assert.equal(unxml(i.description), 'It drops <think> tags & costs < $5');
+  assert.doesNotMatch(i.description, /</);
 });
 
 test('Both pages have a description, a picture, icons and the feed', async () => {

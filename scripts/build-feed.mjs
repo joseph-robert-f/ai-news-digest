@@ -20,11 +20,16 @@ const xml = (s) => String(s).replace(/[^\t\n\r\u{20}-\u{D7FF}\u{E000}-\u{FFFD}\u
 // The morning run starts at 05:30 US Eastern. In UTC, this is never later than the deploy.
 const published = (date) => new Date(`${date}T09:30:00Z`).toUTCString();
 
-// The oldest editions do not mark their stories, so take their headings.
+// The oldest editions do not mark their stories, so take their headings. Their topic is a tag
+// in the heading, without a space after it.
+const heading = (h) => {
+  const [tag, ...rest] = h.children;
+  return tag?.attrs?.class === 'tag' ? `${textOf(tag)}: ${textOf({ children: rest })}` : textOf(h);
+};
 function read(edition) {
   const r = readEdition(edition.html);
   const headlines = r.stories.map((s) => s.headline).filter(Boolean);
-  if (!headlines.length) headlines.push(...findAll(r.root, (n) => n.tag === 'h3').map(textOf).filter(Boolean));
+  if (!headlines.length) headlines.push(...findAll(r.root, (n) => n.tag === 'h3').map(heading).filter(Boolean));
   const lede = textOf(find(r.root, (n) => (n.attrs.class || '') === 'lede')).replace(/^Top-line:\s*/i, '');
   return { date: edition.date, headlines, glance: r.glance, summary: r.description.replace(/\s+/g, ' ').trim() || lede };
 }
@@ -41,7 +46,7 @@ export function buildFeed(editions) {
       <link>${xml(url)}</link>
       <guid isPermaLink="true">${xml(url)}</guid>
       <pubDate>${published(e.date)}</pubDate>
-      <description>${xml(e.summary)}</description>
+      <description>${xml(e.summary.replace(/</g, '&lt;'))}</description>
       <content:encoded>${xml(content)}</content:encoded>
     </item>`;
   };

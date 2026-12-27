@@ -73,7 +73,8 @@ const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input'
 const RAW = new Set(['script', 'style', 'title', 'textarea']);
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', mdash: '—',
   ndash: '–', middot: '·', hellip: '…', rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”',
-  euro: '€', pound: '£', yen: '¥', times: '×', deg: '°', rarr: '→', bull: '•' };
+  euro: '€', pound: '£', yen: '¥', times: '×', deg: '°', rarr: '→', bull: '•',
+  minus: '−', asymp: '≈', ge: '≥', le: '≤', plusmn: '±', delta: 'δ' };
 
 export function decode(s) {
   return s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+\d*);/gi, (all, e) => {

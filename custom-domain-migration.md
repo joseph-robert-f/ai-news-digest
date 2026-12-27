@@ -22,12 +22,15 @@ If you want to turn the proxy off later, do these steps in this order:
 
 1. Set the five records to "DNS only".
 2. Wait until **Settings → Pages** in GitHub shows a valid certificate for the domain.
-   Until then, visitors can get a certificate warning.
-3. Turn on **Enforce HTTPS** on the same page.
+   Until then, visitors can get a certificate warning. If nothing happens after some
+   minutes, remove the custom domain on that page, type `cup-of-joe.net` again and save.
+3. Turn on **Enforce HTTPS** on the same page. It can take up to 24 hours before GitHub
+   offers it.
 4. Open `http://cup-of-joe.net/` and make sure that it goes to `https://`.
 
 Do not change the SSL/TLS mode in Cloudflare without a test. With the proxy on, GitHub
-cannot always renew its own certificate, and a stricter mode can then stop the site.
+cannot always renew its own certificate, and a stricter mode can then stop the site. If
+visitors see error 526, set the mode to **Full**.
 
 ## DNS records
 
