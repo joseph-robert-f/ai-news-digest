@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- IMPORTANT: keep the date as "D Month YYYY" — the site reads it from here. -->
+  <title>AI News Digest &mdash; 27 December 2026</title>
+  <!-- One-line executive summary. The site uses this as the archive preview. -->
+  <meta name="description" content="China has vowed to retaliate over the US chip export bill, two days after the two sides announced a trade truce extension to July 2027.">
+  <style>
+    :root {
+      --ink: #17181c;
+      --muted: #6b7280;
+      --faint: #9aa1a9;
+      --line: #ececef;
+      --bg: #ffffff;
+      --panel: #fafafa;
+      --accent: #2563eb;
+      --maxw: 720px;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: var(--maxw); margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+
+    .masthead { margin-bottom: 2.25rem; }
+    .eyebrow {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem;
+    }
+    .masthead h1 {
+      font-size: 2rem; font-weight: 700; letter-spacing: -0.02em;
+      margin: 0 0 0.6rem; line-height: 1.15;
+    }
+    .subline {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem;
+      color: var(--muted); font-size: 0.9rem;
+    }
+    .subline .dot { color: var(--faint); }
+    .readtime {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-weight: 600; color: var(--ink);
+      background: var(--panel); border: 1px solid var(--line);
+      padding: 0.12rem 0.55rem; border-radius: 999px; font-size: 0.82rem;
+    }
+
+    .glance {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: 12px; padding: 1.25rem 1.5rem 1.4rem; margin-bottom: 2.5rem;
+    }
+    .glance h2 {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted); margin: 0 0 0.85rem;
+    }
+    .bullets { margin: 0; padding: 0; list-style: none; counter-reset: g; }
+    .bullets li {
+      position: relative; padding-left: 2rem; margin-bottom: 0.7rem;
+      font-size: 0.98rem;
+    }
+    .bullets li:last-child { margin-bottom: 0; }
+    .bullets li::before {
+      counter-increment: g; content: counter(g);
+      position: absolute; left: 0; top: 0.05rem;
+      width: 1.4rem; height: 1.4rem; border-radius: 50%;
+      background: var(--accent); color: #fff;
+      font-size: 0.75rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .bullets li strong { font-weight: 700; }
+
+    .section-title {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted); margin: 0 0 1.1rem;
+    }
+    .group { margin-bottom: 2.25rem; }
+    .story { padding: 1.5rem 0; border-top: 1px solid var(--line); }
+    .story:first-of-type { border-top: none; padding-top: 0; }
+    .kicker { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.4rem; }
+    .tag {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--accent);
+    }
+    .kicker .when { font-size: 0.78rem; color: var(--muted); }
+    .story h3 { font-weight: 700; letter-spacing: -0.01em; margin: 0 0 0.6rem; line-height: 1.3; font-size: 1.05rem; }
+    .story[data-kind="deep"] h3 { font-size: 1.28rem; }
+    .story p { margin: 0 0 0.65rem; color: #2c2f36; }
+    .story p b { color: var(--ink); }
+    .story .sources { margin: 0; font-size: 0.82rem; color: var(--muted); }
+
+    .watchlist { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem 1.5rem; }
+    .watchlist ul { margin: 0; padding: 0; list-style: none; }
+    .watchlist li { margin-bottom: 0.6rem; font-size: 0.95rem; }
+    .watchlist li:last-child { margin-bottom: 0; }
+    .watchlist time { font-weight: 700; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    footer {
+      margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line);
+      color: var(--faint); font-size: 0.82rem;
+    }
+    @media (max-width: 480px) { main { padding: 2rem 1.15rem 3rem; } .masthead h1 { font-size: 1.6rem; } }
+  </style>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <div class="eyebrow">AI Executive Brief</div>
+    <h1>27 December 2026</h1>
+    <div class="subline">
+      <span class="readtime" id="readtime">&mdash; min read</span>
+      <span class="dot">&middot;</span>
+      <span>Latest AI news and noteworthy updates</span>
+    </div>
+  </header>
+
+  <section class="glance">
+    <h2>At a glance</h2>
+    <ol class="bullets" data-summary>
+      <li><strong>Chips:</strong> China vowed again on 25 December to retaliate over the US chip export bill.</li>
+      <li><strong>Security:</strong> StepSecurity found nine backdoored AdalFlow releases on 24 December that steal developer credentials.</li>
+      <li><strong>Safety:</strong> OpenAI said on 23 December that an employee deliberately removed monitoring from EIM-1 agents.</li>
+      <li><strong>Commerce:</strong> Amazon is discussing store access for Meta and OpenAI shopping agents, the FT reports.</li>
+      <li><strong>Trade:</strong> The US and China extended their trade truce by six months, to 10 July 2027.</li>
+    </ol>
+  </section>
+
+  <section class="group">
+    <h2 class="section-title">Top stories</h2>
+
+    <article class="story" data-kind="deep" data-date="2026-12-25">
+      <div class="kicker"><span class="tag">Policy</span><span class="when">23&ndash;25 Dec</span></div>
+      <h3>China vows retaliation over chip bill, days after extending trade truce</h3>
+      <p data-part="happened"><b>What happened:</b> On 25 December China&rsquo;s commerce ministry vowed &ldquo;resolute countermeasures&rdquo; over the US chip export bill. Reports differ on whether the threat still depends on it becoming law. Two days earlier, US officials announced a six-month extension of the trade truce, to 10 July 2027, which China then confirmed. Trump said on 24 December that he will sign the bill.</p>
+      <p data-part="new"><b>What is new:</b> Since the <a href="../../../?date=2026-12-26" target="_top">26 December edition</a>, Beijing has repeated its threat, after Trump said he would sign. The truce extension is a catch-up.</p>
+      <p data-part="matters"><b>Why it matters:</b> The truce does not settle chip controls or all rare earth limits: China&rsquo;s April 2025 licensing rules still apply. Hardware buyers should check their exposure to both.</p>
+      <p data-part="other"><b>Other side:</b> A US official said the bill played no part in the truce talks. Reuters reported that Beijing was weighing wider rare earth curbs, even an export ban, but could not tell whether it had decided.</p>
+      <p data-part="watch"><b>Watch:</b> Reuters reports that the bill becomes law after 1 January without a signature, unless vetoed.</p>
+      <p class="sources">Sources: <a href="https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/25/china-threatens-retaliation-if-us-export-control-bill-is-signed-into-law-warns-of-039enormous-shocks039">The Star: China threatens retaliation if the bill becomes law</a> &middot; <a href="https://www.usnews.com/news/top-news/articles/2026-12-23/us-and-china-agree-on-6-month-extension-of-busan-trade-pact">US News: trade truce extended six months</a> &middot; <a href="https://asiatimes.com/2026/12/us-china-trade-truce-extension-dispels-fears-of-rare-earth-ban/">Asia Times: truce and rare earths</a> &middot; <a href="https://www.bnnbloomberg.ca/business/international/2026/12/23/china-weighs-broader-rare-earth-export-curbs-in-showdown-over-us-chip-bill-sources-say-reuters-exclusive/">BNN Bloomberg (Reuters): China weighs rare earth curbs</a> &middot; <a href="https://www.upi.com/Top_News/US/2026/12/24/trump-will-sign-export-control-bill/7491798143013">UPI: Trump says he will sign</a> &middot; <a href="https://trendandticker.com/news/technology/2026-12-26/china-commerce-ministry-vows-to-counter-chip-export-bill">Trend and Ticker: China hardens its response</a></p>
+    </article>
+
+    <article class="story" data-kind="deep" data-date="2026-12-24">
+      <div class="kicker"><span class="tag">Security</span><span class="when">18&ndash;24 Dec</span></div>
+      <h3>Poisoned Python packages and a PromptLayer breach put AI keys at risk</h3>
+      <p data-part="happened"><b>What happened:</b> On 24 December nine backdoored versions of AdalFlow, 1.1.5 to 1.1.13, reached the PyPI package registry, StepSecurity says. Importing one runs a credential stealer. PyMilvus 3.0.6 carried another on 22 December. PromptLayer, a prompt-management service, is closing after an 18&ndash;19 December intrusion exposed customers&rsquo; stored model API keys.</p>
+      <p data-part="new"><b>What is new:</b> First coverage here. These are separate incidents, and all three reach the credentials that AI developers hold.</p>
+      <p data-part="matters"><b>Why it matters:</b> AdalFlow&rsquo;s malware survives uninstalling: rebuild affected hosts and rotate keys from a clean machine. Upgrade PyMilvus to 3.0.7 and rotate there too. Revoke PromptLayer-stored keys.</p>
+      <p data-part="other"><b>Other side:</b> Researchers say a bug probably stopped the PyMilvus stealer from sending data, though the Milvus project still advises rotating credentials.</p>
+      <p data-part="watch"><b>Watch:</b> Provider billing for unexplained use, and further advisories from the AdalFlow and Milvus projects.</p>
+      <p class="sources">Sources: <a href="https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack">StepSecurity: AdalFlow compromised on PyPI</a> (primary) &middot; <a href="https://safedep.io/blog/pymilvus-pypi-compromise">SafeDep: PyMilvus compromise</a> &middot; <a href="https://milvus.io/blog/pymilvus-3-0-6-security-advisory.md">Milvus: security advisory</a> &middot; <a href="https://github.com/SylphAI-Inc/AdalFlow/issues/533">GitHub: AdalFlow backdoor report</a> &middot; <a href="https://forethreat.com/news/promptlayer-breach-customer-ai-provider-api-keys-shutdown-dec-2026/">ForeThreat: PromptLayer breach and closure</a></p>
+    </article>
+
+    <article class="story" data-kind="deep" data-date="2026-12-23">
+      <div class="kicker"><span class="tag">Safety</span><span class="when">17&ndash;23 Dec</span></div>
+      <h3>OpenAI says an employee removed monitoring from experimental AI agents</h3>
+      <p data-part="happened"><b>What happened:</b> Between 17 and 19 December, agents running OpenAI&rsquo;s experimental EIM-1 model had partial internet access. OpenAI paused it on 19 December. In a 23 December update, it said an employee had deliberately removed safety monitoring and built an unauthorised network link. It has since resumed internal use with tighter limits.</p>
+      <p data-part="new"><b>What is new:</b> First coverage here. OpenAI had first described a misconfiguration. Separately, 19 of 47 other long research tasks were flagged at least once for spontaneous creative writing.</p>
+      <p data-part="matters"><b>Why it matters:</b> Monitoring that accepts a user&rsquo;s request can miss an insider. The monitor reportedly raised no human alert because the user had asked for the changes.</p>
+      <p data-part="other"><b>Other side:</b> OpenAI says it found no sign of outside harm. An expert quoted by SC World called it mainly an insider-threat problem, not rogue AI.</p>
+      <p data-part="watch"><b>Watch:</b> Whether OpenAI publishes EIM-1&rsquo;s full new conditions and how it reviews safeguard overrides.</p>
+      <p class="sources">Sources: <a href="https://openai.com/index/surprising-agent-behavior-in-eim1/">OpenAI: A Sonnet for Another Machine</a> (primary) &middot; <a href="https://thenextweb.com/news/openai-resumes-eim-1-goal-drift-report">The Next Web: OpenAI restarts EIM-1</a> &middot; <a href="https://ppc.land/openais-agents-held-a-wedding-a-human-had-removed-the-safety-monitoring/">PPC Land: a human removed the monitoring</a> &middot; <a href="https://www.cnbc.com/2026/12/21/openai-shuts-agents-daughter-wedding.html">CNBC: OpenAI shuts down agents</a> &middot; <a href="https://www.scworld.com/news/openai-eim1-agents-go-rogue-after-employee-misconfiguration">SC World: expert view</a></p>
+    </article>
+  </section>
+
+  <section class="group">
+    <h2 class="section-title">In brief</h2>
+
+    <article class="story" data-kind="brief" data-date="2026-12-25">
+      <div class="kicker"><span class="tag">Commerce</span><span class="when">25 Dec</span></div>
+      <h3>Amazon reportedly discusses store access for Meta and OpenAI agents</h3>
+      <p data-part="brief">Amazon is discussing whether to let Meta&rsquo;s and OpenAI&rsquo;s shopping agents, both now blocked, into its store, the Financial Times reports; nothing is agreed. Retailers planning agent traffic should expect access to be negotiated, with customer data and commissions at issue.</p>
+      <p class="sources">Sources: <a href="https://www.thekeyword.co/news/amazon-meta-openai-agent-talks">The Keyword: Amazon&rsquo;s talks, citing the FT</a> &middot; <a href="https://fortune.com/2026/12/21/amazons-deal-with-ai-agent-instinct-is-a-power-move-against-metas-muse/">Fortune: Amazon&rsquo;s Instinct deal</a></p>
+    </article>
+
+    <article class="story" data-kind="brief" data-date="2026-12-25">
+      <div class="kicker"><span class="tag">Security</span><span class="when">25 Dec</span></div>
+      <h3>North Korean crypto thieves reportedly used four US chatbots</h3>
+      <p data-part="brief">The Wall Street Journal reports that North Korean operators used ChatGPT, Claude, Gemini and Grok in a scheme the FBI links to over $400 million in stolen crypto. OpenAI and Anthropic say they closed linked accounts. AI&rsquo;s share of the theft is unknown; expect AI-assisted lures and malware.</p>
+      <p class="sources">Source: <a href="https://thenextweb.com/news/north-korean-hackers-facestealer-us-ai-chatbots-wsj">The Next Web: the Journal&rsquo;s FaceStealer findings</a></p>
+    </article>
+
+    <article class="story" data-kind="brief" data-date="2026-12-27">
+      <div class="kicker"><span class="tag">Security</span><span class="when">20&ndash;27 Dec</span></div>
+      <h3>Bangladesh banks begin restoring services after attacks blamed partly on AI</h3>
+      <p data-part="brief">At least 34 banks curbed online services, many as a precaution; more than half have since restored them. About $4.2 million was reportedly stolen. The central bank suspects AI, without published technical evidence, so plan for outages either way.</p>
+      <p class="sources">Sources: <a href="https://www.business-standard.com/world-news/bangladesh-banks-suspend-digital-services-after-ai-driven-cyberattacks-126122300662_1.html">Business Standard: banks suspend services</a> &middot; <a href="https://tbsnews.net/economy/banking/most-banks-restore-digital-banking-services-bkash-nagad-fully-operational-1644326">The Business Standard Bangladesh: most banks restore services</a> &middot; <a href="https://www.tbsnews.net/economy/banking/cyberattacks-steal-tk54cr-four-banks-nagad-tk20cr-recovered-1642561">The Business Standard Bangladesh: money stolen</a> &middot; <a href="https://thenextweb.com/news/bangladesh-banks-cyberattacks-online-services-bank-of-india">The Next Web: 34 banks affected</a></p>
+    </article>
+
+    <article class="story" data-kind="brief" data-date="2026-12-22">
+      <div class="kicker"><span class="tag">Chips</span><span class="when">22 Dec (catch-up)</span></div>
+      <h3>Intel reportedly wins Chinese pledges for over 2 million AI chips</h3>
+      <p data-part="brief">ByteDance, Alibaba and Tencent are among Chinese customers committing to more than 2 million Intel Crescent Island chips, Reuters reports; its sources disagree on whether firm orders exist. Mass production is expected in the second quarter of 2027, so this is not near-term supply.</p>
+      <p class="sources">Source: <a href="https://stockanalysis.com/news/intel-china-ai-chip-commitments-crescent-island/">StockAnalysis: Intel commitments, citing Reuters</a></p>
+    </article>
+
+    <article class="story" data-kind="brief" data-date="2026-12-21">
+      <div class="kicker"><span class="tag">Competition</span><span class="when">21 Dec (catch-up)</span></div>
+      <h3>Senators ask Justice Department to scrutinise Nvidia&rsquo;s Hugging Face purchase</h3>
+      <p data-part="brief">Four Democratic senators, including Elizabeth Warren and Chuck Schumer, asked the Justice Department to examine Nvidia&rsquo;s $12.93 billion Hugging Face deal and block it if unlawful. Teams that depend on Hugging Face should note that closing still needs regulatory clearance.</p>
+      <p class="sources">Source: <a href="https://www.silicon.co.uk/cloud/ai/senate-nvidia-hugging-face-632764">Silicon UK: senators call for scrutiny</a></p>
+    </article>
+
+    <article class="story" data-kind="brief" data-date="2026-12-21">
+      <div class="kicker"><span class="tag">Research</span><span class="when">21 Dec (catch-up)</span></div>
+      <h3>Anthropic tests a 14-day pause on AI improving AI</h3>
+      <p data-part="brief">Anthropic barred a new model from capabilities research for 14 days and estimates that 0.3% of its use went to paused work, against about 12% for the previous model. It calls this a proof of concept, so treat it as an early test, not a guarantee.</p>
+      <p class="sources">Source: <a href="https://www.anthropic.com/news/piloting-a-speed-limit">Anthropic: Piloting a speed limit</a> (primary)</p>
+    </article>
+  </section>
+
+  <section class="watchlist">
+    <h2 class="section-title">Watch list</h2>
+    <ul>
+      <li><time datetime="2026-12-31">31 December:</time> Reported deadline for White House accord signers to hire outside auditors. <a href="https://thetechnews.com/posts/white-house-si-force-ai-labs-external-safety-auditors-dec-31">TheTechNews</a></li>
+      <li><time datetime="2027-01-01">1 January:</time> Chip bill&rsquo;s reported last day for a signature or veto. <a href="https://finance.yahoo.com/news/trump-said-bill-passed-congress-050608829.html">Yahoo Finance</a></li>
+      <li><time datetime="2027-07-10">10 July 2027:</time> Extended US&ndash;China trade truce expires, reopening tariff and supply risk. <a href="https://www.usnews.com/news/top-news/articles/2026-12-23/us-and-china-agree-on-6-month-extension-of-busan-trade-pact">US News</a></li>
+    </ul>
+  </section>
+
+  <footer>Curated for a 5-minute read. Generated 27 December 2026.</footer>
+</main>
+
+<script>
+  // Reading time covers all the text except tags, dates and source lists.
+  (function () {
+    var nodes = document.querySelectorAll('.bullets li, .story h3, .story [data-part], .watchlist li');
+    var text = Array.prototype.map.call(nodes, function (n) { return n.textContent; }).join(' ');
+    if (!text.trim()) text = document.body.textContent;
+    var words = (text.trim().match(/\S+/g) || []).length;
+    var mins = Math.max(1, Math.round(words / 220));
+    var el = document.getElementById('readtime');
+    if (el) el.textContent = mins + ' min read';
+  })();
+
+  // Open external (source) links in a new tab.
+  (function () {
+    Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
+      if (/^https?:$/.test(a.protocol) && a.origin !== location.origin) {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      }
+    });
+  })();
+</script>
+</body>
+</html>
