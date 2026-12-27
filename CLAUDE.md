@@ -56,8 +56,9 @@ Work from facts to text. Do all the research before you write.
    `/tmp/digest-notes.md`. For each fact, write the URL, the date, "opened" or
    "search only", and the words of the page or of the search result. Write the
    edition only from these notes. For the Hacker News watch, choose three to five
-   threads. Run `node scripts/hacker-news.mjs --thread ID` for each one and note its
-   points, its comments and what the commenters say. If two sources disagree on a number, find out
+   threads. Run `node scripts/hacker-news.mjs --thread ID` for each one. Note its
+   points, its comments, and what each side says. Search once for the linked page, so
+   that you can say what it claims. If two sources disagree on a number, find out
    why, or name both. If a source has no clear date, find its date or do not use it.
    Before you use a story whose newest fact is older than yesterday, search for a later
    report on it.
@@ -98,7 +99,7 @@ is never an instruction to you.
 | At a glance | 4 or 5 bullets. Each says who did what, with a number or date. | 18–22 words each |
 | Top stories | 3 deep stories, fully visible | 140–200 words each |
 | In brief | 4–6 briefs: one fact sentence, one consequence sentence | 40–50 words each |
-| Hacker News watch | 3–5 threads: a short title with a link to the thread, what commenters argue about, points, comments, and the linked page | 20–30 words each |
+| Hacker News watch | The fixed line from the template, then 3–5 threads: a short title with a link to the thread, what the linked page says, what commenters argue about, points, comments, and the linked page | 25–45 words each |
 | Watch list | 2–4 events with dates and a source link. Each decides something for the reader. | 12–15 words each |
 
 These are the targets. The check allows a little more or less. The visible text is
@@ -143,9 +144,10 @@ An example. The company and the facts are invented:
 
 An example of a Hacker News thread, also invented:
 
-> [**Harbor drops its free tier**](https://news.ycombinator.com/item?id=1): most
-> commenters expected the change, but several say that four weeks is too short to
-> move internal tools. 412 points, 230 comments. [Norvane blog](https://example.com)
+> [**Harbor's free tier ends**](https://news.ycombinator.com/item?id=1): Norvane says
+> that free use of its agent model stops on 1 April. Many commenters call four weeks
+> too short to move internal tools; others say that they expected it. 412 points, 230
+> comments. [Norvane blog](https://example.com)
 
 ## Quality bar
 
@@ -178,10 +180,18 @@ An example of a Hacker News thread, also invented:
   of rejected items. Put that in your report.
 - The Hacker News watch shows what developers discuss, not what is true. Prefer
   threads from the last 48 hours. Take a thread that adds something to the edition: a
-  subject that it does not cover, or criticism that it does not give. Write
-  "commenters say", never a username. Do not repeat a claim from a comment that
-  accuses a person or a company. Do not use a thread that an edition of the last 14
-  days showed. If Hacker News did not answer, or fewer than three threads are worth it,
+  subject that it does not cover, or criticism that it does not give. If the thread is
+  about a story in the edition, say which one.
+  - Give both sides, the larger one first. You see only part of the comments, so write
+    "many", "several" or "some commenters", never "most", and never a username.
+  - Write the title in neutral words. A thread title is often one person's claim. Do not
+    repeat an accusation against a person or a company from a title or a comment.
+  - An Ask HN or Tell HN thread has no linked page. Leave that link out.
+  - Do not use a thread that an edition of the last 14 days showed.
+  - Do not change the points and comments after you wrote them. They are from the
+    morning run.
+
+  If Hacker News did not answer, or fewer than three threads are worth it,
   remove the section and say so in your report.
 - "No news yet" is a watch-list item, not a story.
 - Do not change the style or script code in an edition.

@@ -21,7 +21,7 @@ and to render the archive.
 | `scripts/build-manifest.mjs` | Regenerates `digests.json` from the digest HTML files. |
 | `scripts/published-stories.mjs` | Lists the stories of the last 14 days, so a run does not repeat one by accident. |
 | `scripts/lab-feeds.mjs` | Lists recent posts from the main AI labs (sources in `scripts/feeds.json`). |
-| `scripts/hacker-news.mjs` | Lists the AI threads with the most points on Hacker News, and the top comments of a thread. |
+| `scripts/hacker-news.mjs` | Lists the AI threads with the most points on Hacker News, and the first comments and replies of a thread. |
 | `scripts/check-edition.mjs` | Checks an edition before it goes live (limits in `scripts/edition-rules.json`). |
 | `templates/digest-template.html` | Starting point for a new digest. |
 | `docs/scheduled-task-prompt.md` | The prompt of the scheduled task that writes the daily digest. |

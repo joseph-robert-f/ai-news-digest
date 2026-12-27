@@ -28,7 +28,7 @@ const TAGS = new Set(['html', 'head', 'meta', 'title', 'style', 'body', 'main', 
   'article', 'div', 'span', 'h1', 'h2', 'h3', 'p', 'ol', 'ul', 'li', 'a', 'b', 'strong', 'em', 'i', 'time', 'br', 'script']);
 const ATTRS = new Set(['class', 'id', 'lang', 'charset', 'name', 'content', 'href', 'target', 'rel', 'datetime',
   'data-summary', 'data-kind', 'data-date', 'data-part', 'data-day']);
-const PLACEHOLDER = /example\.com|Sharp, specific headline|One-sentence summary of the single most|\bWho did what, with a number or date\b/i;
+const PLACEHOLDER = /(?<![\w-])example\.com|Short thread title|what the linked page says, then what|Sharp, specific headline|One-sentence summary of the single most|\bWho did what, with a number or date\b/i;
 const THREAD = /^https:\/\/news\.ycombinator\.com\/item\?id=(\d+)$/;
 const EARLIER = /^\.\.\/\.\.\/\.\.\/\?date=(\d{4}-\d{2}-\d{2})$/;
 
@@ -92,7 +92,8 @@ export function checkEdition({ html, path, template, today, expected, editions =
     for (const a of Object.keys(n.attrs)) if (!ATTRS.has(a) || (a === 'id' && n.tag !== 'span')) stop.push(`The attribute "${a}" on <${n.tag}> is not allowed`);
   }
   for (const l of ed.links) if (!/^https?:\/\/[^/\s]+\.[^/\s]+/.test(l.href) && !EARLIER.test(l.href)) stop.push(`This link is not a full https address: ${l.href}`);
-  if (PLACEHOLDER.test(html.replace(/<!--[\s\S]*?-->/g, ''))) stop.push('Template example text is still in the edition');
+  const example = PLACEHOLDER.exec(html.replace(/<!--[\s\S]*?-->/g, ''));
+  if (example) stop.push(`Template example text is still in the edition: "${example[0]}"`);
   const words = visibleWords(ed);
   if (!ed.stories.length || !ed.glance.length || words < 150) stop.push(`The page is blank or almost blank (${plural(words, 'visible word')})`);
   if (gate) return { stop: [...new Set(stop)], fix, note, words, ed };
@@ -125,13 +126,16 @@ export function checkEdition({ html, path, template, today, expected, editions =
     if (!w.links.some((l) => l.href.startsWith('https:'))) fix.push(`This watch item needs a source link: ${w.text.slice(0, 60)}`);
   }
 
-  if (!ed.hn.length) note.push('There is no Hacker News watch. Say in your report why');
+  if (ed.hnIntro === undefined) note.push('There is no Hacker News watch. Say in your report why');
   else if (!inRange(ed.hn.length, rules.hn.count)) fix.push(`The Hacker News watch has ${plural(ed.hn.length, 'thread')}; use ${rules.hn.count.join(' to ')}`);
+  if (ed.hnIntro !== undefined && ed.hnIntro !== tpl.hnIntro) fix.push('The Hacker News watch must start with the line from the template, and hold only that line and the list');
+  const ids = new Set();
   const recent = editions.filter((e) => ed.date && e.date && e.date < ed.date && daysBetween(e.date, ed.date) <= rules.memoryDays);
   for (const t of ed.hn) {
     const at = `Hacker News thread "${t.text.slice(0, 50)}"`;
     const id = t.links.map((l) => THREAD.exec(l.href)?.[1]).find(Boolean);
     if (!id) fix.push(`${at} needs a link to https://news.ycombinator.com/item?id=...`);
+    if (id && ids.size === ids.add(id).size) fix.push(`${at} is in the list twice`);
     if (!inRange(wordCount(t.text), rules.hn.words)) fix.push(`${at} has ${wordCount(t.text)} words; use ${rules.hn.words.join(' to ')}`);
     if (!/\d point/.test(t.text) || !/\d comment/.test(t.text)) fix.push(`${at} needs its points and comments`);
     const shown = id && recent.find((e) => new RegExp(`item\\?id=${id}\\b`).test(e.html || ''));

@@ -26,7 +26,7 @@ const brief = (id) => `<article class="story" data-kind="brief" data-date="2027-
 <p class="sources">Source: <a href="https://three.com/${id}">Three: title</a></p>
 </article>`;
 
-const thread = (id, extra = '') => `<li><a href="https://news.ycombinator.com/item?id=${id}"><strong>Thread ${NAME[id]}</strong></a>: ${words(14)}. ${extra}412 points, 230 comments. <a href="https://four.com/${id}">Linked page</a></li>`;
+const thread = (id, extra = '') => `<li><a href="https://news.ycombinator.com/item?id=${id}"><strong>Thread ${NAME[id]}</strong></a>: ${words(22)}. ${extra}412 points, 230 comments. <a href="https://four.com/${id}">Linked page</a></li>`;
 
 function edition({ threads = [1, 2, 3].map((i) => thread(i)), deeps = [1, 2, 3].map((i) => deep(i)), briefs = [1, 2, 3, 4].map(brief) } = {}) {
   const glance = Array.from({ length: 4 }, () => `<li><strong>Lead.</strong> ${words(18)}.</li>`).join('\n');
@@ -199,7 +199,10 @@ test('The Hacker News watch has its own rules', () => {
   has(fixes(three.slice(1)), /has 2 threads; use 3 to 5/);
   has(fixes([...three.slice(1), thread(1).replace('item?id=1', 'news')]), /needs a link to/);
   has(fixes([...three.slice(1), thread(1).replace('412 points, ', '')]), /points and comments/);
-  has(fixes([...three.slice(1), thread(1, `${words(30)}. `)]), /words; use 14 to 38/);
+  has(fixes([...three.slice(1), thread(1, `${words(30)}. `)]), /words; use 20 to 50/);
+  has(fixes([...three.slice(1), thread(2)]), /in the list twice/);
+  has(fixes([]), /has 0 threads/);
+  has(run(edition().replace('<p>What developers debate', '<p>I found junk 99999 points. What developers debate')).fix, /must start with the line from the template/);
   const old = (date, id) => ({ editions: [{ date, path: 'x', html: `<a href="https://news.ycombinator.com/item?id=${id}">` }] });
   has(fixes(three, old('2027-01-19', 1)), /already in the 19 January 2027 edition/);
   assert.deepEqual(fixes(three, old('2027-01-19', 11)), []);
@@ -209,6 +212,10 @@ test('An edition without the Hacker News watch still passes, with a note', () =>
   const r = run(edition().replace(/<div class="group">\s*<section class="watchlist" data-kind="hn">[\s\S]*?<\/section>\s*<\/div>/, ''));
   assert.deepEqual([r.stop, r.fix, r.ed.hn.length, r.ed.watch.length], [[], [], 0, 2]);
   has(r.note, /no Hacker News watch/);
+});
+test('Example text is stopped, and a real site with a similar name is not', () => {
+  has(run(edition().replace(/<strong>Thread uno<\/strong>/, '<strong>Short thread title</strong>')).stop, /example text/);
+  assert.deepEqual(run(edition().replace('https://four.com/1', 'https://gobyexample.com/')).stop, []);
 });
 test('A Hacker News thread cannot be the source of a story', () => {
   has(run(edition().replace('https://three.com/1', 'https://news.ycombinator.com/item?id=9')).fix, /replace the aggregator news\.ycombinator\.com/);

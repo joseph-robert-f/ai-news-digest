@@ -191,6 +191,7 @@ export function readEdition(html) {
     watch: items(watch).map((n) => ({
       text: textOf(n), date: find(n, (x) => x.tag === 'time')?.attrs.datetime || '', links: links(n),
     })),
+    hnIntro: hn && findAll(hn, (n) => n.tag === 'p').map(textOf).join(' '), // undefined if there is no section
     hn: items(hn).map((n) => ({ text: textOf(n), links: links(n) })),
     links: links(root),
   };
