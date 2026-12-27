@@ -167,21 +167,25 @@ topic:
 ```
 
 - **The test:** a reader who repeats the "was" words today would be wrong, or would do
-  the wrong thing. A follow-up that only adds detail is not a change. Most days have no
-  change. A wrong line is worse than no line, so leave out a pair that is not clean.
-- "was" and "now" are about the same fact and the same speaker. One lab's plan does not
-  replace a government's target. Do not use a price or a rank that moves each day.
+  the wrong thing. Two things are not a change: a follow-up that only adds detail, and an
+  event that happened as the edition said. Most days have no change. A wrong line is
+  worse than no line, so leave out a pair that is not clean.
+- "was" and "now" are about the same fact and the same speaker. A deal in talks that is
+  then signed or dropped is the same fact. One lab's plan does not replace a government's
+  target. Do not use a price or a rank that moves each day.
 - "was" has one line for each edition that said it in a headline, in At a glance or in
-  "Why it matters". An error of fact counts anywhere. Run `published-stories.mjs --days 60
+  "Why it matters". Advice counts too ("plan around no new
+  model before 2027"). An error of fact counts anywhere. Run `published-stories.mjs --days 60
   --find "word"` to find them. Give the claim fairly, with its limits ("reportedly").
 - "now" says who did what. "date" is the day of the event. "edition" is the first edition
   that reports it, and "source" is a link from that edition. If no edition reports it,
   leave "edition" out and use the original report.
-- If the topic is in the file, do not make a new entry. Move the text of "now" to "was"
-  with its edition, and write the new "now". Do this also when "now" is still correct but
-  a newer event replaces it, such as "says he will sign" after the signature.
-- Use 3 to 12 plain words for each "says", without a final period. Do not delete or
-  change what an earlier edition said.
+- If the topic is in the file and its "now" is out of date, such as "says he will sign"
+  after the signature, do not make a new entry. Move that text to "was" with its edition,
+  and write the new "now". If "now" is still true, leave it, because the page strikes
+  through everything in "was". Then make a new entry for the new fact.
+- Put a new entry at the top. Use 3 to 12 plain words for each "says", without a final
+  period. Do not delete or change what an earlier edition said.
 
 ## Quality bar
 

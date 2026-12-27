@@ -13,6 +13,19 @@
       }
     },
     {
+      "topic": "Anthropic’s next model",
+      "was": [
+        { "edition": "2026-12-02", "says": "Plan around no new Anthropic frontier model before early 2027" },
+        { "edition": "2026-12-04", "says": "Plan around no new Anthropic frontier model before mid-2027" }
+      ],
+      "now": {
+        "says": "Anthropic released Claude Opus 5.6 and Sonnet 5.6",
+        "date": "2026-12-21",
+        "edition": "2026-12-26",
+        "source": "https://siliconangle.com/2026/12/21/anthropic-ships-claude-opus-5-6-and-sonnet-5-6-amid-backlash-over-its-pretraining-block/"
+      }
+    },
+    {
       "topic": "US chip export bill",
       "was": [
         { "edition": "2026-11-13", "says": "Congress is weighing four chip-control bills" },
