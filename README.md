@@ -25,7 +25,7 @@ and to render the archive.
 | `templates/digest-template.html` | Starting point for a new digest. |
 | `docs/scheduled-task-prompt.md` | The prompt of the scheduled task that writes the daily digest. |
 | `.github/workflows/build.yml` | On every push to `main`: check the newest edition, regenerate the manifest and deploy to GitHub Pages. |
-| `.github/workflows/edition-watch.yml` | Opens one issue if today's edition is not on the live site by about 07:05 US Eastern. |
+| `.github/workflows/edition-watch.yml` | Opens one issue if today's edition is not deployed by about 07:05 US Eastern. It reads GitHub's deploy records, because Cloudflare refuses automated visitors to the site. |
 
 The date for each digest is read from its `<title>` (`AI News Digest — D Month
 YYYY`). The deploy stops if the file name has a different date. The archive

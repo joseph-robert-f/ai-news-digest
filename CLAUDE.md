@@ -182,6 +182,6 @@ An example. The company and the facts are invented:
 - `.github/workflows/build.yml` — check the newest edition, rebuild the manifest,
   deploy Pages on push to `main`.
 - `.github/workflows/edition-watch.yml` — opens one issue if today's edition is not
-  live by about 07:05 ET.
+  deployed by about 07:05 ET.
 
 `AGENTS.md` is a copy of `CLAUDE.md`. Change both together.

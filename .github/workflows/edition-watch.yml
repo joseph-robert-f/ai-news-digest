@@ -1,9 +1,9 @@
 name: Tell me if today's edition is missing
 
-# Looks at the live site once each morning. If today's edition is not there, it
-# opens one issue that names the repository owner, so GitHub sends one email.
-# It never closes an issue and never writes on a normal day, so a normal day
-# sends nothing.
+# Looks once each morning at GitHub's records of the last deploy. If today's
+# edition is not in it, it opens one issue that names the repository owner, so
+# GitHub sends one email. It never closes an issue and never writes on a normal
+# day, so a normal day sends nothing.
 
 on:
   schedule:
@@ -15,6 +15,7 @@ on:
 
 permissions:
   contents: read
+  deployments: read
   issues: write
 
 concurrency:
@@ -32,4 +33,3 @@ jobs:
       - run: node .github/scripts/edition-watch.mjs
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          SITE_URL: https://joseph-robert-f.github.io/ai-news-digest/
