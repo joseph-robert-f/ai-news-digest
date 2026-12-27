@@ -174,9 +174,9 @@ topic:
   then signed or dropped is the same fact. One lab's plan does not replace a government's
   target. Do not use a price or a rank that moves each day.
 - "was" has one line for each edition that said it in a headline, in At a glance or in
-  "Why it matters". Advice counts too ("plan around no new
-  model before 2027"). An error of fact counts anywhere. Run `published-stories.mjs --days 60
-  --find "word"` to find them. Give the claim fairly, with its limits ("reportedly").
+  "Why it matters". Advice counts too, such as "plan around no new model before 2027". An
+  error of fact counts anywhere. To find them, run `published-stories.mjs --days 60 --find
+  "word"`. Give the claim fairly, with its limits ("reportedly").
 - "now" says who did what. "date" is the day of the event. "edition" is the first edition
   that reports it, and "source" is a link from that edition. If no edition reports it,
   leave "edition" out and use the original report.
