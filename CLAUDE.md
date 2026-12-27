@@ -145,7 +145,7 @@ An example. The company and the facts are invented:
 An example of a Hacker News thread, also invented:
 
 > [**Harbor's free tier ends**](https://news.ycombinator.com/item?id=1): Norvane says
-> that free use of its agent model stops on 1 April. Many commenters call four weeks
+> that free use of its agent model stops on 1 April. Some commenters call four weeks
 > too short to move internal tools; others say that they expected it. 412 points, 230
 > comments. [Norvane blog](https://example.com)
 
@@ -182,8 +182,12 @@ An example of a Hacker News thread, also invented:
   threads from the last 48 hours. Take a thread that adds something to the edition: a
   subject that it does not cover, or criticism that it does not give. If the thread is
   about a story in the edition, say which one.
-  - Give both sides, the larger one first. You see only part of the comments, so write
-    "many", "several" or "some commenters", never "most", and never a username.
+  - Give both sides as "some commenters" and "others". You see only part of the
+    comments, so do not say or suggest which side is larger: no "most", "many" or
+    "a few". If the comments that you see agree, give that one view. Do not make up a
+    second side. Never write a username.
+  - Say first what the thing is. The reader did not see the thread and does not know its
+    words. Give the limits of the linked page too, such as "on average since 2024".
   - Write the title in neutral words. A thread title is often one person's claim. Do not
     repeat an accusation against a person or a company from a title or a comment.
   - An Ask HN or Tell HN thread has no linked page. Leave that link out.

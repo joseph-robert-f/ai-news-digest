@@ -38,8 +38,9 @@ edition. Find what is wrong in it before readers do. Do not change any file.
    - **Changed quotation.** The words differ between sources.
    - **False "first coverage".** Test it with the same script.
 5. For each thread in the Hacker News watch, run
-   `node scripts/hacker-news.mjs --thread ID`. Test that the item gives both sides in
-   the right balance, that it says correctly what the linked page claims, and that the
+   `node scripts/hacker-news.mjs --thread ID`. Test that the item gives both sides and
+   does not say which one is larger, that a reader who did not see the thread
+   understands it, that it says correctly what the linked page claims, and that the
    title or the text does not state one person's claim as a fact. Points and
    comments change each hour, so a small difference is not a problem.
 6. Search results are summaries and can be wrong. Before you report a problem,
