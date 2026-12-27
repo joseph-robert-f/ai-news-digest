@@ -3,11 +3,15 @@
 
 import { hostOf, isIsoDate, normalUrl, readEdition, textOf, find, wordCount } from './digest.mjs';
 
-const KEYS = { entry: ['topic', 'was', 'now'], was: ['edition', 'says'], now: ['says', 'date', 'edition', 'source'] };
+const KEYS = { entry: ['topic', 'was', 'now'], was: ['edition', 'says', 'trueAgain'], now: ['says', 'date', 'edition', 'source'] };
 const isObject = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
 const numbers = (s) => s.match(/\d+(?:[.,]\d+)*/g) || [];
 
-// `editions` comes from listEditions(). `old` is the file on main, to find lost entries.
+// The entries that a script can use. A bad file must not stop the daily run.
+export const wellFormed = (data) => (isObject(data) && Array.isArray(data.changes) ? data.changes : [])
+  .filter((c) => isObject(c) && typeof c.topic === 'string' && Array.isArray(c.was) && c.was.every(isObject) && isObject(c.now) && typeof c.now.says === 'string');
+
+// `editions` comes from listEditions(). `old` is the file on main, for a daily run.
 export function checkChanges({ data, editions, today, rules, old }) {
   const out = [];
   if (!isObject(data) || !Array.isArray(data.changes)) return ['changes.json must be { "changes": [ ... ] }'];
@@ -36,7 +40,7 @@ export function checkChanges({ data, editions, today, rules, old }) {
     const inEdition = (s, date) => {
       const p = page(date);
       if (!p) { out.push(`${at}: there is no edition for ${date}`); return; }
-      for (const n of numbers(s)) if (!p.text.includes(n)) out.push(`${at}: the number ${n} is not in the ${date} edition`);
+      for (const n of numbers(s)) if (!new RegExp(`(?<![\\d.,])${n.replace(/\./g, '\\.')}(?!\\d|[.,]\\d)`).test(p.text)) out.push(`${at}: the number ${n} is not in the ${date} edition`);
     };
     if (typeof c.topic !== 'string' || c.topic.trim() !== c.topic || !wordCount(c.topic) || wordCount(c.topic) > 6) out.push(`${at}: "topic" needs 1 to 6 words`);
     else if (topics.size === topics.add(c.topic.toLowerCase()).size) out.push(`${at}: this topic is in the file twice. Use one entry for each topic`);
@@ -44,7 +48,8 @@ export function checkChanges({ data, editions, today, rules, old }) {
     for (const w of c.was) {
       if (says(w.says, 'was')) inEdition(w.says, w.edition);
       if (seen.size === seen.add(w.edition).size) out.push(`${at}: "was" has the ${w.edition} edition twice`);
-      if (w.says === c.now.says) out.push(`${at}: "was" and "now" say the same thing`);
+      if (w.trueAgain !== undefined && w.trueAgain !== true) out.push(`${at}: "trueAgain" can only be true`);
+      if (w.says === c.now.says && !w.trueAgain) out.push(`${at}: "was" and "now" say the same thing`);
     }
     const { now } = c;
     says(now.says, 'now');
@@ -52,6 +57,7 @@ export function checkChanges({ data, editions, today, rules, old }) {
     if (typeof now.source !== 'string' || !/^https:\/\/[^/\s]+\.[^/\s]+/.test(now.source)) out.push(`${at}: "source" must be a full https address`);
     else {
       const host = hostOf(now.source);
+      if (!normalUrl(now.source).includes('/')) out.push(`${at}: the source must be the page of the report, not a home page`);
       if ([...rules.weakSources, ...rules.ownSites].some((w) => host === w || host.endsWith(`.${w}`))) out.push(`${at}: replace the source ${host} with the original report`);
       if (now.edition !== undefined && page(now.edition) && !page(now.edition).links.has(normalUrl(now.source))) out.push(`${at}: the source must be one of the links in the ${now.edition} edition`);
     }
@@ -62,11 +68,20 @@ export function checkChanges({ data, editions, today, rules, old }) {
     }
   }
   // What the site said does not change later, so a daily run only adds.
-  for (const c of old?.changes || []) {
-    const mine = data.changes.find((x) => x?.topic === c.topic);
-    if (!mine) { out.push(`changes.json: the topic "${c.topic}" is gone. Put it back`); continue; }
-    const said = [...c.was, ...(c.now.edition && c.now.says !== mine.now?.says ? [c.now] : [])];
-    for (const w of said) if (!mine.was?.some?.((x) => x?.edition === w.edition)) out.push(`changes.json, "${c.topic}": "was" must hold what the ${w.edition} edition said: ${w.says}`);
+  if (old !== undefined) {
+    const mine = new Map(wellFormed(data).map((c) => [c.topic, c]));
+    const before = new Map(wellFormed(old).map((c) => [c.topic, c]));
+    for (const [topic, c] of before) {
+      const m = mine.get(topic);
+      if (!m) { out.push(`changes.json: the topic "${topic}" is gone. Put it back`); continue; }
+      for (const w of c.was) if (!m.was.some((x) => x.edition === w.edition && x.says === w.says)) out.push(`changes.json, "${topic}": put back in "was", in the same words, what the ${w.edition} edition said: ${w.says}`);
+      const reworded = c.now.edition === m.now.edition && c.now.date === m.now.date;
+      if (c.now.edition && !reworded && !m.was.some((x) => x.edition === c.now.edition)) out.push(`changes.json, "${topic}": "was" must hold what the ${c.now.edition} edition said: ${c.now.says}`);
+    }
+    for (const [topic, c] of mine) for (const w of c.was) {
+      if (before.get(topic)?.was.some((x) => x.edition === w.edition)) continue;
+      if (w.edition === today) out.push(`changes.json, "${topic}": today's edition cannot be in "was". If it is wrong, correct the edition`);
+    }
   }
   return [...new Set(out)];
 }

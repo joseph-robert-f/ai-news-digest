@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
-import { checkChanges } from './lib/changes.mjs';
+import { checkChanges, wellFormed } from './lib/changes.mjs';
 import { easternNow, listEditions } from './lib/digest.mjs';
 
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), 'utf8');
@@ -9,7 +9,7 @@ const rules = JSON.parse(await read('scripts/edition-rules.json'));
 
 // The front page holds these functions, so test the code that readers run.
 const code = /<script id="changes-logic">([\s\S]*?)<\/script>/.exec(await read('index.html'))[1];
-const { usableChanges, changesForReader, changesForEdition, changesSince } = new Function(`${code}; return { usableChanges, changesForReader, changesForEdition, changesSince };`)();
+const { usableChanges, changesForReader, changesForEdition, tell } = new Function(`${code}; return { usableChanges, changesForReader, changesForEdition, tell };`)();
 
 const ceo = {
   topic: 'Nvidia CEO',
@@ -29,10 +29,36 @@ test('A reader sees a change only if they read the old statement last', () => {
 });
 
 test('A line stays until the next edition, and does not come back', () => {
-  const told = { 'Nvidia CEO': { says: ceo.now.says, on: LATEST } };
+  const told = { 'Nvidia CEO': { says: ceo.now.says, on: LATEST, done: false } };
   assert.equal(lines(['2026-11-13'], told).length, 1);
   assert.equal(lines(['2026-11-13'], told, [ceo], '2026-12-28').length, 0);
-  assert.equal(lines(['2026-11-13'], { 'Nvidia CEO': { says: ceo.now.says, on: '' } }).length, 0, 'after "Got it"');
+  assert.equal(lines(['2026-11-13'], { 'Nvidia CEO': { says: ceo.now.says, on: LATEST, done: true } }).length, 0, 'after "Got it"');
+});
+
+test('A line comes back if a later edition was wrong again', () => {
+  const told = { 'Nvidia CEO': { says: ceo.now.says, on: '2026-11-24', done: true } };
+  assert.equal(lines(['2026-11-13'], told, [ceo], '2026-11-30').length, 0);
+  assert.deepEqual(lines(['2026-11-13', '2026-11-29'], told, [ceo], '2026-11-30'), ['Huang is a former CEO -> The board reinstated Huang']);
+  told['Nvidia CEO'].on = '2026-11-30';
+  assert.equal(lines(['2026-11-13', '2026-11-29'], told, [ceo], '2026-12-01').length, 0);
+});
+
+test('An old tab does not replace a newer record', () => {
+  const l = [{ topic: 'A', was: 'x', now: { says: 'new' } }];
+  const after = (first) => { const told = { A: first }; tell(told, l, '2026-12-27', false); return told.A; };
+  assert.deepEqual(after({ says: 'newer', on: '2026-12-28', done: false }), { says: 'newer', on: '2026-12-28', done: false });
+  assert.equal(after({ says: 'new', on: '2026-12-27', done: true }).done, true);
+  assert.equal(after({ says: 'old', on: '2026-12-26', done: true }).says, 'new');
+  assert.deepEqual(after(3), { says: 'new', on: '2026-12-27', done: false });
+});
+
+test('A statement that is true again is left out', () => {
+  const rule = { ...ceo, was: [{ edition: '2026-12-05', says: 'The rule is in force', trueAgain: true }, { edition: '2026-12-12', says: 'A court blocked the rule' }] };
+  const [usable] = usableChanges({ changes: [rule] });
+  assert.deepEqual(changesForEdition([usable], '2026-12-05'), []);
+  assert.deepEqual(lines(['2026-12-05'], {}, [usable]), []);
+  assert.equal(lines(['2026-12-05', '2026-12-12'], {}, [{ ...usable, now: { ...usable.now, edition: undefined } }]).length, 1);
+  assert.deepEqual(usableChanges({ changes: [{ ...ceo, was: [rule.was[0]] }] }), []);
 });
 
 test('A second change starts from what the strip said', () => {
@@ -45,15 +71,6 @@ test('A change that no edition reported is still shown', () => {
   const { edition, ...now } = ceo.now;
   assert.equal(edition, '2026-11-24');
   assert.equal(lines(['2026-11-13', '2026-11-24', '2026-12-26'], {}, [{ ...ceo, now }]).length, 1);
-});
-
-test('With the date of the last visit, only later changes are listed', () => {
-  const since = (d, c = ceo) => changesSince([c], d).map((l) => l.was);
-  assert.deepEqual(since('2026-11-12'), []);
-  assert.deepEqual(since('2026-11-14'), ['Huang has resigned']);
-  assert.deepEqual(since('2026-11-23'), ['The resignation is unconfirmed'], 'the event was before, the report was after');
-  assert.deepEqual(since('2026-11-24'), []);
-  assert.deepEqual(since('2026-12-12'), [], 'nothing changed after that date');
 });
 
 test('An old edition lists only what it said itself', () => {
@@ -89,6 +106,9 @@ test('A bad file is reported', () => {
   has(checkChanges({ data: [], editions, today: LATEST, rules }), /must be/);
   has(check([ceo, { ...ceo, topic: 'nvidia ceo' }]), /twice/);
   has(check([null]), /needs "topic"/);
+  has(check(withNow({ says: 'The board voted 31-0 for Huang' })), /number 31 is not in/);
+  has(check(withNow({ source: 'https://nvidia.com/', edition: undefined })), /not a home page/);
+  has(check(withWas({ ...ceo.was[0], trueAgain: 'yes' })), /can only be true/);
   has(check([{ ...ceo, kind: 'x' }]), /"kind" is not a field/);
   has(check(withNow({ source: 'https://other.com/1' })), /one of the links/);
   has(check(withNow({ source: 'http://nvidia.com/news/1' })), /full https/);
@@ -109,11 +129,23 @@ test('A daily run can add, but it cannot drop what an edition said', () => {
   const old = { changes: [ceo] };
   assert.deepEqual(check([ceo], { old }), []);
   has(check([], { old }), /topic "Nvidia CEO" is gone/);
-  has(check(withWas(ceo.was[0], ceo.was[1]), { old }), /must hold what the 2026-11-29 edition said/);
+  has(check(withWas({ ...ceo.was[0], says: 'Huang was promoted' }, ...ceo.was.slice(1)), { old }), /in the same words/);
+  has(check([ceo], { old: { changes: [] }, today: '2026-11-29' }), /today's edition cannot be in "was"/);
+  assert.deepEqual(check(withNow({ says: 'The board brought Huang back' }), { old }), [], 'a better wording of "now"');
+  assert.deepEqual(check([{ ...ceo, was: [{ ...ceo.was[0], trueAgain: true }, ...ceo.was.slice(1)] }], { old }), []);
+  has(check(withWas(ceo.was[0], ceo.was[1]), { old }), /what the 2026-11-29 edition said/);
   const next = { says: 'Huang took a new role', date: '2026-11-29', edition: '2026-11-30', source: 'https://nvidia.com/news/1' };
   const more = [...editions, page('2026-11-30', 'New role')];
   has(check([{ ...ceo, now: next }], { old, editions: more }), /must hold what the 2026-11-24 edition said/);
   assert.deepEqual(check([{ ...ceo, was: [...ceo.was, { edition: '2026-11-24', says: ceo.now.says }], now: next }], { old, editions: more }), []);
+});
+
+test('A bad file on main does not stop the next daily run', () => {
+  for (const x of [null, 4, [], {}, { changes: {} }, { changes: [null, 1, {}, { topic: 'A', was: {}, now: {} }, { topic: 'A', was: [null], now: { says: 'x' } }, { topic: 'A', was: [] }] }]) {
+    assert.deepEqual(wellFormed(x), []);
+    assert.deepEqual(check([ceo], { old: x }), []);
+    assert.ok(Array.isArray(checkChanges({ data: x, editions, today: LATEST, rules, old: x })));
+  }
 });
 
 test('changes.json is correct', async () => {

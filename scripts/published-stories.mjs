@@ -7,6 +7,7 @@
 import { join } from 'node:path';
 import { readFile } from 'node:fs/promises';
 import { ROOT, easternNow, isIsoDate, listEditions, publishedStories, readEdition } from './lib/digest.mjs';
+import { wellFormed } from './lib/changes.mjs';
 
 const argv = process.argv.slice(2);
 const opt = (n, d) => { const i = argv.indexOf(n); return i < 0 ? d : argv[i + 1]; };
@@ -27,7 +28,7 @@ if (!stories.length) console.log('No story found.');
 
 const last = (await listEditions()).filter((e) => e.date && e.date < before).at(-1);
 const open = last ? readEdition(last.html).watch : [];
-const { changes } = JSON.parse(await readFile(join(ROOT, 'changes.json'), 'utf8').catch(() => '{"changes":[]}'));
-const topics = changes.filter((c) => JSON.stringify(c).toLowerCase().includes(text));
+const changes = await readFile(join(ROOT, 'changes.json'), 'utf8').then(JSON.parse).catch(() => null);
+const topics = wellFormed(changes).filter((c) => JSON.stringify(c).toLowerCase().includes(text));
 if (topics.length) console.log(`\n## Topics in changes.json. Is "now" still true?\n${topics.map((c) => `- ${c.topic}: ${c.now.says} (${c.now.date})`).join('\n')}`);
 if (last && !text) console.log(`\n## Watch list of the ${last.date} edition\n${open.map((w) => `- ${w.text}`).join('\n') || 'This edition has no watch list.'}`);

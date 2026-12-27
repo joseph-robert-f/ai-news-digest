@@ -84,7 +84,8 @@ Work from facts to text. Do all the research before you write.
     - `STOP`: the edition must not go live. Correct the problem. If you cannot,
       do not commit, and report the problem.
     - `FIX`: repair the edition and check again, at most two times. Then publish
-      it, and list what is left in your report.
+      it, and list what is left in your report. But if a line about `changes.json` is
+      left, run `git checkout origin/main -- changes.json`. A wrong line must not go live.
     - `NOTE`: read it and decide.
     Add a number or a quotation to the notes only if a source gives it.
     If you change the page after this, run the check again.
@@ -182,10 +183,14 @@ topic:
   leave "edition" out and use the original report.
 - If the topic is in the file and its "now" is out of date, such as "says he will sign"
   after the signature, do not make a new entry. Move that text to "was" with its edition,
-  and write the new "now". If "now" is still true, leave it, because the page strikes
-  through everything in "was". Then make a new entry for the new fact.
-- Put a new entry at the top. Use 3 to 12 plain words for each "says", without a final
-  period. Do not delete or change what an earlier edition said.
+  and write the new "now". If that "now" has no edition, only replace it. If "now" is
+  still true, leave it, because the page strikes through everything in "was". Then make a
+  new entry with a different topic name for the new fact.
+- If a "was" line becomes true again, such as a rule that a court blocked and then put
+  back, add `"trueAgain": true` to that line. The page then leaves it out.
+- Put a new entry at the top. Use 3 to 12 plain words, and at most 90 characters, for
+  each "says", without a final period. Do not delete or change what an earlier edition
+  said.
 
 ## Quality bar
 
