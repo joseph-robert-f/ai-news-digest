@@ -1,14 +1,40 @@
 {
   "changes": [
     {
+      "topic": "Location checks in the chip bill",
+      "was": [
+        { "edition": "2026-12-22", "says": "The chip bill would require location tracking in AI chips" }
+      ],
+      "now": {
+        "says": "The bill accepts audits or attestations instead of location checks",
+        "date": "2026-12-21",
+        "edition": "2026-12-28",
+        "source": "https://www.govinfo.gov/app/details/BILLS-119s6088enr"
+      }
+    },
+    {
+      "topic": "Distillation in the chip bill",
+      "was": [
+        { "edition": "2026-12-23", "says": "The chip-export package bans distillation of US models" }
+      ],
+      "now": {
+        "says": "The bill orders a list of mass copiers of US models, not a ban",
+        "date": "2026-12-21",
+        "edition": "2026-12-28",
+        "source": "https://www.govinfo.gov/app/details/BILLS-119s6088enr"
+      }
+    },
+    {
       "topic": "Trump on the chip bill",
       "was": [
+        { "edition": "2026-12-22", "says": "The chip-export limits are one signature from law" },
+        { "edition": "2026-12-23", "says": "The chip-export package awaits Trump’s signature" },
         { "edition": "2026-12-24", "says": "Trump says “We’ll see” on signing the chip-export bill" },
         { "edition": "2026-12-25", "says": "The chip-export package still depends on one signature" },
         { "edition": "2026-12-26", "says": "Trump says he will sign the chip-export bill" }
       ],
       "now": {
-        "says": "Trump will not sign the chip bill, but will not veto it",
+        "says": "Trump will let the chip bill become law without his signature",
         "date": "2026-12-27",
         "edition": "2026-12-28",
         "source": "https://www.cbsnews.com/news/trump-chip-export-bill-will-not-sign-allow-to-move-forward/"

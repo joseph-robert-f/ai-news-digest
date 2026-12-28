@@ -27,9 +27,11 @@ Work from facts to text. Do all the research before you write.
    Then run `node scripts/hacker-news.mjs`. It lists the AI threads with the most
    points on Hacker News. A thread can lead you to a story. It cannot be its source.
 3. **Search the rest of the field for the last seven days, not only yesterday.**
-   Large stories were missed because each search named one date. Make at least
-   one `standard` search for each topic, with words such as "this week" or a date
-   range:
+   Large stories were missed because `standard` searches gave articles that were months
+   old. Make at least one `extended` search for each topic. Word it as a headline, with who,
+   what and the month: "governor signs data center law <month> <year>", "court orders tech
+   company to stop <month> <year>". Do not use a long list with OR. If a topic has two
+   names, such as Meta and xAI, search for each. The topics:
    OpenAI; Anthropic; Google; Meta and xAI; Microsoft and Amazon; Nvidia and
    chips; new export control laws; export enforcement, such as the Entity List and smuggling
    cases; Chinese labs; US federal policy and courts; US state laws; data centers
@@ -38,8 +40,9 @@ Work from facts to text. Do all the research before you write.
    on the last watch list.
    Start your notes with one line for each topic: the largest event of the week,
    its date, and "published" or "new". A large event that is "new" is a candidate,
-   even if it is six days old. If a topic search finds little, search for a named
-   event from the feeds or the roundups.
+   even if it is six days old. Write "nothing large" only if the search gave articles from
+   the last seven days. If they are older, search at most two more times, with other words
+   or for a named event from the feeds or the roundups. Then write "nothing found".
 4. **Choose.** Take the three stories that change a decision for the most
    readers as deep stories, and four to six others as briefs. At least two deep
    stories need a fact from the last three days. If an earlier edition missed a
