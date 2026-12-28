@@ -3,13 +3,15 @@
     {
       "topic": "Trump on the chip bill",
       "was": [
-        { "edition": "2026-12-24", "says": "Trump says “We’ll see” on signing the chip-export bill" }
+        { "edition": "2026-12-24", "says": "Trump says “We’ll see” on signing the chip-export bill" },
+        { "edition": "2026-12-25", "says": "The chip-export package still depends on one signature" },
+        { "edition": "2026-12-26", "says": "Trump says he will sign the chip-export bill" }
       ],
       "now": {
-        "says": "Trump says he will sign the chip-export bill",
-        "date": "2026-12-24",
-        "edition": "2026-12-26",
-        "source": "https://abcnews.com/Politics/trump-hell-sign-chip-export-control-bill-congress/story?id=139175009"
+        "says": "Trump will not sign the chip bill, but will not veto it",
+        "date": "2026-12-27",
+        "edition": "2026-12-28",
+        "source": "https://www.cbsnews.com/news/trump-chip-export-bill-will-not-sign-allow-to-move-forward/"
       }
     },
     {
