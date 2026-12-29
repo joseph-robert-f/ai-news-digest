@@ -1,9 +1,22 @@
 {
   "changes": [
     {
+      "topic": "Illinois AI safety law",
+      "was": [
+        { "edition": "2026-07-13", "says": "Illinois’s AI safety law takes effect on 1 January 2028" }
+      ],
+      "now": {
+        "says": "Illinois’s law starts 1 January 2027; its framework and audit duties start in 2028",
+        "date": "2026-07-06",
+        "source": "https://www.ilga.gov/documents/legislation/PublicActs/104/104-0538.htm"
+      }
+    },
+    {
       "topic": "Location checks in the chip bill",
       "was": [
-        { "edition": "2026-12-22", "says": "The chip bill would require location tracking in AI chips" }
+        { "edition": "2026-12-22", "says": "The chip bill would require location tracking in AI chips" },
+        { "edition": "2026-12-23", "says": "The chip-export package adds chip tracking" },
+        { "edition": "2026-12-25", "says": "The chip-export package includes chip-location verification" }
       ],
       "now": {
         "says": "The bill accepts audits or attestations instead of location checks",

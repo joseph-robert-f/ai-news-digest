@@ -34,10 +34,10 @@ Work from facts to text. Do all the research before you write.
    names, such as Meta and xAI, search for each. The topics:
    OpenAI; Anthropic; Google; Meta and xAI; Microsoft and Amazon; Nvidia and
    chips; new export control laws; export enforcement, such as the Entity List and smuggling
-   cases; Chinese labs; US federal policy and courts; US state laws; data centers
-   and power; EU and UK policy; courts outside the US; funding and deals; AI safety incidents and evaluations;
-   security; developer tools; research; one weekly AI news roundup; and each open item
-   on the last watch list.
+   cases; Chinese labs; US federal policy and courts; US state laws; data centers;
+   the power grid, such as shortfalls and grid operators; EU and UK policy; courts outside
+   the US; funding and deals; AI safety incidents and evaluations; security; developer
+   tools; research; one weekly AI news roundup; and each open item on the last watch list.
    Start your notes with one line for each topic: the largest event of the week,
    its date, and "published" or "new". A large event that is "new" is a candidate,
    even if it is six days old. Write "nothing large" only if the search gave articles from
@@ -79,9 +79,10 @@ Work from facts to text. Do all the research before you write.
     task prompt names for the fact-check. Give it only the path and the date of the
     edition, and tell it to read `docs/fact-check-prompt.md` and do that task. Do not
     give it your notes or your opinion. Correct each problem that has evidence, and add
-    the source to your notes. If you do not agree with a problem, search once more, then
-    decide. If you cannot start an agent, do the task yourself and say so in your
-    report.
+    the source to your notes. If a correction changes a fact, make one search for the new
+    fact before you write it. Keep who says it, and keep its limits: a deal is not yet a
+    law. If you do not agree with a problem, search once more, then decide. If you cannot
+    start an agent, do the task yourself and say so in your report.
 11. **Check it.** Run `node scripts/build-manifest.mjs`, then
     `node scripts/check-edition.mjs --notes /tmp/digest-notes.md --changed`.
     - `STOP`: the edition must not go live. Correct the problem. If you cannot,
