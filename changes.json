@@ -1,6 +1,19 @@
 {
   "changes": [
     {
+      "topic": "Gemini 4 Carbon access",
+      "was": [
+        { "edition": "2026-11-01", "says": "Gemini 4 Carbon is only for cyber defenders for now" },
+        { "edition": "2026-11-07", "says": "Gemini 4 Carbon is limited to vetted cyber defenders" },
+        { "edition": "2026-11-12", "says": "Gemini 4 Carbon is not open to the public" }
+      ],
+      "now": {
+        "says": "Google opened Gemini 4 Carbon to paying developers and AI Ultra subscribers",
+        "date": "2026-11-10",
+        "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/"
+      }
+    },
+    {
       "topic": "Nvidia as a model maker",
       "was": [
         { "edition": "2026-12-26", "says": "Nvidia had not confirmed a pivot to being a frontier AI company" }

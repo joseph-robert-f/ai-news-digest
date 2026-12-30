@@ -60,3 +60,30 @@ For each problem: the exact words of the edition, what is wrong, what the source
 says, the URL, and "serious" or "minor". A problem is serious if a reader would act
 on it or repeat it wrongly. Then give the number of claims that you tested, and list
 the claims that you could not test. Report no problem without evidence.
+
+## Second look
+
+This is a different, shorter task, for a new agent. The writer corrected the edition after
+the report of the first fact-checker. A correction often repairs the fact and breaks the
+sentence. Test only the text that changed. Do not check the full edition again, and do not
+change any file.
+
+1. Run `diff /tmp/digest-draft.html "<path of the edition>"`. Lines with `<` are the draft
+   and lines with `>` are the corrected text. Run `git diff origin/main -- changes.json` too.
+2. Read each changed story in full, as a reader who never saw the draft. Look for:
+   - **Lost source.** The draft said who reports or claims it, and the new text does not.
+     At a glance needs "reportedly" or a name too.
+   - **Lost limit.** A year, a version, "up to", "in one test" or "not confirmed" is gone.
+   - **New join.** A colon, "so" or "because" makes one statement the reason for another,
+     and the source does not.
+   - **Wrong date for a fact.** The text gives a fact to one report, and it comes from
+     another.
+   - **Unclear word.** A person, a product or a term is used before the text says who or
+     what it is, or the reader cannot tell whose it is.
+   - **Advice that no longer follows** from the facts beside it.
+3. Search only for a fact that is new in the corrected text. Make at most five searches,
+   and send them in one turn.
+
+For each problem, give the exact words, what is wrong, and new words of about the same
+length. Give a URL if the problem is about a fact. Do not report matters of taste. If the
+changed text is good, say so.
