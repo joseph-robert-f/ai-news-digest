@@ -1,6 +1,18 @@
 {
   "changes": [
     {
+      "topic": "Nvidia as a model maker",
+      "was": [
+        { "edition": "2026-12-26", "says": "Nvidia had not confirmed a pivot to being a frontier AI company" }
+      ],
+      "now": {
+        "says": "Jensen Huang says Nvidia will be a frontier AI model company",
+        "date": "2026-12-22",
+        "edition": "2026-12-30",
+        "source": "https://tech.yahoo.com/ai/articles/nvidia-wants-build-ai-models-164134955.html"
+      }
+    },
+    {
       "topic": "Illinois AI safety law",
       "was": [
         { "edition": "2026-07-13", "says": "Illinois’s AI safety law takes effect on 1 January 2028" }

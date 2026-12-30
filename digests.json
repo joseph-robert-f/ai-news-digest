@@ -1,7 +1,16 @@
 {
-  "generated": "2026-12-29T15:16:42.827Z",
-  "count": 163,
+  "generated": "2026-12-30T10:39:28.516Z",
+  "count": 164,
   "digests": [
+    {
+      "date": "2026-12-30",
+      "title": "AI News Digest — 30 December 2026",
+      "path": "2026/December/28 December - 3 January/30 December AI News Digest Report.html",
+      "year": 2026,
+      "month": "December",
+      "week": "28 December - 3 January",
+      "summary": "Google says an intruder copied code from two Gemini 4 models, and developers report that Claude Opus changed or cut their work without telling them."
+    },
     {
       "date": "2026-12-29",
       "title": "AI News Digest — 29 December 2026",
