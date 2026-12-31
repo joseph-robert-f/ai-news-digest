@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- IMPORTANT: keep the date as "D Month YYYY" — the site reads it from here. -->
+  <title>AI News Digest &mdash; 31 December 2026</title>
+  <!-- One-line executive summary. The site uses this as the archive preview. -->
+  <meta name="description" content="Anthropic says security comes first in 2027, even if model work slows, as five AI chiefs agree to face a House hearing on 9 February.">
+  <style>
+    :root {
+      --ink: #17181c;
+      --muted: #6b7280;
+      --faint: #9aa1a9;
+      --line: #ececef;
+      --bg: #ffffff;
+      --panel: #fafafa;
+      --accent: #2563eb;
+      --maxw: 720px;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: var(--maxw); margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+
+    .masthead { margin-bottom: 2.25rem; }
+    .eyebrow {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem;
+    }
+    .masthead h1 {
+      font-size: 2rem; font-weight: 700; letter-spacing: -0.02em;
+      margin: 0 0 0.6rem; line-height: 1.15;
+    }
+    .subline {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem;
+      color: var(--muted); font-size: 0.9rem;
+    }
+    .subline .dot { color: var(--faint); }
+    .readtime {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-weight: 600; color: var(--ink);
+      background: var(--panel); border: 1px solid var(--line);
+      padding: 0.12rem 0.55rem; border-radius: 999px; font-size: 0.82rem;
+    }
+
+    .glance {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: 12px; padding: 1.25rem 1.5rem 1.4rem; margin-bottom: 2.5rem;
+    }
+    .glance h2 {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted); margin: 0 0 0.85rem;
+    }
+    .bullets { margin: 0; padding: 0; list-style: none; counter-reset: g; }
+    .bullets li {
+      position: relative; padding-left: 2rem; margin-bottom: 0.7rem;
+      font-size: 0.98rem;
+    }
+    .bullets li:last-child { margin-bottom: 0; }
+    .bullets li::before {
+      counter-increment: g; content: counter(g);
+      position: absolute; left: 0; top: 0.05rem;
+      width: 1.4rem; height: 1.4rem; border-radius: 50%;
+      background: var(--accent); color: #fff;
+      font-size: 0.75rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .bullets li strong { font-weight: 700; }
+
+    .section-title {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted); margin: 0 0 1.1rem;
+    }
+    .group { margin-bottom: 2.25rem; }
+    .story { padding: 1.5rem 0; border-top: 1px solid var(--line); }
+    .story:first-of-type { border-top: none; padding-top: 0; }
+    .kicker { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.4rem; }
+    .tag {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--accent);
+    }
+    .kicker .when { font-size: 0.78rem; color: var(--muted); }
+    .story h3 { font-weight: 700; letter-spacing: -0.01em; margin: 0 0 0.6rem; line-height: 1.3; font-size: 1.05rem; }
+    .story[data-kind="deep"] h3 { font-size: 1.28rem; }
+    .story p { margin: 0 0 0.65rem; color: #2c2f36; }
+    .story p b { color: var(--ink); }
+    .story .sources { margin: 0; font-size: 0.82rem; color: var(--muted); }
+
+    .watchlist { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem 1.5rem; }
+    .watchlist ul { margin: 0; padding: 0; list-style: none; }
+    .watchlist li { margin-bottom: 0.6rem; font-size: 0.95rem; }
+    .watchlist li:last-child { margin-bottom: 0; }
+    .watchlist time { font-weight: 700; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    footer {
+      margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line);
+      color: var(--faint); font-size: 0.82rem;
+    }
+    @media (max-width: 480px) { main { padding: 2rem 1.15rem 3rem; } .masthead h1 { font-size: 1.6rem; } }
+  </style>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <div class="eyebrow">AI Executive Brief</div>
+    <h1>31 December 2026</h1>
+    <div class="subline">
+      <span class="readtime" id="readtime">&mdash; min read</span>
+      <span class="dot">&middot;</span>
+      <span>Latest AI news and noteworthy updates</span>
+    </div>
+  </header>
+
+  <section class="glance">
+    <h2>At a glance</h2>
+    <ol class="bullets" data-summary>
+      <li><strong>Anthropic puts security first.</strong> Chief executive Dario Amodei said on 30 December that it comes first in 2027, even if model work slows.</li>
+      <li><strong>AI chiefs will face the House.</strong> Five, including Sam Altman and Elon Musk, have agreed to testify on 9 February, a committee announced.</li>
+      <li><strong>SpaceX reportedly trained Grok on Claude.</strong> The New York Times says this ran over a year; Musk calls the amount &ldquo;microscopic.&rdquo;</li>
+      <li><strong>AI for one attack cost little.</strong> Microsoft estimates one attacker spent about $30 on AI models over five days targeting financial institutions.</li>
+      <li><strong>Check Copilot billing.</strong> Since 30 December, organizations that never chose may pay for licensed members&rsquo; code reviews.</li>
+    </ol>
+  </section>
+
+  <section class="group">
+    <h2 class="section-title">Top stories</h2>
+
+    <article class="story" data-kind="deep" data-date="2026-12-30">
+      <div class="kicker"><span class="tag">Security</span><span class="when">30 Dec</span></div>
+      <h3>Anthropic puts security first for 2027, even if models slow</h3>
+      <p data-part="happened"><b>What happened:</b> Chief executive Dario Amodei wrote on X on 30 December that security is Anthropic&rsquo;s top priority in the new year, even if that slows model development. He said the company avoided compromise in this week&rsquo;s attacks. Reuters, citing one source, reported that Anthropic had detected and blocked intrusion attempts and found no sign that anything was taken.</p>
+      <p data-part="new"><b>What is new:</b> The <a href="../../../?date=2026-12-02" target="_top">2 December edition</a> reported that Anthropic pushed its next pretraining run to January. The attempted intrusions and this pledge, made days after <a href="../../../?date=2026-12-30" target="_top">Google&rsquo;s code theft</a>, are new.</p>
+      <p data-part="matters"><b>Why it matters:</b> Do not build a plan around a date for Anthropic&rsquo;s next model. And check your own logins to model and test systems: AI labs are now targets.</p>
+      <p data-part="other"><b>Other side:</b> Reuters could not establish whether one attacker was behind both the Google and Anthropic incidents. Anthropic has not said how it stopped the attempts.</p>
+      <p data-part="watch"><b>Watch:</b> Whether the delayed pretraining starts in January; Anthropic has said it may wait longer if security progress falls short.</p>
+      <p class="sources">Sources: <a href="https://x.com/DarioAmodei/status/2138418069097906601">Dario Amodei: post on security</a> (primary) &middot; <a href="https://interestingengineering.com/ai-robotics/anthropic-foils-hacking-attempts-google-gemini-code-theft">Interesting Engineering: Anthropic foils hacking attempts</a> &middot; <a href="https://www.benzinga.com/markets/tech/26/12/64522221/anthropic-ceo-dario-amodei-avoided-attacks-security-top-priority-new-year">Benzinga: security is top priority for 2027</a> &middot; <a href="https://gizmodo.com/anthropic-delays-next-ai-model-training-as-sabotage-allegations-swirl-2000846921">Gizmodo: the training delay</a></p>
+    </article>
+    <article class="story" data-kind="deep" data-date="2026-12-29">
+      <div class="kicker"><span class="tag">Congress</span><span class="when">29 Dec</span></div>
+      <h3>Five AI chiefs agree to face the House on 9 February</h3>
+      <p data-part="happened"><b>What happened:</b> Representative Frank Pallone, incoming Democratic chair of the House Energy and Commerce Committee, said on 29 December that Sam Altman, Dario Amodei, Sundar Pichai, Mark Zuckerberg and Elon Musk will testify voluntarily on 9 February. Senator Bernie Sanders, incoming chair of the Senate health committee, separately asked those five and Microsoft&rsquo;s Satya Nadella to appear.</p>
+      <p data-part="new"><b>What is new:</b> First coverage of the hearing. The <a href="../../../?date=2026-12-17" target="_top">17 December edition</a> reported House Democrats&rsquo; AI agenda; now company chiefs have agreed to answer questions on it.</p>
+      <p data-part="matters"><b>Why it matters:</b> Democrats take control of both chambers in January. If you buy from these companies, expect public questions about their products and possible new federal rules in 2027.</p>
+      <p data-part="other"><b>Other side:</b> The hearing&rsquo;s topics and format are not confirmed, Sanders has set no date, and the Trump administration has favoured voluntary safeguards.</p>
+      <p data-part="watch"><b>Watch:</b> 9 February, the House hearing. Pallone says he is ready to deliver &ldquo;strong, enforceable guardrails.&rdquo;</p>
+      <p class="sources">Sources: <a href="https://democrats-energycommerce.house.gov/media/press-releases/pallone-announces-february-9-hearing-ai-ceos">House Energy and Commerce Democrats: hearing announcement</a> (primary) &middot; <a href="https://www.sanders.senate.gov/press-releases/news-sanders-calls-on-ai-ceos-to-testify-before-help-committee/">Senator Sanders: invitation to testify</a> &middot; <a href="https://www.cnbc.com/2026/12/29/house-democrats-ai-hearing-musk-altman-zuckerberg.html">CNBC: House calls AI chiefs</a> &middot; <a href="https://www.rte.ie/news/business/2026/1230/1604334-musk-zuckerberg-altman-to-face-us-congress-ai-hearing/">RT&Eacute;: AI chiefs to face hearing</a></p>
+    </article>
+    <article class="story" data-kind="deep" data-date="2026-12-30">
+      <div class="kicker"><span class="tag">Models</span><span class="when">30 Dec</span></div>
+      <h3>SpaceX reportedly trained Grok on Claude, against Anthropic&rsquo;s terms</h3>
+      <p data-part="happened"><b>What happened:</b> The New York Times reported on 30 December that SpaceX engineers used Claude&rsquo;s answers to train their Grok model for more than a year, which Anthropic&rsquo;s terms forbid. The paper, citing current and former employees, says one project sought a million coding examples and stopped near 100,000, and that the engineers training Grok lost access in November after Anthropic complained.</p>
+      <p data-part="new"><b>What is new:</b> First coverage here. Musk did not deny using Claude&rsquo;s answers but called the amount &ldquo;microscopic,&rdquo; and said he cut off access himself.</p>
+      <p data-part="matters"><b>Why it matters:</b> Before your team trains or tunes a model on another vendor&rsquo;s answers, read the terms. Here the Times says Tesla staff also lost Claude for days.</p>
+      <p data-part="other"><b>Other side:</b> Anthropic declined to comment. The Times is itself suing SpaceX&rsquo;s AI unit, and Musk says the material is irrelevant to Grok&rsquo;s training.</p>
+      <p data-part="watch"><b>Watch:</b> Any statement from Anthropic, and whether it uses the right to audit SpaceX that the Times says it gained.</p>
+      <p class="sources">Sources: <a href="https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html">New York Times: SpaceX used Anthropic AI</a> (primary) &middot; <a href="https://virginiabusiness.com/spacex-engineers-covertly-used-anthropic-ai-to-train-grok-nyt/">Virginia Business: Reuters account</a> &middot; <a href="https://thenextweb.com/news/spacex-grok-training-claude-anthropic-distillation">The Next Web: Musk disputes report</a> &middot; <a href="https://interestingengineering.com/ai-robotics/elon-musk-spacex-anthropic-grok-code-theft">Interesting Engineering: Musk responds</a></p>
+    </article>
+  </section>
+
+  <section class="group">
+    <h2 class="section-title">In brief</h2>
+
+    <article class="story" data-kind="brief" data-date="2026-12-23">
+      <div class="kicker"><span class="tag">Policy</span><span class="when">23 Dec &middot; due 31 Dec</span></div>
+      <h3>AI accord firms face today&rsquo;s date for outside assessors</h3>
+      <p data-part="brief">An industry forum said on 23 December that all eight White House accord companies, including OpenAI, Google and Anthropic, would have an outside safety assessor lined up by today. Its update reportedly names no firm, so ask your vendors who assesses them and what access they get.</p>
+      <p class="sources">Sources: <a href="https://www.frontiermodelforum.org/publications/">Frontier Model Forum: publications</a> (primary) &middot; <a href="https://casrai.org/news/frontier-model-forum-accord-external-assessors-december-31-2026">CASRAI: assessor date</a></p>
+    </article>
+    <article class="story" data-kind="brief" data-date="2026-12-30">
+      <div class="kicker"><span class="tag">Security</span><span class="when">23&ndash;30 Dec (catch-up)</span></div>
+      <h3>Microsoft: AI for one attack on finance cost an estimated $30</h3>
+      <p data-part="brief">Microsoft estimates that one attacker spent about $30 on AI models over five days while targeting financial institutions, and warns that low costs could let some attackers work at greater scale. Patch internet-facing and business-critical systems first.</p>
+      <p class="sources">Sources: <a href="https://microsoft.com/en-us/security/blog/2026/12/30/turning-threat-intelligence-into-action-strengthening-defenses-against-emerging-ai-powered-attacks">Microsoft: threat intelligence and defences</a> (primary) &middot; <a href="https://thenextweb.com/news/microsoft-ai-agent-attack-30-dollars-hacker-chats">The Next Web: the $30 attack</a></p>
+    </article>
+    <article class="story" data-kind="brief" data-date="2026-12-30">
+      <div class="kicker"><span class="tag">Developer tools</span><span class="when">30 Dec</span></div>
+      <h3>GitHub now bills some Copilot reviews to organizations</h3>
+      <p data-part="brief">From 30 December, GitHub bills licensed members&rsquo; Copilot code reviews to Business or Enterprise organizations that never saved a billing choice, where paid AI credits are enabled. Check your policy setting today; select Member to keep the old arrangement.</p>
+      <p class="sources">Sources: <a href="https://blog.github.com/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization/">GitHub: billing default change</a> (primary) &middot; <a href="https://www.datastudios.org/post/github-copilot-code-review-bills-organizations-by-default-december-30">Data Studios: what changes</a></p>
+    </article>
+    <article class="story" data-kind="brief" data-date="2026-12-29">
+      <div class="kicker"><span class="tag">China</span><span class="when">29 Dec</span></div>
+      <h3>Pentagon says China&rsquo;s army sought DeepSeek and Alibaba models</h3>
+      <p data-part="brief">The Pentagon&rsquo;s annual China report, released on 29 December, says the People&rsquo;s Liberation Army sought advanced models from DeepSeek and Alibaba in 2025. If you sell to US government customers, check where these models sit in your products.</p>
+      <p class="sources">Sources: <a href="https://media.defense.gov/2026/Dec/29/2004050646/-1/-1/1/2026-CHINA-MILITARY-POWER-REPORT.PDF">US Department of War: China military report</a> (primary) &middot; <a href="https://thedefensepost.com/2026/12/30/us-says-chinas-military-sought-deepseek-alibaba-ai-models-in-2025/">The Defense Post: PLA sought models</a></p>
+    </article>
+    <article class="story" data-kind="brief" data-date="2026-12-30">
+      <div class="kicker"><span class="tag">Funding</span><span class="when">30 Dec</span></div>
+      <h3>Broadcom reportedly lends Oracle billions to buy OpenAI chips</h3>
+      <p data-part="brief">Broadcom agreed to lend Oracle up to $15.7 billion to buy OpenAI&rsquo;s Jalape&ntilde;o chips, The Information reported; company filings show matching terms but name no partner. Supplier loans like this tie vendors together, so weigh that in long capacity contracts.</p>
+      <p class="sources">Sources: <a href="https://qz.com/oracle-broadcom-openai-chips-loan-financing-123026">Quartz: Oracle arranges loan</a> &middot; <a href="https://finance.yahoo.com/technology/article/broadcom-not-nvidia-is-financing-oracles-157-billion-ai-chip-deal-report-125958447.html">Yahoo Finance: Broadcom is the lender</a></p>
+    </article>
+  </section>
+
+  <div class="group">
+    <section class="watchlist" data-kind="hn">
+      <h2 class="section-title">Hacker News watch</h2>
+      <p>What developers debate on Y Combinator&rsquo;s forum. These are opinions, not checked facts. Points are votes from readers.</p>
+      <ul>
+        <li><a href="https://news.ycombinator.com/item?id=51121955"><strong>Grok trained on Claude</strong></a>: the New York Times reports SpaceX did this against Anthropic&rsquo;s terms. Some commenters see nothing wrong, since Anthropic trained on others&rsquo; work; others note the terms forbid it. It concerns the Grok story above. 524 points, 423 comments. <a href="https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html">Times report</a></li>
+        <li><a href="https://news.ycombinator.com/item?id=51127182"><strong>Report of a second device check</strong></a>: a Reddit post reports another check in Claude Desktop besides the removed one. <a href="https://enjoy.dev/blog/claude-desktop-umber-finch/">One developer blog</a> says a 29 December build drops both but keeps a third. Some commenters call the check ordinary; others say it costs trust. 527 points, 133 comments. <a href="https://www.reddit.com/r/Anthropic/comments/1yxbzbi/they_just_replaced_the_spyware_with_another/">Reddit post</a></li>
+        <li><a href="https://news.ycombinator.com/item?id=51115249"><strong>Code instead of neural networks</strong></a>: a researcher reports that coding agents wrote programs without neural networks that beat some neural baselines. Some commenters say any network is logic that code can express; others say training adjusts it far better. 323 points, 100 comments. <a href="https://trinkle23897.github.io/beating-neural-nets/">Researcher&rsquo;s post</a></li>
+        <li><a href="https://news.ycombinator.com/item?id=51123733"><strong>Public doubts about AI</strong></a>: Nate Silver argues that AI labs have a political problem, not a public-relations one. Some commenters would gladly stop working if money allowed; others answer that nobody ever asks for progress. 191 points, 209 comments. <a href="https://www.natesilver.net/p/nobody-asked-for-this-ai-future">Silver&rsquo;s essay</a></li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="watchlist">
+    <h2 class="section-title">Watch list</h2>
+    <ul>
+      <li><time datetime="2027-01-01">1 January:</time> The chip export bill becomes law unsigned, Trump says; check China exposure. <a href="https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html">CNBC</a></li>
+      <li><time datetime="2027-01-01">1 January:</time> Illinois&rsquo;s AI safety law starts; large frontier developers need filed disclosures. <a href="https://iemaohs.illinois.gov/hs/ai-safety-measures-act.html">Illinois IEMA-OHS</a></li>
+      <li><time datetime="2027-01-14">14 January:</time> ChatGPT Enterprise billing for enabled Dots agents starts; review settings. <a href="https://ceoeconomy.com/article/openai-dots-proactive-agent-chatgpt-plus-europe-enterprise">CEOeconomy</a></li>
+      <li><time datetime="2027-01-31">31 January:</time> Accord target for minimum internal safety controls; ask your AI vendors. <a href="https://insideai.news/news/ai-policy-and-regulation/white-house-ai-accord-implementation/16557/">Inside AI News</a></li>
+    </ul>
+  </section>
+
+  <footer>Curated for a 5-minute read. Generated 31 December 2026.</footer>
+</main>
+
+<script>
+  // Reading time covers all the text except tags, dates and source lists.
+  (function () {
+    var nodes = document.querySelectorAll('.bullets li, .story h3, .story [data-part], .watchlist li');
+    var text = Array.prototype.map.call(nodes, function (n) { return n.textContent; }).join(' ');
+    if (!text.trim()) text = document.body.textContent;
+    var words = (text.trim().match(/\S+/g) || []).length;
+    var mins = Math.max(1, Math.round(words / 220));
+    var el = document.getElementById('readtime');
+    if (el) el.textContent = mins + ' min read';
+  })();
+
+  // Open external (source) links in a new tab.
+  (function () {
+    Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
+      if (/^https?:$/.test(a.protocol) && a.origin !== location.origin) {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      }
+    });
+  })();
+</script>
+</body>
+</html>
