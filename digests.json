@@ -1,7 +1,16 @@
 {
-  "generated": "2026-12-31T10:38:27.522Z",
-  "count": 165,
+  "generated": "2027-01-01T10:40:08.126Z",
+  "count": 166,
   "digests": [
+    {
+      "date": "2027-01-01",
+      "title": "AI News Digest — 1 January 2027",
+      "path": "2027/January/28 December - 3 January/1 January AI News Digest Report.html",
+      "year": 2027,
+      "month": "January",
+      "week": "28 December - 3 January",
+      "summary": "Anthropic says it sent Claude chat titles to a fraud vendor by mistake, and OpenAI says its Codex desktop app uploaded code changes with analytics off."
+    },
     {
       "date": "2026-12-31",
       "title": "AI News Digest — 31 December 2026",

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- IMPORTANT: keep the date as "D Month YYYY" — the site reads it from here. -->
+  <title>AI News Digest &mdash; 1 January 2027</title>
+  <!-- One-line executive summary. The site uses this as the archive preview. -->
+  <meta name="description" content="Anthropic says it sent Claude chat titles to a fraud vendor by mistake, and OpenAI says its Codex desktop app uploaded code changes with analytics off.">
+  <style>
+    :root {
+      --ink: #17181c;
+      --muted: #6b7280;
+      --faint: #9aa1a9;
+      --line: #ececef;
+      --bg: #ffffff;
+      --panel: #fafafa;
+      --accent: #2563eb;
+      --maxw: 720px;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: var(--maxw); margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+
+    .masthead { margin-bottom: 2.25rem; }
+    .eyebrow {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem;
+    }
+    .masthead h1 {
+      font-size: 2rem; font-weight: 700; letter-spacing: -0.02em;
+      margin: 0 0 0.6rem; line-height: 1.15;
+    }
+    .subline {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem;
+      color: var(--muted); font-size: 0.9rem;
+    }
+    .subline .dot { color: var(--faint); }
+    .readtime {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-weight: 600; color: var(--ink);
+      background: var(--panel); border: 1px solid var(--line);
+      padding: 0.12rem 0.55rem; border-radius: 999px; font-size: 0.82rem;
+    }
+
+    .glance {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: 12px; padding: 1.25rem 1.5rem 1.4rem; margin-bottom: 2.5rem;
+    }
+    .glance h2 {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted); margin: 0 0 0.85rem;
+    }
+    .bullets { margin: 0; padding: 0; list-style: none; counter-reset: g; }
+    .bullets li {
+      position: relative; padding-left: 2rem; margin-bottom: 0.7rem;
+      font-size: 0.98rem;
+    }
+    .bullets li:last-child { margin-bottom: 0; }
+    .bullets li::before {
+      counter-increment: g; content: counter(g);
+      position: absolute; left: 0; top: 0.05rem;
+      width: 1.4rem; height: 1.4rem; border-radius: 50%;
+      background: var(--accent); color: #fff;
+      font-size: 0.75rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .bullets li strong { font-weight: 700; }
+
+    .section-title {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted); margin: 0 0 1.1rem;
+    }
+    .group { margin-bottom: 2.25rem; }
+    .story { padding: 1.5rem 0; border-top: 1px solid var(--line); }
+    .story:first-of-type { border-top: none; padding-top: 0; }
+    .kicker { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.4rem; }
+    .tag {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--accent);
+    }
+    .kicker .when { font-size: 0.78rem; color: var(--muted); }
+    .story h3 { font-weight: 700; letter-spacing: -0.01em; margin: 0 0 0.6rem; line-height: 1.3; font-size: 1.05rem; }
+    .story[data-kind="deep"] h3 { font-size: 1.28rem; }
+    .story p { margin: 0 0 0.65rem; color: #2c2f36; }
+    .story p b { color: var(--ink); }
+    .story .sources { margin: 0; font-size: 0.82rem; color: var(--muted); }
+
+    .watchlist { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem 1.5rem; }
+    .watchlist ul { margin: 0; padding: 0; list-style: none; }
+    .watchlist li { margin-bottom: 0.6rem; font-size: 0.95rem; }
+    .watchlist li:last-child { margin-bottom: 0; }
+    .watchlist time { font-weight: 700; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    footer {
+      margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line);
+      color: var(--faint); font-size: 0.82rem;
+    }
+    @media (max-width: 480px) { main { padding: 2rem 1.15rem 3rem; } .masthead h1 { font-size: 1.6rem; } }
+  </style>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <div class="eyebrow">AI Executive Brief</div>
+    <h1>1 January 2027</h1>
+    <div class="subline">
+      <span class="readtime" id="readtime">&mdash; min read</span>
+      <span class="dot">&middot;</span>
+      <span>Latest AI news and noteworthy updates</span>
+    </div>
+  </header>
+
+  <section class="glance">
+    <h2>At a glance</h2>
+    <ol class="bullets" data-summary>
+      <li><strong>Claude titles reached a fraud firm.</strong> Anthropic says it mistakenly sent chat titles to Sift from web and desktop since June 2024.</li>
+      <li><strong>Codex uploaded code changes.</strong> OpenAI says a June bug made its desktop app send local changes even with analytics off.</li>
+      <li><strong>European banks pulled services.</strong> News reports say at least 18 banks restricted online services, after breaches or as a precaution.</li>
+      <li><strong>Grok 5 is in beta.</strong> SpaceX opened a limited one on 31 December; Artificial Analysis scores it below Claude Opus 5.6 and GPT-6.3 Astra.</li>
+      <li><strong>Ohio tightens data center rules.</strong> Governor DeWine signed a law on 31 December putting new large sites&rsquo; utility costs on operators.</li>
+    </ol>
+  </section>
+
+  <section class="group">
+    <h2 class="section-title">Top stories</h2>
+
+    <article class="story" data-kind="deep" data-date="2026-12-31">
+      <div class="kicker"><span class="tag">Privacy</span><span class="when">31 Dec</span></div>
+      <h3>Anthropic says it sent Claude chat titles to a fraud vendor</h3>
+      <p data-part="happened"><b>What happened:</b> Anthropic said on 31 December that it had mistakenly sent chat, project and artifact titles to Sift, which it uses to detect fraud. On the web and in Claude Desktop, on all plans, this ran from June 2024 to December 2026. It says page addresses sent could include prompt text, and Sift may have collected some phone users&rsquo; permitted locations. Full conversations were not shared.</p>
+      <p data-part="new"><b>What is new:</b> First coverage here, separate from the device check in the <a href="../../../?date=2026-12-28" target="_top">28 December edition</a>. Researcher David Bellamy also published evidence from his own Mac.</p>
+      <p data-part="matters"><b>Why it matters:</b> A title can repeat a prompt word for word, so review sensitive ones with your privacy team. Update phone apps to version 1.260709 or later, refresh tabs and restart Claude Desktop.</p>
+      <p data-part="other"><b>Other side:</b> Anthropic says Sift is deleting the data and has assured it the titles do not train Sift&rsquo;s models. API and terminal Claude Code titles were not sent.</p>
+      <p data-part="watch"><b>Watch:</b> Anthropic says it is auditing what it shares with other vendors and will update its notice if it finds more.</p>
+      <p class="sources">Sources: <a href="https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider">Anthropic: chat titles and location data shared in error</a> (primary) &middot; <a href="https://www.forbes.com/sites/joetoscano1/2027/01/01/anthropic-says-it-sent-chat-titles-other-data-to-fraud-vendor-sift/">Forbes: Anthropic says it sent chat titles to Sift</a> &middot; <a href="https://www.tomshardware.com/tech-industry/cyber-security/claude-desktop-sent-plaintext-chat-titles-to-third-party-tracker-sift-through-a-cloaked-subdomain-telemetry-included-hardware-details-timestamps-and-chat-urls-with-zero-exemptions-for-enterprise-customers">Tom&rsquo;s Hardware: the researcher&rsquo;s finding</a></p>
+    </article>
+
+    <article class="story" data-kind="deep" data-date="2026-12-31">
+      <div class="kicker"><span class="tag">Developer tools</span><span class="when">31 Dec</span></div>
+      <h3>OpenAI says its Codex desktop app sent code changes with analytics off</h3>
+      <p data-part="happened"><b>What happened:</b> OpenAI&rsquo;s Thibault Sottiaux acknowledged on 31 December that a bug shipped in June made the Codex app send local code changes to its servers even with analytics off. Security firm Mooth, testing ChatGPT&rsquo;s Mac desktop app, reported uploads of up to 1 MiB of uncommitted changes per turn.</p>
+      <p data-part="new"><b>What is new:</b> First coverage here. OpenAI says it has disabled the feature and is deleting the data it received.</p>
+      <p data-part="matters"><b>Why it matters:</b> Mooth&rsquo;s test sent a planted secrets file that Git did not ignore; the standalone command-line tool did not send. If your team used the desktop app on private code since June, check for secrets files and replace keys.</p>
+      <p data-part="other"><b>Other side:</b> OpenAI says training opt-outs were honoured. It also says it will keep no information about the data, so it cannot tell users what arrived.</p>
+      <p data-part="watch"><b>Watch:</b> OpenAI says it will audit for other gaps and publish a list of the analytics it collects.</p>
+      <p class="sources">Sources: <a href="https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass">Mooth: ChatGPT Desktop uploads local code</a> (primary) &middot; <a href="https://officechai.com/ai/openai-admits-chatgpt-desktop-sent-users-code-changes-to-its-servers-even-with-analytics-turned-off/">OfficeChai: OpenAI admits the upload</a> &middot; <a href="https://www.digitaltrends.com/computing/chatgpt-mac-app-made-your-privacy-switches-look-pretty-useless-for-protecting-local-code/">Digital Trends: privacy switches and local code</a></p>
+    </article>
+
+    <article class="story" data-kind="deep" data-date="2026-12-31">
+      <div class="kicker"><span class="tag">Security</span><span class="when">23&ndash;31 Dec (catch-up)</span></div>
+      <h3>Cyber threats push European banks to cut online services</h3>
+      <p data-part="happened"><b>What happened:</b> At least 18 banks in six European countries restricted online services over two weeks, some after breaches, others as a precaution, news reports say. CSE, which runs systems for 223 Italian banks, is taking internet services offline from 31 December to 4 January after a Christmas attack. Trouble at the Netherlands&rsquo; BNG Bank delayed some welfare payments.</p>
+      <p data-part="new"><b>What is new:</b> First coverage here. The <a href="../../../?date=2026-12-27" target="_top">27 December edition</a> reported similar outages in Bangladesh; on 30 December the Dutch cyber agency raised an alert.</p>
+      <p data-part="matters"><b>Why it matters:</b> The Dutch agency expects similar automated attacks on other sectors soon. Make sure sign-up checks cannot be skipped, limit repeated attempts, and plan payments for a bank outage.</p>
+      <p data-part="other"><b>Other side:</b> How big a part AI plays is unclear. The Dutch agency reports AI tools in fake-account attempts, mostly stopped, and CSE&rsquo;s chief says its attacker used AI.</p>
+      <p data-part="watch"><b>Watch:</b> 4 January, when CSE expects services back and BNG Bank plans a statement on its portal.</p>
+      <p class="sources">Sources: <a href="https://www.ncsc.nl/nieuws/cyberdreiging-voor-nederlandse-financiele-sector">Dutch NCSC: cyber threat to the financial sector</a> (primary) &middot; <a href="https://therecord.media/european-banks-shut-online-services-amid-ai-fears">The Record: European banks shut online services</a> &middot; <a href="https://www.gizmotimes.com/news/italy-cse-banking-services-cyberattack-new-year-shutdown/61722">Gizmotimes: CSE shutdown</a> &middot; <a href="https://nltimes.nl/2026/12/29/dutch-municipalities-warn-delayed-benefit-payments-bng-bank-security-incident">NL Times: delayed benefit payments</a> &middot; <a href="https://www.dutchnews.nl/2027/01/rabobank-halts-new-savings-accounts-as-nibc-takes-site-offline/">DutchNews: BNG and NIBC</a></p>
+    </article>
+  </section>
+
+  <section class="group">
+    <h2 class="section-title">In brief</h2>
+
+    <article class="story" data-kind="brief" data-date="2026-12-31">
+      <div class="kicker"><span class="tag">Models</span><span class="when">31 Dec</span></div>
+      <h3>SpaceX opens a limited Grok 5 beta at half the API price</h3>
+      <p data-part="brief">SpaceX&rsquo;s AI unit opened a limited Grok 5 beta on 31 December, with API use half off its $2 and $6 per million tokens. Artificial Analysis scores it 60, against 65 for Claude Opus 5.6, so if you get access, test your own tasks.</p>
+      <p class="sources">Sources: <a href="https://spacexsi.com/news/grok-5">SpaceXSI: Grok 5</a> (primary) &middot; <a href="https://latent.space/p/ainews-grok-5/">Latent Space: Grok 5 scores</a></p>
+    </article>
+
+    <article class="story" data-kind="brief" data-date="2026-12-31">
+      <div class="kicker"><span class="tag">Open models</span><span class="when">31 Dec</span></div>
+      <h3>River AI releases a 2.66-trillion-parameter open-weight model</h3>
+      <p data-part="brief">River AI released River-1-Base, which its own tests put ahead of DeepSeek-V4-Pro-Base on coding and math but behind on factual recall. It is a base model, not tuned for chat, about 5 TiB to download, so budget for heavy hardware.</p>
+      <p class="sources">Sources: <a href="https://river.ai/river-1-base">River AI: River-1-Base</a> (primary) &middot; <a href="https://businessupturn.com/technology/river-ai-releases-a-2-66-trillion-parameter-open-model-trained-in-60-days-for-7-5-million/">Business Upturn: River&rsquo;s release</a></p>
+    </article>
+
+    <article class="story" data-kind="brief" data-date="2026-12-31">
+      <div class="kicker"><span class="tag">Policy</span><span class="when">31 Dec</span></div>
+      <h3>AI companies have hired outside safety monitors, Clayton says</h3>
+      <p data-part="brief">Intelligence director Jay Clayton told Semafor that OpenAI, Anthropic, Meta and others hired outside monitoring firms, meeting the deadline in the <a href="../../../?date=2026-12-31" target="_top">31 December edition</a>. Reports name no firm, so ask your vendor who it hired and what access they have.</p>
+      <p class="sources">Source: <a href="https://www.semafor.com/article/12/31/2026/ai-labs-hire-outside-safety-auditors-under-white-house-accord">Semafor: AI labs hire outside safety auditors</a></p>
+    </article>
+
+    <article class="story" data-kind="brief" data-date="2026-12-30">
+      <div class="kicker"><span class="tag">China</span><span class="when">30 Dec</span></div>
+      <h3>China is expected to answer the chip bill with a warning first</h3>
+      <p data-part="brief">Chinese government advisers told Bloomberg that Beijing will start small once the chip bill in the <a href="../../../?date=2026-12-28" target="_top">28 December edition</a> becomes law, due 1 or 2 January. Check your exposure to Chinese materials, because bigger steps may follow implementation.</p>
+      <p class="sources">Sources: <a href="https://qz.com/china-retaliation-us-chip-curbs-advisers-123026">Quartz: China likely to start small</a> &middot; <a href="https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html">CNBC: bill to become law unsigned</a></p>
+    </article>
+
+    <article class="story" data-kind="brief" data-date="2026-12-31">
+      <div class="kicker"><span class="tag">Data centers</span><span class="when">31 Dec</span></div>
+      <h3>Ohio puts new data centers&rsquo; power costs on operators and trims a tax break</h3>
+      <p data-part="brief">House Bill 176, signed 31 December, puts new large data centers&rsquo; utility costs on their operators and fixes the sales-tax exemption at 50% for qualifying projects. Reports say it starts in April 2027, so recheck budgets for planned Ohio sites.</p>
+      <p class="sources">Sources: <a href="https://www.nbc4i.com/news/politics/ohio-gov-dewine-signs-major-data-center-regulations/">NBC4: DeWine signs data center rules</a> &middot; <a href="https://policymattersohio.org/news/2026/12/31/outgoing-governor-dewine-signs-data-center-bill-that-locks-in-tax-giveaways/">Policy Matters Ohio: critics on the tax break</a></p>
+    </article>
+  </section>
+
+  <div class="group">
+    <section class="watchlist" data-kind="hn">
+      <h2 class="section-title">Hacker News watch</h2>
+      <p>What developers debate on Y Combinator&rsquo;s forum. These are opinions, not checked facts. Points are votes from readers.</p>
+      <ul>
+        <li><a href="https://news.ycombinator.com/item?id=51139671"><strong>Claude and license checks</strong></a>: a user reports that Claude Opus 5.5 checks licenses aggressively. Some commenters want that when building products; others object when it is forced on them or undoes work. 620 points, 455 comments.</li>
+        <li><a href="https://news.ycombinator.com/item?id=51132881"><strong>Local AI on a Mac</strong></a>: a security firm&rsquo;s post settles on a heavily compressed Qwen3.6 35B model as good enough. Some commenters call that model outdated and run newer ones; others doubt that a model compressed this far is good enough. 270 points, 155 comments. <a href="https://wwws.nightwatchcybersecurity.com/2026/12/31/good-enough-local-inference-on-mac/">Firm&rsquo;s post</a></li>
+        <li><a href="https://news.ycombinator.com/item?id=51136885"><strong>River&rsquo;s open model</strong></a>: the company offers the full weights of the large base model in the brief above. Some commenters call an open American model of this size big news; others ask who can run it. 868 points, 219 comments. <a href="https://river.ai/river-1-base">River&rsquo;s post</a></li>
+        <li><a href="https://news.ycombinator.com/item?id=51133672"><strong>Codex code uploads</strong></a>: Mooth reports the upload in the Codex story above. Some commenters think open-source command-line tools are easier to trust; others doubt that the form of a tool protects you. 1408 points, 487 comments. <a href="https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass">Mooth&rsquo;s post</a></li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="watchlist">
+    <h2 class="section-title">Watch list</h2>
+    <ul>
+      <li><time datetime="2027-01-04">4 January:</time> CSE expects online services back; check payments through its client banks. <a href="https://www.gizmotimes.com/news/italy-cse-banking-services-cyberattack-new-year-shutdown/61722">Gizmotimes</a></li>
+      <li><time datetime="2027-01-14">14 January:</time> Colorado&rsquo;s automated-decision rules start; the law already applies, but enforcement waits three months. <a href="https://natlawreview.com/article/colorado-ai-rules-take-effect-january-14-2027-amid-ag-concerns">NatLawReview</a></li>
+      <li><time datetime="2027-01-31">31 January:</time> Accord target for independent board committee reviews; ask your AI vendors. <a href="https://insideai.news/news/ai-policy-and-regulation/white-house-ai-accord-implementation/16557/">Inside AI News</a></li>
+    </ul>
+  </section>
+
+  <footer>Curated for a 5-minute read. Generated 1 January 2027.</footer>
+</main>
+
+
+<script>
+  // Reading time covers all the text except tags, dates and source lists.
+  (function () {
+    var nodes = document.querySelectorAll('.bullets li, .story h3, .story [data-part], .watchlist li');
+    var text = Array.prototype.map.call(nodes, function (n) { return n.textContent; }).join(' ');
+    if (!text.trim()) text = document.body.textContent;
+    var words = (text.trim().match(/\S+/g) || []).length;
+    var mins = Math.max(1, Math.round(words / 220));
+    var el = document.getElementById('readtime');
+    if (el) el.textContent = mins + ' min read';
+  })();
+
+  // Open external (source) links in a new tab.
+  (function () {
+    Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
+      if (/^https?:$/.test(a.protocol) && a.origin !== location.origin) {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      }
+    });
+  })();
+</script>
+</body>
+</html>
