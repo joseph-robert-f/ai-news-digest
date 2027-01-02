@@ -69,13 +69,14 @@
         { "edition": "2026-12-23", "says": "The chip-export package awaits Trump’s signature" },
         { "edition": "2026-12-24", "says": "Trump says “We’ll see” on signing the chip-export bill" },
         { "edition": "2026-12-25", "says": "The chip-export package still depends on one signature" },
-        { "edition": "2026-12-26", "says": "Trump says he will sign the chip-export bill" }
+        { "edition": "2026-12-26", "says": "Trump says he will sign the chip-export bill" },
+        { "edition": "2026-12-28", "says": "Trump will let the chip bill become law" }
       ],
       "now": {
-        "says": "Trump will let the chip bill become law without his signature",
-        "date": "2026-12-27",
-        "edition": "2026-12-28",
-        "source": "https://www.cbsnews.com/news/trump-chip-export-bill-will-not-sign-allow-to-move-forward/"
+        "says": "The chip bill became law on 1 January without Trump’s signature",
+        "date": "2027-01-01",
+        "edition": "2027-01-02",
+        "source": "https://www.freemalaysiatoday.com/category/business/2027/01/02/trump-allows-law-tightening-curbs-on-china-s-access-to-ai-chips-after-nvidia-scandal"
       }
     },
     {

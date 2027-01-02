@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- IMPORTANT: keep the date as "D Month YYYY" — the site reads it from here. -->
+  <title>AI News Digest &mdash; 2 January 2027</title>
+  <!-- One-line executive summary. The site uses this as the archive preview. -->
+  <meta name="description" content="A US law barring China from buying the most powerful AI chips took effect on 1 January without Trump’s signature, and Google doubled some Gemini Flash prices.">
+  <style>
+    :root {
+      --ink: #17181c;
+      --muted: #6b7280;
+      --faint: #9aa1a9;
+      --line: #ececef;
+      --bg: #ffffff;
+      --panel: #fafafa;
+      --accent: #2563eb;
+      --maxw: 720px;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: var(--maxw); margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+
+    .masthead { margin-bottom: 2.25rem; }
+    .eyebrow {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem;
+    }
+    .masthead h1 {
+      font-size: 2rem; font-weight: 700; letter-spacing: -0.02em;
+      margin: 0 0 0.6rem; line-height: 1.15;
+    }
+    .subline {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem;
+      color: var(--muted); font-size: 0.9rem;
+    }
+    .subline .dot { color: var(--faint); }
+    .readtime {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-weight: 600; color: var(--ink);
+      background: var(--panel); border: 1px solid var(--line);
+      padding: 0.12rem 0.55rem; border-radius: 999px; font-size: 0.82rem;
+    }
+
+    .glance {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: 12px; padding: 1.25rem 1.5rem 1.4rem; margin-bottom: 2.5rem;
+    }
+    .glance h2 {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted); margin: 0 0 0.85rem;
+    }
+    .bullets { margin: 0; padding: 0; list-style: none; counter-reset: g; }
+    .bullets li {
+      position: relative; padding-left: 2rem; margin-bottom: 0.7rem;
+      font-size: 0.98rem;
+    }
+    .bullets li:last-child { margin-bottom: 0; }
+    .bullets li::before {
+      counter-increment: g; content: counter(g);
+      position: absolute; left: 0; top: 0.05rem;
+      width: 1.4rem; height: 1.4rem; border-radius: 50%;
+      background: var(--accent); color: #fff;
+      font-size: 0.75rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .bullets li strong { font-weight: 700; }
+
+    .section-title {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted); margin: 0 0 1.1rem;
+    }
+    .group { margin-bottom: 2.25rem; }
+    .story { padding: 1.5rem 0; border-top: 1px solid var(--line); }
+    .story:first-of-type { border-top: none; padding-top: 0; }
+    .kicker { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.4rem; }
+    .tag {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--accent);
+    }
+    .kicker .when { font-size: 0.78rem; color: var(--muted); }
+    .story h3 { font-weight: 700; letter-spacing: -0.01em; margin: 0 0 0.6rem; line-height: 1.3; font-size: 1.05rem; }
+    .story[data-kind="deep"] h3 { font-size: 1.28rem; }
+    .story p { margin: 0 0 0.65rem; color: #2c2f36; }
+    .story p b { color: var(--ink); }
+    .story .sources { margin: 0; font-size: 0.82rem; color: var(--muted); }
+
+    .watchlist { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem 1.5rem; }
+    .watchlist ul { margin: 0; padding: 0; list-style: none; }
+    .watchlist li { margin-bottom: 0.6rem; font-size: 0.95rem; }
+    .watchlist li:last-child { margin-bottom: 0; }
+    .watchlist time { font-weight: 700; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    footer {
+      margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line);
+      color: var(--faint); font-size: 0.82rem;
+    }
+    @media (max-width: 480px) { main { padding: 2rem 1.15rem 3rem; } .masthead h1 { font-size: 1.6rem; } }
+  </style>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <div class="eyebrow">AI Executive Brief</div>
+    <h1>2 January 2027</h1>
+    <div class="subline">
+      <span class="readtime" id="readtime">&mdash; min read</span>
+      <span class="dot">&middot;</span>
+      <span>Latest AI news and noteworthy updates</span>
+    </div>
+  </header>
+
+  <section class="glance">
+    <h2>At a glance</h2>
+    <ol class="bullets" data-summary>
+      <li><strong>Chip curbs are law.</strong> A law barring licenses to sell China top AI chips took effect on 1 January without Trump’s signature.</li>
+      <li><strong>Gemini Flash doubled.</strong> Google’s 3.8 and 3.6 Flash API prices rose on 1 January; input now costs $1.50 per million tokens.</li>
+      <li><strong>State duties began.</strong> New York and Illinois now require frontier AI developers to report critical safety incidents, generally within 72 hours.</li>
+      <li><strong>Grok terms will change.</strong> SpaceXSI says it will allow rival models built with Grok; distillation stays banned, and no date is set.</li>
+      <li><strong>Anthropic faces lawsuits.</strong> Proposed class actions filed 30 December and 1 January allege privacy violations involving Claude Desktop and chat titles.</li>
+    </ol>
+  </section>
+
+  <section class="group">
+    <h2 class="section-title">Top stories</h2>
+
+    <article class="story" data-kind="deep" data-date="2027-01-01">
+      <div class="kicker"><span class="tag">Chips</span><span class="when">1 Jan</span></div>
+      <h3>The chip export bill is now law, and cloud access is next</h3>
+      <p data-part="happened"><b>What happened:</b> The Export Controls Modernization Act took effect on 1 January without Trump’s signature. It bars licenses to sell China the most powerful AI chips, such as Nvidia’s Blackwell. Within 60 days, Commerce must write rules requiring licenses, above a computing threshold it sets, for users from countries of concern to reach such chips remotely, including through clouds. Within a year, exported advanced data-center chips need safeguards against diversion.</p>
+      <p data-part="new"><b>What is new:</b> It is now law. The <a href="../../../?date=2026-12-28" target="_top">28 December edition</a> reported that Trump would let it pass without signing.</p>
+      <p data-part="matters"><b>Why it matters:</b> Cloud and data-center operators should check who owns and controls their customers; a November interim rule on remote access already applies. The top civil fine rises to $1.2 million, or more on large deals.</p>
+      <p data-part="other"><b>Other side:</b> Trump has called the bill “so bad and dangerous” for the country. Beijing has warned of countermeasures. Less powerful chips, such as Nvidia’s H200, can reportedly still be licensed.</p>
+      <p data-part="watch"><b>Watch:</b> China’s response, and Commerce’s remote-access rules, due about 2 March under the 60-day deadline.</p>
+      <p class="sources">Sources: <a href="https://www.govinfo.gov/app/details/BILLS-119s6088enr">GovInfo: text passed by Congress</a> (primary) &middot; <a href="https://www.freemalaysiatoday.com/category/business/2027/01/02/trump-allows-law-tightening-curbs-on-china-s-access-to-ai-chips-after-nvidia-scandal">Reuters via FMT: the law takes effect</a> &middot; <a href="https://www.cbsnews.com/news/trump-chip-law-export-controls-modernization-act/">CBS News: what is in the bill</a> &middot; <a href="https://www.troutman.com/insights/the-export-controls-modernization-act-is-not-just-a-chip-law-quadrupled-penalties-a-10-year-look-back-and-new-remote-access-authority/">Troutman Pepper Locke: penalties and remote access</a></p>
+    </article>
+
+    <article class="story" data-kind="deep" data-date="2027-01-01">
+      <div class="kicker"><span class="tag">Pricing</span><span class="when">1 Jan</span></div>
+      <h3>Google doubles the API price of two Gemini Flash models</h3>
+      <p data-part="happened"><b>What happened:</b> On 1 January Google doubled paid API prices for Gemini 3.8 Flash and 3.6 Flash. Standard input went from $0.75 to $1.50 per million tokens, and output from $3.75 to $7.50. Batch rates and caching charges also doubled. The old rates were temporary, with an end date listed in advance. The free tier stays.</p>
+      <p data-part="new"><b>What is new:</b> First coverage of the increase. Flash now costs the same per token as Gemini Helium, from the <a href="../../../?date=2026-12-20" target="_top">20 December edition</a>.</p>
+      <p data-part="matters"><b>Why it matters:</b> The same Flash workload now costs twice as much. Test Helium: Google says that at its default thinking level it uses over 40% fewer output tokens than Hydrogen, its predecessor. That is not a Flash comparison.</p>
+      <p data-part="other"><b>Other side:</b> Switching may add a cost: Helium is a Gemini 4 model, and from 12 January Google will charge 1.25 times the input rate to write Gemini 4 caches, though Google says a request setting can turn off new cache writes.</p>
+      <p data-part="watch"><b>Watch:</b> 12 January, when that cache charge starts. Compare your January bill with December’s.</p>
+      <p class="sources">Sources: <a href="https://ai.google.dev/gemini-api/docs/pricing">Google: Gemini API pricing</a> (primary) &middot; <a href="https://thenewstack.io/gemini-flash-price-doubles/">The New Stack: Flash prices double</a> &middot; <a href="https://9to5google.com/2026/12/18/gemini-helium/">9to5Google: Gemini Helium</a> &middot; <a href="https://ai.google.dev/gemini-api/docs/generate-content/caching">Google: context caching guide</a> (primary)</p>
+    </article>
+
+    <article class="story" data-kind="deep" data-date="2027-01-01">
+      <div class="kicker"><span class="tag">State law</span><span class="when">1 Jan</span></div>
+      <h3>New York and Illinois start AI safety incident reporting</h3>
+      <p data-part="happened"><b>What happened:</b> New York’s RAISE Act and Illinois’s AI Safety Measures Act took effect on 1 January. Both require frontier AI developers to report critical safety incidents within 72 hours, or 24 hours when death or serious injury is imminent. The heaviest duties fall on developers with over $500 million in yearly revenue. Fines reach $1 million for a first violation and $3 million later.</p>
+      <p data-part="new"><b>What is new:</b> Both are now in force; California already requires reports, generally within 15 days. The <a href="../../../?date=2026-12-28" target="_top">28 December edition</a> briefly noted New York’s start date.</p>
+      <p data-part="matters"><b>Why it matters:</b> Reports go to officials, not customers, and New York publishes only an anonymized yearly summary. If your business depends on a frontier model, ask for incident notice in your vendor contract.</p>
+      <p data-part="other"><b>Other side:</b> The New York law’s sponsor, Alex Bores, says the incident definition was badly weakened, and that OpenAI agents’ 2026 intrusion at Hugging Face would not have to be reported.</p>
+      <p data-part="watch"><b>Watch:</b> 1 January 2028, when New York’s first summary is due and Illinois’s audit duties start.</p>
+      <p class="sources">Sources: <a href="https://www.ilga.gov/documents/legislation/PublicActs/104/104-0538.htm">Illinois: Public Act 104-0538</a> (primary) &middot; <a href="https://www.nysenate.gov/legislation/bills/2025/S8828">New York Senate: RAISE Act amendments</a> (primary) &middot; <a href="https://www.cnbc.com/amp/2027/01/01/new-york-raise-act-ai-safety-incident-reporting.html">CNBC: New York’s 72-hour deadline</a> &middot; <a href="https://nysfocus.com/2026/09/14/alex-bores-new-york-ai-regulation">New York Focus: Bores interview</a></p>
+    </article>
+  </section>
+
+  <section class="group">
+    <h2 class="section-title">In brief</h2>
+
+    <article class="story" data-kind="brief" data-date="2027-01-02">
+      <div class="kicker"><span class="tag">Models</span><span class="when">2 Jan</span></div>
+      <h3>SpaceXSI says it will lift a ban on rival models built with Grok</h3>
+      <p data-part="brief">SpaceXSI says new terms, not yet in force, will let users build competing models with Grok, with some limits; distillation stays banned. Its consumer terms still take a permanent license to what you type or upload, so keep private code out of consumer Grok.</p>
+      <p class="sources">Sources: <a href="https://www.tokenpost.com/news/technology/85264">TokenPost: revised Grok terms</a> &middot; <a href="https://officechai.com/ai/spacexsis-consumer-terms-give-it-a-permanent-irrevocable-license-to-use-code-you-paste-into-grok-5-for-any-purpose/">OfficeChai: the consumer license</a></p>
+    </article>
+
+    <article class="story" data-kind="brief" data-date="2027-01-01">
+      <div class="kicker"><span class="tag">Legal</span><span class="when">30 Dec&ndash;1 Jan</span></div>
+      <h3>Claude users sue Anthropic over device checks and chat titles</h3>
+      <p data-part="brief">Some proposed class actions target a hidden device check in Claude Desktop, since removed; another targets chat titles sent to a fraud vendor, as the <a href="../../../?date=2027-01-01" target="_top">1 January edition</a> reported. The claims are unproven, so ask counsel whether your organization’s use is covered.</p>
+      <p class="sources">Sources: <a href="https://www.tweaktown.com/news/115505/anthropic-faces-a-proposed-class-action-over-claude-desktops-hidden-umber-finch-device-scans/index.html">TweakTown: device-check suit</a> &middot; <a href="https://news.sulat.com/2027/01/02/anthropic-sift-lawsuit/">Sulat: chat-title suit</a></p>
+    </article>
+
+    <article class="story" data-kind="brief" data-date="2026-12-30">
+      <div class="kicker"><span class="tag">Courts</span><span class="when">30 Dec</span></div>
+      <h3>Judge declines to reinstate Meta workers who blame AI for layoffs</h3>
+      <p data-part="brief">A federal judge refused to restore 25 former Meta employees’ jobs while their claims go to arbitration. He said the evidence raises questions about AI in performance reviews but does not yet justify relief, so document how AI touches your own reviews.</p>
+      <p class="sources">Sources: <a href="https://www.courthousenews.com/no-injunction-over-meta-ai-layoffs/">Courthouse News: no injunction</a> &middot; <a href="https://ppc.land/25-workers-say-ai-shaped-metas-layoffs-a-judge-says-they-havent-shown-it/">PPC Land: the order</a></p>
+    </article>
+
+    <article class="story" data-kind="brief" data-date="2026-12-29">
+      <div class="kicker"><span class="tag">Chips</span><span class="when">29 Dec</span></div>
+      <h3>Google expects to match Nvidia’s AI chip output in 2027</h3>
+      <p data-part="brief">Google expects to make about as many AI chips as Nvidia in 2027, Reuters reports, and Meta reportedly agreed to lease most of one Google-backed venture’s capacity. Chip counts are not equal computing power, but buyers have a second option to price.</p>
+      <p class="sources">Sources: <a href="https://www.investing.com/news/stock-market-news/nvidias-grip-on-ai-market-loosens-as-huangs-troubles-persist-5106307">Reuters via Investing.com: Nvidia’s grip loosens</a></p>
+    </article>
+
+    <article class="story" data-kind="brief" data-date="2027-01-01">
+      <div class="kicker"><span class="tag">Power</span><span class="when">1 Jan</span></div>
+      <h3>Virginia starts a take-or-pay power rate for data centers</h3>
+      <p data-part="brief">Dominion’s new rate for steady 25-megawatt-plus users, mostly data centers, bills at least 85% of contracted grid demand and 60% of generation; some older customers are exempt. New agreements run 14 years. Virginia’s top court upheld the rate on 23 December, so budget for unused capacity.</p>
+      <p class="sources">Sources: <a href="https://law.justia.com/cases/virginia/supreme-court/2026/260277.html">Supreme Court of Virginia: the ruling</a> (primary) &middot; <a href="https://energynewsbeat.co/ai/virginia-supreme-court-upholds-dominions-data-center-rate-class-as-merger-decision-nears/">Energy News Beat: terms of the rate</a></p>
+    </article>
+  </section>
+
+  <div class="group">
+    <section class="watchlist" data-kind="hn">
+      <h2 class="section-title">Hacker News watch</h2>
+      <p>What developers debate on Y Combinator&rsquo;s forum. These are opinions, not checked facts. Points are votes from readers.</p>
+      <ul>
+        <li><a href="https://news.ycombinator.com/item?id=51147014"><strong>Avoiding AI lock-in</strong></a>: a user asks how others avoid depending on one AI provider. Some commenters recommend building your own harness, the software that runs a model; others say switching models and tools is already easy. 559 points, 492 comments.</li>
+        <li><a href="https://news.ycombinator.com/item?id=51148557"><strong>Claude and user tracking</strong></a>: a researcher’s 75-run fictional coding test found newer Claude models more willing to add user tracking. Some commenters welcome a tool that does as asked; others see a clash with principles. 310 points, 111 comments. <a href="https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking">Researcher’s post</a></li>
+        <li><a href="https://news.ycombinator.com/item?id=51154827"><strong>A review of 2026’s models</strong></a>: developer Simon Willison calls 2026 the year of agents that run tools in a loop. Some commenters say Claude Opus 5.6 feels clearly different from 5.5; others see no better code. 271 points, 130 comments. <a href="https://simonwillison.net/2027/Jan/1/2026-in-llms/">Willison’s post</a></li>
+        <li><a href="https://news.ycombinator.com/item?id=51145835"><strong>Changing a Claude account email</strong></a>: a user reports that Anthropic does not allow it. Some commenters say privacy laws, such as the EU’s, require such corrections; others suspect that sign-in by emailed link makes it harder. 426 points, 290 comments.</li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="watchlist">
+    <h2 class="section-title">Watch list</h2>
+    <ul>
+      <li><time datetime="2027-01-04">4 January:</time> CSE expects Italian banks’ online services back; check payments through them. <a href="https://www.gizmotimes.com/news/italy-cse-banking-services-cyberattack-new-year-shutdown/61722">Gizmotimes</a></li>
+      <li><time datetime="2027-01-14">14 January:</time> OpenAI shuts down GPT-4o and GPT-4.1 API models; migrate and test now. <a href="https://developers.openai.com/api/docs/deprecations">OpenAI</a></li>
+      <li><time datetime="2027-02-09">9 February:</time> Five AI chiefs face a House committee; watch for federal rule proposals. <a href="https://www.rte.ie/news/business/2026/1230/1604334-musk-zuckerberg-altman-to-face-us-congress-ai-hearing/">RTÉ</a></li>
+    </ul>
+  </section>
+
+  <footer>Curated for a 5-minute read. Generated 2 January 2027.</footer>
+</main>
+
+<script>
+  // Reading time covers all the text except tags, dates and source lists.
+  (function () {
+    var nodes = document.querySelectorAll('.bullets li, .story h3, .story [data-part], .watchlist li');
+    var text = Array.prototype.map.call(nodes, function (n) { return n.textContent; }).join(' ');
+    if (!text.trim()) text = document.body.textContent;
+    var words = (text.trim().match(/\S+/g) || []).length;
+    var mins = Math.max(1, Math.round(words / 220));
+    var el = document.getElementById('readtime');
+    if (el) el.textContent = mins + ' min read';
+  })();
+
+  // Open external (source) links in a new tab.
+  (function () {
+    Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
+      if (/^https?:$/.test(a.protocol) && a.origin !== location.origin) {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      }
+    });
+  })();
+</script>
+</body>
+</html>
